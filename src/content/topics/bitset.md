@@ -23,6 +23,7 @@ int main() {
 ```
 
 ## Problems
+- [Beautiful Subgrids](https://cses.fi/problemset/task/2137) Medium
 - [Money Sums](https://cses.fi/problemset/task/1745) Easy
 - [Reachable Nodes](https://cses.fi/problemset/task/2138) Medium
 - [Alex and a TV Show](https://codeforces.com/problemset/problem/1097/F) Hard

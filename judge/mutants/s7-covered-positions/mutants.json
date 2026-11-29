@@ -1,0 +1,41 @@
+{
+ "brute_is_fast": true,
+ "mutants": [
+  {
+   "name": "XOR instead of OR",
+   "edits": [
+    [
+     "acc |= row[x - 1];",
+     "acc ^= row[x - 1];"
+    ]
+   ]
+  },
+  {
+   "name": "rows not cleared between test cases",
+   "edits": [
+    [
+     "            row[i].reset();\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "index off by one",
+   "edits": [
+    [
+     "acc |= row[x - 1];",
+     "acc |= row[x % n];"
+    ]
+   ]
+  },
+  {
+   "name": "only the last chosen string counts",
+   "edits": [
+    [
+     "acc |= row[x - 1];",
+     "acc = row[x - 1];"
+    ]
+   ]
+  }
+ ]
+}

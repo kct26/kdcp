@@ -1,0 +1,32 @@
+{
+ "brute_is_fast": true,
+ "mutants": [
+  {
+   "name": "pairs a worker with itself",
+   "edits": [
+    [
+     "for (int j = i + 1; j < n; j++)",
+     "for (int j = i; j < n; j++)"
+    ]
+   ]
+  },
+  {
+   "name": "union instead of intersection",
+   "edits": [
+    [
+     "(days[i] & days[j]).count()",
+     "(days[i] | days[j]).count()"
+    ]
+   ]
+  },
+  {
+   "name": "only neighbouring workers",
+   "edits": [
+    [
+     "for (int j = i + 1; j < n; j++)",
+     "for (int j = i + 1; j < min(n, i + 2); j++)"
+    ]
+   ]
+  }
+ ]
+}

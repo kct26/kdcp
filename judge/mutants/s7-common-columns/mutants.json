@@ -1,0 +1,41 @@
+{
+ "brute_is_fast": true,
+ "mutants": [
+  {
+   "name": "starts from an empty bitset",
+   "edits": [
+    [
+     "            acc.set();",
+     "            acc.reset();"
+    ]
+   ]
+  },
+  {
+   "name": "OR instead of AND",
+   "edits": [
+    [
+     "acc &= row[x - 1];",
+     "acc |= row[x - 1];"
+    ]
+   ]
+  },
+  {
+   "name": "rows not cleared between test cases",
+   "edits": [
+    [
+     "            row[i].reset();\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "index off by one",
+   "edits": [
+    [
+     "acc &= row[x - 1];",
+     "acc &= row[x % n];"
+    ]
+   ]
+  }
+ ]
+}

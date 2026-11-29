@@ -1,0 +1,45 @@
+{
+ "brute_is_fast": true,
+ "mutants": [
+  {
+   "name": "zero = ~one also marks positions past the end",
+   "edits": [
+    [
+     "            else zero[i] = 1;\n",
+     ""
+    ],
+    [
+     "        ok.set();",
+     "        zero = ~one;\n        ok.set();"
+    ]
+   ]
+  },
+  {
+   "name": "shifts the wrong way",
+   "edits": [
+    [
+     ">> j;",
+     "<< j;"
+    ]
+   ]
+  },
+  {
+   "name": "bitsets not cleared between test cases",
+   "edits": [
+    [
+     "        one.reset(); zero.reset();\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "last character of t ignored",
+   "edits": [
+    [
+     "for (int j = 0; j < k; j++)",
+     "for (int j = 0; j < k - 1; j++)"
+    ]
+   ]
+  }
+ ]
+}

@@ -42,7 +42,7 @@ def fnv(text: str) -> tuple[int, str]:
 def judge_all(exe: Path, pid: str, tests: list[dict]) -> tuple[bool, str]:
     """Returns (passed_everything, description of the first failure)."""
     for t in tests:
-        inp = (TESTS / pid / t["input"]).read_text()
+        inp = (TESTS / pid / t["input"]).read_text(encoding="utf-8")
         status, out, _ = J.run(exe, inp, TIME_LIMIT)
         if status == "OK":
             if "hash" in t:
@@ -58,18 +58,18 @@ def judge_all(exe: Path, pid: str, tests: list[dict]) -> tuple[bool, str]:
 def programs(pid: str) -> list[tuple[str, str, bool]]:
     """(label, source code, must_pass)."""
     prob = J.PROBLEMS / pid
-    sol = (prob / "sol.cpp").read_text()
+    sol = (prob / "sol.cpp").read_text(encoding="utf-8")
     out = [("sol.cpp", sol, True)]
     mdir = MUTANTS / pid
-    spec = json.loads((mdir / "mutants.json").read_text()) if (mdir / "mutants.json").exists() else {}
+    spec = json.loads((mdir / "mutants.json").read_text(encoding="utf-8")) if (mdir / "mutants.json").exists() else {}
     if (prob / "solution.cpp").exists():
-        out.append(("solution.cpp", (prob / "solution.cpp").read_text(), True))
+        out.append(("solution.cpp", (prob / "solution.cpp").read_text(encoding="utf-8"), True))
     for f in sorted(mdir.glob("ok-*.cpp")) if mdir.exists() else []:
-        out.append((f.name, f.read_text(), True))
+        out.append((f.name, f.read_text(encoding="utf-8"), True))
     if (prob / "brute.cpp").exists() and not spec.get("brute_is_fast"):
-        out.append(("brute.cpp (too slow)", (prob / "brute.cpp").read_text(), False))
+        out.append(("brute.cpp (too slow)", (prob / "brute.cpp").read_text(encoding="utf-8"), False))
     for f in sorted(mdir.glob("bad-*.cpp")) if mdir.exists() else []:
-        out.append((f.name, f.read_text(), False))
+        out.append((f.name, f.read_text(encoding="utf-8"), False))
     for m in spec.get("mutants", []):
         src = sol
         for old, new in m["edits"]:
@@ -87,11 +87,11 @@ def main() -> None:
     build.mkdir(parents=True, exist_ok=True)
     problems_ok = True
     for pid in ids:
-        tests = json.loads((TESTS / pid / "manifest.json").read_text())["tests"]
+        tests = json.loads((TESTS / pid / "manifest.json").read_text(encoding="utf-8"))["tests"]
         lines, bad = [], False
         for label, src, must_pass in programs(pid):
             path = build / f"{pid}--{label.split()[0].replace('.cpp', '')}.cpp"
-            path.write_text(src)
+            path.write_text(src, encoding="utf-8")
             exe = J.compile_cpp(path, f"mut-{pid}-{path.stem}")
             passed, why = judge_all(exe, pid, tests)
             if must_pass and not passed:

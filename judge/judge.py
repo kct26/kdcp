@@ -52,7 +52,7 @@ def compile_cpp(src: Path, tag: str) -> Path:
         die(f"{src} not found")
     BUILD.mkdir(exist_ok=True)
     digest = hashlib.sha1(src.read_bytes() + " ".join([CXX, *CXXFLAGS]).encode()).hexdigest()[:12]
-    exe = BUILD / f"{tag}-{digest}"
+    exe = BUILD / f"{tag}-{digest}{'.exe' if os.name == 'nt' else ''}"   # g++ adds .exe on Windows
     if not exe.exists():
         r = subprocess.run([CXX, *CXXFLAGS, str(src), "-o", str(exe)], capture_output=True, text=True)
         if r.returncode != 0:
@@ -85,14 +85,14 @@ def first_diff(expected: list[str], got: list[str]) -> str:
 
 def samples(problem: Path) -> list[tuple[str, str]]:
     """Sample pairs from statement.md: ```input / ```output fenced blocks, in order."""
-    text = (problem / "statement.md").read_text()
+    text = (problem / "statement.md").read_text(encoding="utf-8")
     ins = re.findall(r"```input\n(.*?)```", text, re.S)
     outs = re.findall(r"```output\n(.*?)```", text, re.S)
     return list(zip(ins, outs))
 
 
 def title_of(problem: Path) -> str:
-    m = re.search(r"^title:\s*(.+)$", (problem / "statement.md").read_text(), re.M)
+    m = re.search(r"^title:\s*(.+)$", (problem / "statement.md").read_text(encoding="utf-8"), re.M)
     return m.group(1).strip() if m else problem.name
 
 
