@@ -1,0 +1,31 @@
+{
+ "mutants": [
+  {
+   "name": "checks only the new bit, not the bits kept so far",
+   "edits": [
+    [
+     "if ((x & cand) == cand) cnt++;",
+     "if (x >> b & 1) cnt++;"
+    ]
+   ]
+  },
+  {
+   "name": "bits tried from low to high",
+   "edits": [
+    [
+     "for (int b = 29; b >= 0; b--)",
+     "for (int b = 0; b < 30; b++)"
+    ]
+   ]
+  },
+  {
+   "name": "needs more than k elements",
+   "edits": [
+    [
+     "if (cnt >= k) ans = cand;",
+     "if (cnt > k) ans = cand;"
+    ]
+   ]
+  }
+ ]
+}

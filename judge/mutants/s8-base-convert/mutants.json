@@ -1,0 +1,31 @@
+{
+ "mutants": [
+  {
+   "name": "decimal value kept in int",
+   "edits": [
+    [
+     "long long v = 0;",
+     "int v = 0;"
+    ]
+   ]
+  },
+  {
+   "name": "zero printed as an empty line",
+   "edits": [
+    [
+     "                if (r.empty()) r = \"0\";\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "only the low 32 bits are printed",
+   "edits": [
+    [
+     "for (int b = 59; b >= 0; b--)",
+     "for (int b = 31; b >= 0; b--)"
+    ]
+   ]
+  }
+ ]
+}

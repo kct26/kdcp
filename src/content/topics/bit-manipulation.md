@@ -36,6 +36,11 @@ int main() {
 ```
 
 ## Problems
+- [Maximal AND](https://codeforces.com/problemset/problem/1669/H) Easy
+- [Rock and Lever](https://codeforces.com/problemset/problem/1420/B) Easy
+- [Take a Guess](https://codeforces.com/problemset/problem/1556/D) Medium
+- [Renako Amaori and XOR Game (hard version)](https://codeforces.com/problemset/problem/2171/C2) Medium
+- [Orarray](https://oj.vnoi.info/problem/bedao_m26_b) Medium
 - [Raising Bacteria](https://codeforces.com/problemset/problem/579/A) Easy
 - [Apple Division](https://cses.fi/problemset/task/1623) Easy
 - [Petr and a Combination Lock](https://codeforces.com/problemset/problem/1097/B) Easy

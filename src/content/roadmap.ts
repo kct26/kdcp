@@ -20,7 +20,7 @@ export const phases: Phase[] = [
       { n: 7, title: "Advanced Data Structures", topics: ["segment-tree", "lazy-propagation", "fenwick-tree", "sparse-table", "trie", "suffix-array", "persistent-ds"] },
       { n: 8, title: "Advanced Techniques", topics: ["meet-in-the-middle", "sqrt-decomposition", "small-to-large", "kmp-hashing", "sweep-line", "convex-hull-trick", "randomization"] },
       { n: 9, title: "Advanced DP", topics: ["bitmask-dp", "sos-dp", "digit-dp", "matrix-exponentiation", "tree-dp", "bitset-dp", "dc-optimization"] },
-      { n: 10, title: "Advanced Graphs", topics: ["max-flow-matching", "min-cut", "lca", "euler-tour", "hld", "centroid-decomposition", "two-sat"] },
+      { n: 10, title: "Advanced Graphs", topics: ["lca", "euler-tour", "hld", "centroid-decomposition", "virtual-tree", "max-flow-matching", "two-sat"] },
       { n: 11, title: "Advanced Math", topics: ["geometry", "inclusion-exclusion-mobius", "euler-phi", "extended-euclid", "crt", "xor-basis", "numerical-methods"] },
       { n: 12, title: "Final Review", topics: ["final-practice"] },
     ],

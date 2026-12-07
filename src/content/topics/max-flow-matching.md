@@ -1,6 +1,6 @@
 ---
-title: Max Flow & Bipartite Matching
-summary: Dinic's algorithm, and matching as a special case of flow.
+title: Max Flow & Min Cut
+summary: Dinic's algorithm, the max-flow min-cut theorem, and matching as a special case of flow.
 ---
 
 A flow network has capacities on edges; max flow pushes as much as possible from source `s` to sink `t`. Each edge has a **reverse residual edge** so flow can be undone.
@@ -8,6 +8,16 @@ A flow network has capacities on edges; max flow pushes as much as possible from
 **Dinic**: BFS builds a level graph, DFS sends blocking flow along increasing levels; repeat until `t` is unreachable.
 
 **Bipartite matching**: source → left (cap 1), left → right (cap 1), right → sink (cap 1). Max flow = max matching. Disjoint paths, assignment and many scheduling problems reduce to this.
+
+**Max-flow min-cut theorem**: the maximum flow equals the minimum total capacity of edges whose removal disconnects `s` from `t`. To recover the cut, after max flow mark every node reachable from `s` in the **residual graph**; original edges from marked to unmarked nodes form a minimum cut.
+
+Modeling with cuts: "each item goes to side A or B, with costs and penalties":
+
+- `s → v` with capacity = cost of putting v in B,
+- `v → t` with capacity = cost of putting v in A,
+- `u → v` with capacity = penalty if u ∈ A and v ∈ B.
+
+This solves project selection, image segmentation and many "choose a subset" problems.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -41,12 +51,20 @@ struct Dinic {
         while (bfs(s, t)) { fill(it.begin(), it.end(), 0); while (ll f = dfs(s, t, LLONG_MAX)) flow += f; }
         return flow;
     }
+    // after maxflow: side[v] = true for the nodes on s's side of a minimum cut
+    void mark(int u, vector<bool>& side) {
+        side[u] = true;
+        for (int id : g[u]) if (e[id].cap > 0 && !side[e[id].to]) mark(e[id].to, side);
+    }
 };
+// cut edges: original edges (u, v) with side[u] && !side[v]
 ```
 
 ## Problems
 - [Download Speed](https://cses.fi/problemset/task/1694) Easy
+- [Police Chase](https://cses.fi/problemset/task/1695) Medium
 - [School Dance](https://cses.fi/problemset/task/1696) Medium
-- [Distinct Routes](https://cses.fi/problemset/task/1711) Hard
 - [Maximum Flow](https://open.kattis.com/problems/maxflow) Medium
+- [Minimum Cut](https://open.kattis.com/problems/mincut) Medium
 - [Soldier and Traveling](https://codeforces.com/problemset/problem/546/E) Medium
+- [Distinct Routes](https://cses.fi/problemset/task/1711) Hard

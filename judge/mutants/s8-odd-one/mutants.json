@@ -1,0 +1,32 @@
+{
+ "brute_is_fast": true,
+ "mutants": [
+  {
+   "name": "result kept in int",
+   "edits": [
+    [
+     "long long x = 0;",
+     "int x = 0;"
+    ]
+   ]
+  },
+  {
+   "name": "values read as int",
+   "edits": [
+    [
+     "long long a; cin >> a;",
+     "int a; cin >> a;"
+    ]
+   ]
+  },
+  {
+   "name": "sum instead of XOR",
+   "edits": [
+    [
+     "x ^= a;",
+     "x += a;"
+    ]
+   ]
+  }
+ ]
+}

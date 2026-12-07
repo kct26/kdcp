@@ -1,0 +1,31 @@
+{
+ "mutants": [
+  {
+   "name": "sum kept in int",
+   "edits": [
+    [
+     "long long total = 0;",
+     "int total = 0;"
+    ]
+   ]
+  },
+  {
+   "name": "run not reset at a missing bit",
+   "edits": [
+    [
+     "                else run = 0;\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "one segment per position instead of run",
+   "edits": [
+    [
+     "cnt += run;",
+     "cnt += (run > 0);"
+    ]
+   ]
+  }
+ ]
+}

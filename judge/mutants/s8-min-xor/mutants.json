@@ -1,0 +1,22 @@
+{
+ "mutants": [
+  {
+   "name": "no sorting",
+   "edits": [
+    [
+     "        sort(a.begin(), a.end());\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "XOR of the pair with the smallest difference",
+   "edits": [
+    [
+     "for (int i = 0; i + 1 < n; i++) best = min(best, a[i] ^ a[i + 1]);",
+     "int bi = 0;\n        for (int i = 0; i + 1 < n; i++) if (a[i + 1] - a[i] < a[bi + 1] - a[bi]) bi = i;\n        best = a[bi] ^ a[bi + 1];"
+    ]
+   ]
+  }
+ ]
+}
