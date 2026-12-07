@@ -3,15 +3,23 @@ title: Combinatorics
 summary: Counting with factorials, binomials and modular inverses.
 ---
 
-Answers are usually requested **mod p** (a prime like 10⁹+7). Division is multiplication by the modular inverse: by Fermat, `a⁻¹ ≡ a^(p−2) (mod p)`.
+Answers are usually requested **modulo a prime** $p$, such as $10^9 + 7$. Division becomes multiplication by the modular inverse. By Fermat's little theorem:
 
-Precompute `fact[i]` and `inv_fact[i]`, then `C(n, k) = fact[n] · inv_fact[k] · inv_fact[n−k]`.
+$$
+a^{-1} \equiv a^{p-2} \pmod{p}
+$$
+
+Precompute the factorials `f[i]` and their inverses `inv_f[i]`, then
+
+$$
+\binom{n}{k} = \frac{n!}{k!\,(n-k)!} = f[n] \cdot \mathit{inv\_f}[k] \cdot \mathit{inv\_f}[n-k]
+$$
 
 Core identities:
 
-- **Stars and bars**: ways to put n identical balls into k boxes: `C(n + k − 1, k − 1)`.
-- **Catalan numbers**: balanced bracket sequences of length 2n: `C(2n, n) / (n + 1)`.
-- **Derangements**: `D(n) = (n − 1)(D(n − 1) + D(n − 2))`.
+- **Stars and bars**: the number of ways to put $n$ identical balls into $k$ boxes is $\binom{n+k-1}{k-1}$.
+- **Catalan numbers**: the number of balanced bracket sequences of length $2n$ is $\dfrac{1}{n+1}\dbinom{2n}{n}$.
+- **Derangements** (no element stays in place): $D(n) = (n-1)\big(D(n-1) + D(n-2)\big)$.
 
 ```cpp
 #include <bits/stdc++.h>

@@ -3,11 +3,11 @@ title: Centroid Decomposition
 summary: Recursively split a tree at its centroid to handle all paths.
 ---
 
-The **centroid** is a node whose removal leaves components of size ≤ n/2. Remove it, recurse on each component. The recursion depth is O(log n).
+The **centroid** is a node whose removal leaves components of size at most $\dfrac{n}{2}$. Remove it and recurse on each component. The recursion depth is $O(\log n)$.
 
 Every path in the tree passes through exactly one centroid that is the "highest" in the decomposition, so "count/aggregate over all paths" becomes "for each centroid, combine paths going through it".
 
-The centroid tree also answers "nearest marked node" queries: walk up O(log n) centroid ancestors.
+The centroid tree also answers "nearest marked node" queries: walk up the $O(\log n)$ centroid ancestors.
 
 ```cpp
 #include <bits/stdc++.h>

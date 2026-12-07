@@ -5,9 +5,9 @@ summary: Random sampling, shuffling and hashing that beat deterministic worst ca
 
 Randomness turns many "worst case" problems into easy ones:
 
-- **Sampling**: if an answer must involve at least half of the elements, a random element is in it with probability ≥ ½. Try ~30 random picks (Ghd, Kuroni and the Punishment).
+- **Sampling**: if an answer must involve at least half of the elements, a random element is in it with probability at least $\frac{1}{2}$. About $30$ random picks fail with probability only $2^{-30}$ (Ghd, Kuroni and the Punishment).
 - **Random shuffling**: shuffle input before inserting into a structure (treaps, expected-linear closest pair).
-- **Hashing sets/multisets**: assign each value a random 64-bit number; a multiset's hash is the sum or XOR. Compare subarrays as multisets in O(1).
+- **Hashing sets/multisets**: assign each value a random 64-bit number; a multiset's hash is the sum or XOR. Compare subarrays as multisets in $O(1)$.
 - **Anti-hack**: seed with time, never use `rand()` (only 15 bits on Windows).
 
 ```cpp

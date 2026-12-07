@@ -5,8 +5,8 @@ summary: A balanced BST with sorted order and O(log n) insert, erase and search.
 
 `set` stores unique sorted keys; `multiset` allows duplicates. Both are red-black trees.
 
-- `lower_bound(x)`: first element `≥ x`
-- `upper_bound(x)`: first element `> x`
+- `lower_bound(x)`: first element $\ge x$
+- `upper_bound(x)`: first element $> x$
 - `prev(it)` / `next(it)`: neighbours
 
 In a multiset, `ms.erase(x)` removes **all** copies of `x`. To remove one copy use `ms.erase(ms.find(x))`.

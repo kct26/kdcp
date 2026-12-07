@@ -13,7 +13,7 @@ For example `3 1 2 4 1`: round 1 removes 1 and 2 (each is smaller than its right
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with a₁ … aₙ.
+The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
@@ -21,9 +21,9 @@ For each test case print the number of rounds.
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ n ≤ 2·10⁵
-- 1 ≤ aᵢ ≤ 10⁹
+- $1 \le T \le 30$
+- $1 \le n \le 2 \cdot 10^5$
+- $1 \le a_i \le 10^9$
 
 ## Sample
 

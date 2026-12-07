@@ -3,11 +3,17 @@ title: Expected Value
 summary: Linearity of expectation and expectation DP.
 ---
 
-**Linearity of expectation**: `E[X + Y] = E[X] + E[Y]`, even when X and Y are dependent. Break a complicated quantity into a sum of indicator variables and add up their probabilities.
+**Linearity of expectation**: $E[X + Y] = E[X] + E[Y]$, even when $X$ and $Y$ are dependent. Break a complicated quantity into a sum of indicator variables and add up their probabilities.
 
-**Expectation DP**: `E[state] = Σ P(move) · (cost + E[next state])`. If a state can loop to itself, move that term to the left side and solve for `E[state]`.
+**Expectation DP**:
 
-Example: on a random-order deletion game on a tree, node `v` is chosen directly iff it is picked before all its ancestors: probability `1 / depth(v)`. The answer is `Σ 1 / depth(v)`.
+$$
+E[\text{state}] = \sum_{\text{moves}} P(\text{move}) \cdot \big(\text{cost} + E[\text{next state}]\big)
+$$
+
+If a state can loop to itself, move that term to the left side and solve for $E[\text{state}]$.
+
+Example: in a random-order deletion game on a tree, node $v$ is chosen directly iff it is picked before all its ancestors, which happens with probability $\dfrac{1}{\mathrm{depth}(v)}$. The answer is $\displaystyle\sum_{v} \frac{1}{\mathrm{depth}(v)}$.
 
 ```cpp
 #include <bits/stdc++.h>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Ubuntu, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { CopyCode } from "@/components/CopyCode";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 // Ubuntu is the UI font used by Kattis

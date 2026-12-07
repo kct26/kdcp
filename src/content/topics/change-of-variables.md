@@ -5,13 +5,15 @@ summary: Swap what is a state and what is a value, or rotate coordinates.
 
 Sometimes the "obvious" formulation is too big, but a re-parameterization is small.
 
-**Swap state and value**: Knapsack with `W ≤ 10⁹` but values `≤ 10⁵`: instead of `dp[weight] = max value`, use `dp[value] = min weight`.
+**Swap state and value**: knapsack with capacity $W \le 10^9$ but values at most $10^5$. Instead of `dp[weight] = max value`, use `dp[value] = min weight`.
 
-**Manhattan → Chebyshev**: with `u = x + y`, `v = x − y`:
+**Manhattan → Chebyshev**: with $u = x + y$ and $v = x - y$,
 
-`|x₁ − x₂| + |y₁ − y₂| = max(|u₁ − u₂|, |v₁ − v₂|)`
+$$
+|x_1 - x_2| + |y_1 - y_2| = \max\big(|u_1 - u_2|,\ |v_1 - v_2|\big)
+$$
 
-so "max Manhattan distance" becomes `max(maxU − minU, maxV − minV)`.
+so the largest Manhattan distance becomes $\max\big(u_{\max} - u_{\min},\ v_{\max} - v_{\min}\big)$.
 
 **Fix one variable**: iterate over the variable with the small range and solve the rest greedily or with a data structure.
 

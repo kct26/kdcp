@@ -19,10 +19,10 @@ For each test case print the message s.
 
 ## Constraints
 
-- 1 ≤ T ≤ 25
-- 1 ≤ n ≤ 10⁵
-- Every word is made of lowercase letters; in one test case the total length of all words is at most 10⁶, the total of all k is at most 10⁶, and |s| ≤ 10⁶
-- 1 ≤ positions ≤ 10⁶
+- $1 \le T \le 25$
+- $1 \le n \le 10^5$
+- Every word is made of lowercase letters; in one test case the total length of all words is at most $10^6$, the total of all $k$ is at most $10^6$, and $|s| \le 10^6$
+- $1 \le positions \le 10^6$
 
 ## Sample
 
@@ -40,4 +40,4 @@ abcab
 zzz
 ```
 
-Copying every clue letter by letter can take |t| · k steps, which is far too many. Each position of s needs to be written only once: keep the positions that are still empty in a `set` (or a "next empty position" jump array) and fill only those.
+Copying every clue letter by letter can take $|t| \cdot k$ steps, which is far too many. Each position of s needs to be written only once: keep the positions that are still empty in a `set` (or a "next empty position" jump array) and fill only those.

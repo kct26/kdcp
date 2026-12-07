@@ -3,11 +3,11 @@ title: Stack
 summary: Last in, first out and the monotonic stack trick.
 ---
 
-A stack supports `push`, `pop` and `top` in O(1). Classic uses: bracket matching, expression evaluation, iterative DFS.
+A stack supports `push`, `pop` and `top` in $O(1)$. Classic uses: bracket matching, expression evaluation, iterative DFS.
 
 ## Monotonic stack
 
-To find, for every element, the **nearest smaller value to the left**, keep a stack of indices whose values are increasing. Before pushing `i`, pop everything `≥ a[i]`: those can never be an answer for anything to the right. Each index is pushed and popped once, so the whole pass is O(n).
+To find, for every element, the **nearest smaller value to the left**, keep a stack of indices whose values are increasing. Before pushing `i`, pop everything $\ge a_i$: those can never be an answer for anything to the right. Each index is pushed and popped once, so the whole pass is $O(n)$.
 
 ```cpp
 #include <bits/stdc++.h>

@@ -5,9 +5,9 @@ summary: Prefix sums, monotonic queues and segment trees inside the DP loop.
 
 If the state space is fine but each transition loops over a range, speed up the range query:
 
-- **Prefix sums**: `dp[i] = Σ dp[j]` for `j` in a window → O(1) per state (Candies).
-- **Monotonic deque**: `dp[i] = min dp[j]` over a sliding window.
-- **Segment tree / BIT**: `dp[i] = max dp[j] + w` over `h[j] < h[i]` (Flowers).
+- **Prefix sums**: $dp[i] = \sum dp[j]$ over $j$ in a window, so $O(1)$ per state (Candies).
+- **Monotonic deque**: $dp[i] = \min dp[j]$ over a sliding window.
+- **Segment tree / BIT**: $dp[i] = \max\, dp[j] + w$ over all $j$ with $h_j < h_i$ (Flowers).
 - **Sort events**: process projects by end time and binary search the last compatible one.
 
 ```cpp

@@ -5,11 +5,11 @@ order: 3
 lesson: bit-manipulation
 ---
 
-You are given n non-negative integers a₁ … aₙ and a number k. Choose exactly k different positions. What is the largest possible bitwise AND of the chosen elements?
+You are given n non-negative integers $a_1, \ldots, a_n$ and a number k. Choose exactly k different positions. What is the largest possible bitwise AND of the chosen elements?
 
 ## Input
 
-The first line holds T. Each test case has a line with n and k, then a line with a₁ … aₙ.
+The first line holds T. Each test case has a line with n and k, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
@@ -17,9 +17,9 @@ For each test case print the largest AND.
 
 ## Constraints
 
-- 1 ≤ T ≤ 24
-- 1 ≤ k ≤ n ≤ 2·10⁵, and the sum of n over all test cases is at most 2·10⁵
-- 0 ≤ aᵢ < 2³⁰
+- $1 \le T \le 24$
+- $1 \le k \le n \le 2 \cdot 10^5, and the sum of n over all test cases is at most 2 \cdot 10^5$
+- $0 \le a_i < 2^{30}$
 
 ## Sample
 

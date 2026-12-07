@@ -9,17 +9,17 @@ Print a list of n integers in reverse order: the last element first and the firs
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with a₁ … aₙ.
+The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
-For each test case print aₙ … a₁ on one line, separated by spaces.
+For each test case print $a_n, \ldots, a_1$ on one line, separated by spaces.
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ n ≤ 10⁵
-- −10⁹ ≤ aᵢ ≤ 10⁹
+- $1 \le T \le 30$
+- $1 \le n \le 10^5$
+- $-10^9 \le a_i \le 10^9$
 
 ## Sample
 
@@ -36,4 +36,4 @@ For each test case print aₙ … a₁ on one line, separated by spaces.
 8
 ```
 
-Store the values in a `vector`, then loop the index from n − 1 down to 0 (or call `reverse`).
+Store the values in a `vector`, then loop the index from $n - 1$ down to $0$ (or call `reverse`).

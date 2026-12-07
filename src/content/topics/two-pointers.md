@@ -1,14 +1,14 @@
 ---
 title: Two Pointers
-summary: Move two indices monotonically to turn O(n²) scans into O(n).
+summary: Move two indices forward only, turning O(n²) scans into O(n).
 ---
 
-When a window `[l, r]` that is valid stays valid after shrinking (or the condition is monotonic), advance `r` and move `l` forward only as needed. Each pointer moves at most n times → O(n).
+When a window $[l, r]$ that is valid stays valid after shrinking (or the condition is monotonic), advance $r$ and move $l$ forward only as needed. Each pointer moves at most $n$ times, so the total is $O(n)$.
 
 Two flavours:
 
-- **Sliding window**: both pointers move right (longest subarray with sum ≤ k).
-- **Opposite ends**: on a sorted array, `l` from the left, `r` from the right (pair with given sum).
+- **Sliding window**: both pointers move right (longest subarray with sum $\le k$).
+- **Opposite ends**: on a sorted array, $l$ from the left, $r$ from the right (pair with given sum).
 
 ```cpp
 #include <bits/stdc++.h>

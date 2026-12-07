@@ -3,12 +3,12 @@ title: Lowest Common Ancestor
 summary: Binary lifting for LCA, k-th ancestor and path queries.
 ---
 
-**Binary lifting**: `up[k][v]` = the 2ᵏ-th ancestor of `v`. To jump `d` levels, decompose `d` into powers of two.
+**Binary lifting**: `up[k][v]` = the $2^k$-th ancestor of $v$. To jump $d$ levels, write $d$ as a sum of powers of two.
 
-LCA(u, v): lift the deeper node to the same depth; if equal, done. Otherwise lift both from the highest power down while their ancestors differ; the answer is the parent.
+$\mathrm{LCA}(u, v)$: lift the deeper node to the same depth; if equal, done. Otherwise lift both from the highest power down while their ancestors differ; the answer is the parent.
 
-- Distance: `depth[u] + depth[v] − 2·depth[lca]`.
-- Path counts: add +1 at u and v, −1 at lca and parent(lca), then sum subtrees.
+- Distance: $\mathrm{depth}(u) + \mathrm{depth}(v) - 2 \cdot \mathrm{depth}(\mathrm{lca})$.
+- Path counts: add $+1$ at $u$ and $v$, $-1$ at the LCA and at its parent, then sum subtrees.
 
 ```cpp
 #include <bits/stdc++.h>

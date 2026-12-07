@@ -5,16 +5,16 @@ summary: Treat integers as sets of bits. Fast, compact, and everywhere.
 
 | Expression | Meaning |
 | --- | --- |
-| `x >> i & 1` | i-th bit of x |
-| `x \| (1 << i)` | set bit i |
-| `x & ~(1 << i)` | clear bit i |
+| `x >> i & 1` | bit $i$ of $x$ |
+| `x \| (1 << i)` | set bit $i$ |
+| `x & ~(1 << i)` | clear bit $i$ |
 | `x & -x` | lowest set bit |
 | `x & (x - 1)` | remove lowest set bit |
 | `__builtin_popcount(x)` | number of set bits (`ll` suffix for 64-bit) |
 
-**XOR facts**: `a ^ a = 0`, `a ^ 0 = a`, XOR is associative and commutative, so prefix XORs work exactly like prefix sums.
+**XOR facts**: $a \oplus a = 0$ and $a \oplus 0 = a$, and XOR is associative and commutative, so prefix XORs work exactly like prefix sums.
 
-**Subset enumeration**: a mask `0 … 2ⁿ−1` describes a subset of n items.
+**Subset enumeration**: each mask from $0$ to $2^n - 1$ describes a subset of $n$ items.
 
 ```cpp
 #include <bits/stdc++.h>

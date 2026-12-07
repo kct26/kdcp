@@ -3,14 +3,19 @@ title: Suffix Array
 summary: Sort all suffixes of a string; add LCP for substring problems.
 ---
 
-The suffix array lists the starting positions of all suffixes in sorted order. Build it by **prefix doubling**: sort by the first `2ᵏ` characters using the ranks of the first `2ᵏ⁻¹`.
+The suffix array lists the starting positions of all suffixes in sorted order. Build it by **prefix doubling**: sort by the first $2^k$ characters using the ranks of the first $2^{k-1}$.
 
-The **LCP array** (`lcp[i]` = longest common prefix of suffixes `sa[i]` and `sa[i+1]`) is computed in O(n) with Kasai's algorithm.
+The **LCP array** (`lcp[i]` = longest common prefix of suffixes `sa[i]` and `sa[i+1]`) is computed in $O(n)$ with Kasai's algorithm.
 
 Applications:
 
-- Number of distinct substrings = `n(n+1)/2 − Σ lcp`.
-- Longest repeated substring = `max lcp`.
+- Number of distinct substrings:
+
+$$
+\frac{n(n+1)}{2} - \sum_i \mathit{lcp}[i]
+$$
+
+- Longest repeated substring = $\max_i \mathit{lcp}[i]$.
 - Pattern search by binary search over the suffix array.
 
 ```cpp

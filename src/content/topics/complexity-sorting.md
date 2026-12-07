@@ -5,24 +5,24 @@ summary: Estimate running time before you code, then lean on vector and sort.
 
 ## Estimating complexity
 
-A judge executes roughly **10⁸ simple operations per second**. Read the constraints first: they tell you which complexity is expected.
+A judge executes roughly **$10^8$ simple operations per second**. Read the constraints first: they tell you which complexity is expected.
 
-| n ≤ | Target |
+| $n \le$ | Target |
 | --- | --- |
-| 10 | O(n!) |
-| 20 | O(2ⁿ · n) |
-| 500 | O(n³) |
-| 5 000 | O(n²) |
-| 10⁶ | O(n log n) |
-| 10⁹+ | O(log n) or O(1) |
+| $10$ | $O(n!)$ |
+| $20$ | $O(2^n \cdot n)$ |
+| $500$ | $O(n^3)$ |
+| $5000$ | $O(n^2)$ |
+| $10^6$ | $O(n \log n)$ |
+| $10^9$ and more | $O(\log n)$ or $O(1)$ |
 
 ## vector
 
-`std::vector` is a dynamic array: O(1) random access, amortized O(1) `push_back`. Prefer it over raw arrays.
+`std::vector` is a dynamic array: $O(1)$ random access and amortized $O(1)$ `push_back`. Prefer it over raw arrays.
 
 ## Sorting
 
-`std::sort` runs in O(n log n). Pass a comparator (a strict weak ordering) for custom orders. Sorting is often the first step that unlocks greedy, two pointers, or binary search.
+`std::sort` runs in $O(n \log n)$. Pass a comparator (a strict weak ordering) for custom orders. Sorting is often the first step that unlocks greedy, two pointers, or binary search.
 
 ```cpp
 #include <bits/stdc++.h>

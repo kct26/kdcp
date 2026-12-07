@@ -17,9 +17,9 @@ For each query print the number of columns in which all chosen rows have a 1.
 
 ## Constraints
 
-- 1 ≤ T ≤ 3
-- 1 ≤ n ≤ 300, 1 ≤ m ≤ 4096, 1 ≤ q ≤ 20000
-- 1 ≤ t ≤ n, and the sum of t over the queries of one test case is at most 2·10⁵
+- $1 \le T \le 3$
+- $1 \le n \le 300, 1 \le m \le 4096, 1 \le q \le 20000$
+- $1 \le t \le n, and the sum of t over the queries of one test case is at most 2 \cdot 10^5$
 
 ## Sample
 

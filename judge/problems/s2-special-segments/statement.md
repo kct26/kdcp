@@ -5,13 +5,13 @@ order: 4
 lesson: stack
 ---
 
-Picture n towers of **distinct** heights a₁ … aₙ standing in a line. Two towers at positions l < r can **see each other** when every tower strictly between them is lower than both of them. Two neighbouring towers always see each other, since nothing stands between them.
+Picture n towers of **distinct** heights $a_1, \ldots, a_n$ standing in a line. Two towers at positions l < r can **see each other** when every tower strictly between them is lower than both of them. Two neighbouring towers always see each other, since nothing stands between them.
 
 Count the pairs (l, r) that can see each other.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with a₁ … aₙ (all different).
+The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$ (all different).
 
 ## Output
 
@@ -19,9 +19,9 @@ For each test case print the number of pairs.
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ n ≤ 2·10⁵
-- 1 ≤ aᵢ ≤ 10⁹, all aᵢ distinct
+- $1 \le T \le 30$
+- $1 \le n \le 2 \cdot 10^5$
+- $1 \le a_i \le 10^9, all a_i distinct$
 
 ## Sample
 

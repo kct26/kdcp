@@ -3,9 +3,13 @@ title: Sparse Table
 summary: O(1) range minimum on a static array.
 ---
 
-`sp[k][i]` = min of `a[i … i + 2ᵏ − 1]`. Build: `sp[k][i] = min(sp[k−1][i], sp[k−1][i + 2ᵏ⁻¹])`.
+`sp[k][i]` = minimum of $a_i, \ldots, a_{i + 2^k - 1}$ (a block of length $2^k$). Build it with
 
-For a query `[l, r]`, let `k = ⌊log₂(r − l + 1)⌋`. The two blocks `[l, l + 2ᵏ)` and `(r − 2ᵏ, r]` cover the range and may overlap: fine for **idempotent** operations (min, max, gcd, AND, OR): giving O(1).
+$$
+sp[k][i] = \min\big(sp[k-1][i],\ sp[k-1][i + 2^{k-1}]\big)
+$$
+
+For a query from $l$ to $r$, let $k = \lfloor \log_2 (r - l + 1) \rfloor$. The block of length $2^k$ starting at $l$ and the block of length $2^k$ ending at $r$ cover the range. They may overlap, which is fine for **idempotent** operations (min, max, gcd, AND, OR), giving $O(1)$ per query.
 
 No updates allowed. For sums, use prefix sums instead.
 

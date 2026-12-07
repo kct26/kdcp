@@ -9,7 +9,7 @@ Variants:
 
 - **Multi-source BFS**: push all sources at distance 0 (Monsters).
 - **Grid BFS**: neighbours are the 4 adjacent cells.
-- **0-1 BFS**: edge weights 0 or 1: use a deque, push 0-edges to the front, 1-edges to the back.
+- **0-1 BFS**: when every edge weight is $0$ or $1$, use a deque: push across a $0$-edge to the front and across a $1$-edge to the back.
 
 ```cpp
 #include <bits/stdc++.h>

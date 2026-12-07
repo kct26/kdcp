@@ -7,8 +7,8 @@ Root the tree, run DFS, and compute `dp[u]` from `dp[children]`. Examples: max i
 
 **Rerooting**: to get the answer *for every possible root*, do two passes:
 
-1. Down pass: `down[u]` = answer for u's subtree.
-2. Up pass: `up[v]` = answer for the part of the tree **outside** v's subtree, computed from `up[u]` and v's siblings (use prefix/suffix aggregates if the combine is not invertible).
+1. Down pass: `down[u]` = answer for the subtree of $u$.
+2. Up pass: `up[v]` = answer for the part of the tree **outside** the subtree of $v$, computed from `up[u]` (where $u$ is the parent of $v$) and the siblings of $v$ (use prefix/suffix aggregates if the combine is not invertible).
 
 ```cpp
 #include <bits/stdc++.h>

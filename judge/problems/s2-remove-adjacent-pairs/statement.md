@@ -19,8 +19,8 @@ For each test case print the final string, or `-` if nothing is left.
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ |s| ≤ 2·10⁵, lowercase English letters only
+- $1 \le T \le 30$
+- $1 \le |s| \le 2 \cdot 10^5, lowercase English letters only$
 
 ## Sample
 

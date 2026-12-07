@@ -21,9 +21,9 @@ For every operation of type 3, print the reported value on its own line.
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ q ≤ 2·10⁵
-- −10⁹ ≤ x ≤ 10⁹
+- $1 \le T \le 30$
+- $1 \le q \le 2 \cdot 10^5$
+- $-10^9 \le x \le 10^9$
 
 ## Sample
 

@@ -3,9 +3,15 @@ title: Divide and Conquer
 summary: Split, solve halves recursively, combine.
 ---
 
-Split the input into halves, solve each recursively, then **combine**. If combining costs O(n), the recurrence `T(n) = 2T(n/2) + O(n)` gives O(n log n).
+Split the input into halves, solve each recursively, then **combine**. If combining costs $O(n)$, the recurrence
 
-Merge sort is the template. Its merge step can also count things that cross the middle, e.g. **inversions**: pairs `i < j` with `a[i] > a[j]`.
+$$
+T(n) = 2\,T\left(\frac{n}{2}\right) + O(n)
+$$
+
+gives $O(n \log n)$.
+
+Merge sort is the template. Its merge step can also count things that cross the middle, e.g. **inversions**: pairs $i < j$ with $a_i > a_j$.
 
 ```cpp
 #include <bits/stdc++.h>

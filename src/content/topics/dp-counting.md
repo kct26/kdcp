@@ -5,8 +5,14 @@ summary: Count configurations by mixing DP states with binomial coefficients.
 
 Many counting problems combine both tools:
 
-- **Grid paths with obstacles**: paths from `(1,1)` to `(i,j)` avoiding blocked cells: sort obstacles, `dp[i] = paths(start → i) − Σ dp[j] · paths(j → i)` over obstacles `j` before `i`. O(k²) instead of O(HW).
-- **Partitions / distributions**: `dp[i][j]` = ways using first i items with total j, multiplied by a binomial when items are distinguishable.
+- **Grid paths with obstacles**: count paths from $(1, 1)$ to $(i, j)$ that avoid blocked cells. Sort the obstacles and, for each obstacle $i$, subtract the paths that already hit an earlier obstacle $j$:
+
+$$
+dp[i] = \mathrm{paths}(\text{start} \to i) - \sum_{j \text{ before } i} dp[j] \cdot \mathrm{paths}(j \to i)
+$$
+
+  This is $O(k^2)$ for $k$ obstacles instead of $O(H \cdot W)$.
+- **Partitions / distributions**: `dp[i][j]` = number of ways using the first $i$ items with total $j$, multiplied by a binomial coefficient when the items are distinguishable.
 - **Inserting elements one by one**: count permutations with a pattern by inserting values in increasing order (Permutation, AtCoder DP T).
 
 ```cpp

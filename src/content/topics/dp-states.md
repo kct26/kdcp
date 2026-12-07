@@ -7,7 +7,7 @@ When a straightforward DP fails, the state is usually missing something. Ask: *w
 
 - **Last choice**: Vacation: `dp[i][last activity]`.
 - **Counting vs. order**: Coin Combinations I counts ordered ways (loop sums outside), II counts unordered ways (loop coins outside).
-- **LIS in O(n log n)**: `d[len]` = smallest possible tail of an increasing subsequence of length `len`; update with `lower_bound`.
+- **LIS in $O(n \log n)$**: `d[len]` = smallest possible last element of an increasing subsequence of length `len`; update it with `lower_bound`.
 
 ```cpp
 #include <bits/stdc++.h>

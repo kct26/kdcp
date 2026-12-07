@@ -3,11 +3,11 @@ title: Sieve of Eratosthenes
 summary: All primes up to N, plus smallest-prime-factor tables for fast factorization.
 ---
 
-Mark every multiple of each prime as composite, starting from `p²`. What remains unmarked is prime.
+Mark every multiple of each prime as composite, starting from $p^2$. What remains unmarked is prime.
 
-Storing the **smallest prime factor** `spf[x]` instead of a boolean lets you factorize any `x ≤ N` in O(log x) by repeatedly dividing by `spf[x]`.
+Storing the **smallest prime factor** `spf[x]` instead of a boolean lets you factorize any $x \le N$ in $O(\log x)$ by repeatedly dividing by `spf[x]`.
 
-A divisor-style sieve (loop `i` and add to all multiples) computes divisor counts/sums for all numbers in O(N log N).
+A divisor-style sieve (loop `i` and add to all multiples) computes divisor counts/sums for all numbers in $O(N \log N)$, because $\dfrac{N}{1} + \dfrac{N}{2} + \cdots + \dfrac{N}{N} \approx N \ln N$.
 
 ```cpp
 #include <bits/stdc++.h>

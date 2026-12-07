@@ -3,11 +3,27 @@ title: Inclusion–Exclusion & Möbius
 summary: Count by alternating over intersections; Möbius inversion for gcd problems.
 ---
 
-**Inclusion–exclusion**: `|A₁ ∪ … ∪ A_k| = Σ|Aᵢ| − Σ|Aᵢ ∩ Aⱼ| + …`. Enumerate subsets of conditions with a bitmask; sign is `(−1)^(size+1)`.
+**Inclusion–exclusion**:
 
-**Möbius function** `μ(n)`: 0 if n has a squared prime factor, otherwise `(−1)^(number of prime factors)`. Key fact: `Σ_{d | n} μ(d) = [n = 1]`.
+$$
+|A_1 \cup \cdots \cup A_k| = \sum_i |A_i| - \sum_{i < j} |A_i \cap A_j| + \sum_{i < j < l} |A_i \cap A_j \cap A_l| - \cdots
+$$
 
-Counting coprime pairs: `#{(i, j) : gcd(aᵢ, aⱼ) = 1} = Σ_d μ(d) · C(cnt[d], 2)`, where `cnt[d]` = how many elements are divisible by d.
+Enumerate subsets of conditions with a bitmask; a subset of size $s$ gets the sign $(-1)^{s+1}$.
+
+**Möbius function** $\mu(n)$: $0$ if $n$ has a squared prime factor, otherwise $(-1)^k$ where $k$ is the number of prime factors. Key fact:
+
+$$
+\sum_{d \mid n} \mu(d) = \begin{cases} 1 & \text{if } n = 1 \\ 0 & \text{otherwise} \end{cases}
+$$
+
+Counting coprime pairs:
+
+$$
+\#\{\, i < j : \gcd(a_i, a_j) = 1 \,\} = \sum_{d} \mu(d) \binom{\mathit{cnt}[d]}{2}
+$$
+
+where $\mathit{cnt}[d]$ is how many elements are divisible by $d$.
 
 ```cpp
 #include <bits/stdc++.h>

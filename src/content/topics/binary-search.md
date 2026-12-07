@@ -3,9 +3,9 @@ title: Binary Search
 summary: Search a sorted array or binary search on the answer.
 ---
 
-If a predicate `ok(x)` is monotonic (false … false, true … true), binary search finds the first true in O(log range) checks.
+If a predicate `ok(x)` is monotonic (false … false, true … true), binary search finds the first true in $O(\log R)$ checks, where $R$ is the size of the search range.
 
-**Binary search on the answer**: instead of computing the optimum directly, ask "can we achieve at least x?" and search for the boundary. This often turns an optimization problem into an easier decision problem.
+**Binary search on the answer**: instead of computing the optimum directly, ask "can we achieve at least $x$?" and search for the boundary. This often turns an optimization problem into an easier decision problem.
 
 Write it with an invariant to avoid off-by-one bugs: `lo` is always false, `hi` is always true.
 

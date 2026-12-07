@@ -1,14 +1,14 @@
 ---
 title: Digit DP
-summary: Count numbers in [L, R] with a digit property.
+summary: Count the numbers from L to R whose digits have some property.
 ---
 
-Count `f(R) − f(L − 1)` where `f(X)` counts valid numbers in `[0, X]`. Build the number digit by digit from the most significant, tracking:
+Answer $f(R) - f(L - 1)$, where $f(X)$ counts the valid numbers from $0$ to $X$. Build the number digit by digit from the most significant, tracking:
 
 - `pos`: current position;
-- `tight`: whether the prefix equals X's prefix (limits the next digit);
+- `tight`: whether the prefix equals the prefix of $X$ (this limits the next digit);
 - `started`: whether we passed leading zeros (if they matter);
-- the problem-specific state (digit sum mod D, previous digit, …).
+- the problem-specific state (digit sum modulo $D$, previous digit, …).
 
 Memoize only the non-tight states, or include `tight` in the key.
 

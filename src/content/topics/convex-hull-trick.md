@@ -1,12 +1,18 @@
 ---
 title: Convex Hull Trick & Li Chao Tree
-summary: dp[i] = min over j of (m_j · x_i + b_j) in O(log n).
+summary: Speed up DP whose transition takes the minimum over a set of lines.
 ---
 
-If a transition looks like `dp[i] = min_j (dp[j] + b(j) · a(i))`, each `j` is a **line** `y = m·x + c` and you query the lowest line at `x = a(i)`.
+If a transition looks like
 
-- **Monotonic CHT**: slopes added in sorted order and queries sorted too: deque, O(1) amortized.
-- **Li Chao tree**: arbitrary insertion order and queries: a segment tree over x where each node keeps the line that wins at its midpoint. O(log C) per operation, very hard to get wrong.
+$$
+dp[i] = \min_{j} \big(dp[j] + b(j) \cdot a(i)\big),
+$$
+
+each $j$ is a **line** $y = m x + c$ with $m = b(j)$ and $c = dp[j]$, and you query the lowest line at $x = a(i)$.
+
+- **Monotonic CHT**: slopes added in sorted order and queries sorted too: deque, $O(1)$ amortized.
+- **Li Chao tree**: arbitrary insertion order and queries: a segment tree over x where each node keeps the line that wins at its midpoint. $O(\log C)$ per operation, where $C$ is the range of $x$, and very hard to get wrong.
 
 ```cpp
 #include <bits/stdc++.h>

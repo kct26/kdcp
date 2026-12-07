@@ -33,8 +33,8 @@ export default async function TopicPage({ params }: Props) {
       <p className="mt-8 font-mono text-xs text-muted">
         Month {String(month.n).padStart(2, "0")} · {month.title}
       </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight">{t.title}</h1>
-      <p className="mt-2 text-muted">{t.summary}</p>
+      <h1 className="mt-2 text-4xl font-bold tracking-tight">{t.title}</h1>
+      <p className="mt-3 text-lg text-muted">{t.summary}</p>
 
       <article className="prose mt-10" dangerouslySetInnerHTML={{ __html: html }} />
 

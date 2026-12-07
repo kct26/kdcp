@@ -5,7 +5,7 @@ summary: Single-source shortest paths with non-negative weights.
 
 Keep a min-heap of `(distance, node)`. Pop the closest node; if the popped distance is stale, skip it; otherwise relax its edges.
 
-**Negative edges break Dijkstra**: use Bellman-Ford (O(VE)) instead. For all pairs on small graphs, use Floyd-Warshall (O(V³)).
+**Negative edges break Dijkstra**: use Bellman-Ford, $O(VE)$, instead. For all pairs on small graphs, use Floyd-Warshall, $O(V^3)$.
 
 Useful trick: run Dijkstra on an **expanded state** `(node, extra info)`: e.g. "have I used the discount coupon yet?".
 

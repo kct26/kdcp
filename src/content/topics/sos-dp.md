@@ -1,13 +1,19 @@
 ---
 title: SOS DP (Sum over Subsets)
-summary: For every mask, aggregate f over all its submasks in O(2ⁿ · n).
+summary: For every mask, add up f over all its submasks in O(n · 2ⁿ) time.
 ---
 
-Naively, `F[mask] = Σ f[sub]` over submasks costs O(3ⁿ). SOS DP handles **one bit at a time**: after processing bit `i`, `F[mask]` includes submasks that differ from `mask` only in bits `≤ i`.
+We want, for every mask,
+
+$$
+F[\mathit{mask}] = \sum_{\mathit{sub} \subseteq \mathit{mask}} f[\mathit{sub}]
+$$
+
+Doing it naively over all submasks costs $O(3^n)$. SOS DP handles **one bit at a time**: after processing bit $i$, `F[mask]` includes the submasks that differ from `mask` only in bits $0, \ldots, i$. That is $O(n \cdot 2^n)$ in total.
 
 Swap the direction to sum over **supermasks**. Undo it (Möbius transform) by subtracting instead of adding.
 
-Typical questions: "for each x, how many `y` with `x & y = y`?", "how many with `x & y = 0`?" (query the complement), "how many with `x | y = x`?".
+Typical questions: "for each $x$, how many $y$ have `x & y == y`?", "how many have `x & y == 0`?" (query the complement), "how many have `x | y == x`?".
 
 ```cpp
 #include <bits/stdc++.h>

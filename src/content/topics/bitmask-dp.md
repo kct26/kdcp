@@ -5,9 +5,9 @@ summary: DP over subsets when n ≤ 20.
 
 The state includes a **mask** of which items are used. Common shapes:
 
-- `dp[mask][last]`: Hamiltonian paths / TSP: O(2ⁿ · n²).
+- `dp[mask][last]`: Hamiltonian paths / TSP in $O(2^n \cdot n^2)$.
 - `dp[mask]`: assign items one by one; the next index is `popcount(mask)` (Matching).
-- **Submask enumeration**: `for (s = m; s; s = (s − 1) & m)` iterates all submasks; over all masks it is O(3ⁿ) total.
+- **Submask enumeration**: `for (s = m; s; s = (s - 1) & m)` iterates all submasks; over all masks it is $O(3^n)$ in total.
 - `dp[mask] = (rides, last weight)`: pair-valued states (Elevator Rides).
 
 ```cpp

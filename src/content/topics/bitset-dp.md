@@ -6,10 +6,10 @@ summary: Speed up boolean DP transitions 64× with bitwise operations.
 When a DP table is **boolean** and the transition is a shift / OR / AND of a whole row, store each row as a `bitset`:
 
 - Subset sum: `dp |= dp << w`.
-- Reachability in a DAG: `reach[u] = {u} ∪ OR of reach[v]` over edges: process in reverse topological order.
+- Reachability in a DAG: `reach[u]` is $u$ itself plus the OR of `reach[v]` over the edges $u \to v$; process nodes in reverse topological order.
 - Transitive closure / counting triangles: `(adj[u] & adj[v]).count()`.
 
-With n = 5·10⁴ the n²/64 ≈ 4·10⁷ word operations fit easily.
+With $n = 5 \cdot 10^4$, the $\dfrac{n^2}{64} \approx 4 \cdot 10^7$ word operations fit easily.
 
 ```cpp
 #include <bits/stdc++.h>

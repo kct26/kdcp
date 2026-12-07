@@ -3,9 +3,9 @@ title: Merge Small to Large
 summary: Always merge the smaller set into the larger one for O(n log n) total.
 ---
 
-When merging sets repeatedly, insert elements of the **smaller** set into the **larger** one. Each element moves only when its set at least doubles in size, so it moves at most O(log n) times.
+When merging sets repeatedly, insert elements of the **smaller** set into the **larger** one. Each element moves only when its set at least doubles in size, so it moves at most $O(\log n)$ times.
 
-On trees: compute a set (or map) for every subtree by merging children's sets into the largest child's. Use `swap` to adopt the child's container in O(1).
+On trees: compute a set (or map) for every subtree by merging children's sets into the largest child's. Use `swap` to adopt the child's container in $O(1)$.
 
 ```cpp
 #include <bits/stdc++.h>

@@ -42,13 +42,16 @@ body { background: var(--bg); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--brand); color: #111114; }
 
 /* ---------- article prose ---------- */
-.prose { font-size: 15px; line-height: 1.75; }
+.prose { font-size: 17px; line-height: 1.8; }
 .prose > * + * { margin-top: 1rem; }
 .prose h2 { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; margin-top: 2.25rem; }
 .prose h3 { font-weight: 500; margin-top: 1.5rem; }
 .prose ul, .prose ol { padding-left: 1.25rem; }
 .prose ul { list-style: disc; }
 .prose ol { list-style: decimal; }
+/* KaTeX math: slightly smaller than KaTeX's default, wide formulas scroll instead of overflowing */
+.prose .katex { font-size: 1.08em; }
+.prose .math-block { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
 .prose li + li { margin-top: 0.35rem; }
 .prose li::marker { color: var(--muted); }
 .prose strong { font-weight: 500; }
@@ -59,37 +62,36 @@ body { background: var(--bg); -webkit-font-smoothing: antialiased; }
   padding: 0.1em 0.35em; border-radius: 5px;
 }
 .prose .table { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
-.prose table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 16px; }
 .prose th { text-align: left; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--head-fg); background: var(--head); }
 .prose th, .prose td { padding: 0.5rem 0.9rem; border-bottom: 1px solid var(--line); }
 .prose tr:last-child td { border-bottom: 0; }
 
-/* ---------- code blocks (Kattis editor look) ---------- */
+/* ---------- code blocks (light, like USACO Guide / cp-algorithms) ---------- */
 .code {
   margin-top: 1.25rem; border-radius: 10px; overflow: hidden;
-  background: #3d3d40; border: 1px solid #4d4d52;
+  background: #fafbfc; border: 1px solid var(--line);
 }
-.code-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.6rem; }
-.code-file {
-  background: #0f0f10; color: #fff; font-size: 13px;
-  padding: 0.3rem 0.75rem; border-radius: 6px;
+.code-bar {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem 0.4rem 1rem;
+  background: var(--soft); border-bottom: 1px solid var(--line);
 }
-.code-lang, .code .copy {
-  font-size: 12px; color: #e5e5e5; padding: 0.25rem 0.7rem;
-  border: 1px solid #8a8a8a; border-radius: 6px; background: transparent;
+.code-lang { font-size: 13px; font-weight: 600; color: var(--muted); }
+.code .copy {
+  margin-left: auto; font-size: 13px; color: var(--fg); padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--card);
+  cursor: pointer; transition: background 0.15s;
 }
-.code-lang { margin-left: auto; }
-.code .copy { cursor: pointer; transition: background 0.15s; }
-.code .copy:hover { background: #4a4a4e; }
+.code .copy:hover { background: var(--soft); }
 .code pre {
-  font-family: var(--font-mono); font-size: 13px; line-height: 1.7;
-  padding: 0.85rem 0; overflow-x: auto; background: #1d1f21 !important;
+  font-family: var(--font-mono); font-size: 15px; line-height: 1.65;
+  padding: 0.9rem 0; overflow-x: auto; background: #fafbfc !important;
 }
 .code pre code { counter-reset: line; display: block; min-width: max-content; padding-right: 1.25rem; }
 .code .line::before {
   counter-increment: line; content: counter(line);
   display: inline-block; width: 2.25rem; margin-right: 1.1rem;
-  text-align: right; color: #8b8e8c;
+  text-align: right; color: #b0b3c0;
 }
 /* shell commands: no line numbers */
 .code.shell pre code { padding-left: 1.1rem; }
@@ -99,7 +101,7 @@ body { background: var(--bg); -webkit-font-smoothing: antialiased; }
 .prose .sample-box {
   margin-top: 0.5rem; padding: 0.9rem 1.25rem; overflow-x: auto;
   background: #f6f7f9; border: 1px solid var(--line); border-radius: 10px;
-  font-family: var(--font-mono); font-size: 14px; line-height: 1.7; color: var(--fg);
+  font-family: var(--font-mono); font-size: 15px; line-height: 1.7; color: var(--fg);
 }
 
 aside, details > div { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }

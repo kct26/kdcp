@@ -5,7 +5,7 @@ summary: Lazy propagation, walking down the tree, and merging rich node info.
 
 **Lazy propagation**: for range updates, store a pending tag on a node and push it to the children only when you descend. You must define how a tag changes the node's value and how two tags compose.
 
-**Descending the tree**: find the first index with prefix sum ≥ k, or the first position with value ≥ x, in O(log n) by choosing the left or right child at each step (not binary search + query, which is O(log² n)).
+**Descending the tree**: find the first index with prefix sum $\ge k$, or the first position with value $\ge x$, in $O(\log n)$ by choosing the left or right child at each step (not binary search + query, which is $O(\log^2 n)$).
 
 **Offline tricks**: sort queries by right endpoint and sweep (Distinct Values Queries).
 

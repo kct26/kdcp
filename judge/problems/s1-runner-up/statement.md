@@ -9,7 +9,7 @@ Among the n integers of a list, find the **second largest distinct value**: the 
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with a₁ … aₙ.
+The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
@@ -17,9 +17,9 @@ For each test case print the runner-up value, or `-1`.
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ n ≤ 10⁵
-- −10⁹ ≤ aᵢ ≤ 10⁹
+- $1 \le T \le 30$
+- $1 \le n \le 10^5$
+- $-10^9 \le a_i \le 10^9$
 
 ## Sample
 

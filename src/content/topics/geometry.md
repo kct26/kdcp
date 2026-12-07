@@ -3,12 +3,20 @@ title: Plane Geometry
 summary: Cross products, orientation, polygons and convex hull, all in integers.
 ---
 
-Almost everything starts with the **cross product** `cross(a, b) = aₓ·b_y − a_y·bₓ`:
+Almost everything starts with the **cross product**
 
-- `cross(b − a, c − a) > 0` → c is to the **left** of a→b (counter-clockwise), `< 0` right, `= 0` collinear.
-- **Polygon area** (shoelace): `½ |Σ cross(pᵢ, pᵢ₊₁)|`.
+$$
+a \times b = a_x b_y - a_y b_x
+$$
+
+- $(b - a) \times (c - a) > 0$ means $c$ is to the **left** of the line $a \to b$ (counter-clockwise); $< 0$ means right; $= 0$ means collinear.
+- **Polygon area** (shoelace formula):
+
+$$
+A = \frac{1}{2} \left| \sum_{i} p_i \times p_{i+1} \right|
+$$
 - **Segment intersection**: check orientations of each segment's endpoints relative to the other; handle collinear cases with bounding boxes.
-- **Pick's theorem**: `A = I + B/2 − 1` for lattice polygons.
+- **Pick's theorem**: for a lattice polygon with $I$ lattice points inside and $B$ on the boundary, $A = I + \dfrac{B}{2} - 1$.
 
 Use `long long` coordinates whenever possible; floating point only when unavoidable.
 

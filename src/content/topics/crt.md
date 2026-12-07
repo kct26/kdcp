@@ -1,13 +1,13 @@
 ---
 title: Chinese Remainder Theorem
-summary: Combine congruences x ≡ aᵢ (mod mᵢ) into one.
+summary: Combine several congruences x ≡ a (mod m) into one.
 ---
 
-If the moduli are pairwise coprime, the system `x ≡ aᵢ (mod mᵢ)` has a unique solution modulo `M = Π mᵢ`.
+If the moduli are pairwise coprime, the system $x \equiv a_i \pmod{m_i}$ has a unique solution modulo $M = m_1 m_2 \cdots m_k$.
 
-Merge congruences two at a time: this also works for **non-coprime** moduli: `x ≡ a (mod m)` and `x ≡ b (mod n)` is solvable iff `a ≡ b (mod gcd(m, n))`; the merged modulus is `lcm(m, n)`.
+Merge congruences two at a time; this also works for **non-coprime** moduli. The pair $x \equiv a \pmod{m}$ and $x \equiv b \pmod{n}$ is solvable iff $a \equiv b \pmod{\gcd(m, n)}$, and the merged modulus is $\operatorname{lcm}(m, n)$.
 
-Watch for overflow: the lcm can exceed 64 bits quickly, so use `__int128` in intermediate products.
+Watch for overflow: the $\operatorname{lcm}$ can exceed $64$ bits quickly, so use `__int128` in intermediate products.
 
 ```cpp
 #include <bits/stdc++.h>

@@ -5,21 +5,21 @@ order: 2
 lesson: map-multimap
 ---
 
-Replace each of n integers a₁ … aₙ by a positive integer bᵢ so that the order is kept exactly: aᵢ < aⱼ gives bᵢ < bⱼ, equal values get equal numbers, and aᵢ > aⱼ gives bᵢ > bⱼ. Among all such choices, make the largest bᵢ as small as possible, and print b.
+Replace each of $n$ integers $a_1, \ldots, a_n$ by a positive integer $b_i$ so that the order is kept exactly: $a_i < a_j$ gives $b_i < b_j$, equal values get equal numbers, and $a_i > a_j$ gives $b_i > b_j$. Among all such choices, make the largest $b_i$ as small as possible, and print $b$.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with a₁ … aₙ.
+The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
-For each test case print b₁ … bₙ on one line.
+For each test case print $b_1, \ldots, b_n$ on one line.
 
 ## Constraints
 
-- 1 ≤ T ≤ 20
-- 1 ≤ n ≤ 2·10⁵
-- −10¹² ≤ aᵢ ≤ 10¹²
+- $1 \le T \le 20$
+- $1 \le n \le 2 \cdot 10^5$
+- $-10^{12} \le a_i \le 10^{12}$
 
 ## Sample
 

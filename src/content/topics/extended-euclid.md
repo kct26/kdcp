@@ -1,13 +1,18 @@
 ---
 title: Extended Euclidean Algorithm
-summary: Solve ax + by = gcd(a, b), modular inverses for any modulus.
+summary: Solve a·x + b·y = gcd(a, b); modular inverses for any modulus.
 ---
 
-Besides `g = gcd(a, b)`, the extended algorithm returns `x, y` with `a·x + b·y = g`.
+Besides $g = \gcd(a, b)$, the extended algorithm returns $x, y$ with $a x + b y = g$.
 
-- **Linear Diophantine** `a·x + b·y = c` has a solution iff `g | c`. Scale the base solution by `c / g`; all solutions are `x + k·(b/g)`, `y − k·(a/g)`.
-- **Modular inverse** of `a` mod `m` exists iff `gcd(a, m) = 1`: it's the `x` from `a·x + m·y = 1`.
-- **Linear congruence** `a·x ≡ c (mod m)`: divide everything by g, then multiply by the inverse.
+- **Linear Diophantine equation** $a x + b y = c$ has a solution iff $g$ divides $c$. Multiply the base solution by $\dfrac{c}{g}$; all solutions are
+
+$$
+x + k \cdot \frac{b}{g}, \qquad y - k \cdot \frac{a}{g} \qquad (k \in \mathbb{Z})
+$$
+
+- **Modular inverse** of $a$ modulo $m$ exists iff $\gcd(a, m) = 1$: it is the $x$ from $a x + m y = 1$.
+- **Linear congruence** $a x \equiv c \pmod{m}$: divide everything by $g$, then multiply by the inverse.
 
 ```cpp
 #include <bits/stdc++.h>

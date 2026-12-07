@@ -3,9 +3,9 @@ title: Heavy-Light Decomposition
 summary: Split a tree into O(log n) chains per path for path queries with updates.
 ---
 
-For each node, the child with the largest subtree is **heavy**; other edges are light. Any root-to-node path crosses at most O(log n) light edges, so it is covered by O(log n) heavy chains.
+For each node, the child with the largest subtree is **heavy**; other edges are light. Any root-to-node path crosses at most $O(\log n)$ light edges, so it is covered by $O(\log n)$ heavy chains.
 
-Lay out the DFS so each heavy chain is contiguous (visit the heavy child first). A path `u → v` becomes O(log n) ranges on a segment tree.
+Lay out the DFS so each heavy chain is contiguous (visit the heavy child first). A path from $u$ to $v$ becomes $O(\log n)$ ranges on a segment tree.
 
 ```cpp
 #include <bits/stdc++.h>

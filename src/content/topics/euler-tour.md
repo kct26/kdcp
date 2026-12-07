@@ -3,11 +3,11 @@ title: Euler Tour on Trees
 summary: Flatten a tree so every subtree is a contiguous range.
 ---
 
-Record `tin[u]` when DFS enters u and `tout[u]` when it leaves. The subtree of u is exactly the positions `[tin[u], tout[u]]`, so subtree queries become **range queries** on an array (BIT / segment tree).
+Record `tin[u]` when DFS enters $u$ and `tout[u]` when it leaves. The subtree of $u$ is exactly the positions from `tin[u]` to `tout[u]`, so subtree queries become **range queries** on an array (BIT / segment tree).
 
-Path-to-root sums: add `+x` at `tin[u]` and `−x` at `tout[u] + 1`; the prefix sum at `tin[v]` gives the sum on the root→v path.
+Path-to-root sums: add $+x$ at `tin[u]` and $-x$ at `tout[u] + 1`; the prefix sum at `tin[v]` gives the sum on the path from the root to $v$.
 
-The other "Euler tour" stores every edge traversal (length 2n − 1); LCA = minimum depth between the two occurrences (RMQ with a sparse table).
+The other "Euler tour" stores every edge traversal (length $2n - 1$); the LCA is the node of minimum depth between the two occurrences (RMQ with a sparse table).
 
 ```cpp
 #include <bits/stdc++.h>

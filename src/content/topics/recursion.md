@@ -7,7 +7,7 @@ Every recursive function needs a **base case** and a step that moves toward it. 
 
 **Backtracking** builds a solution piece by piece, recursing on each choice and undoing it afterwards. Prune branches as early as possible.
 
-Watch the stack: default limits are ~1–8 MB; recursion depth above ~10⁵–10⁶ may crash.
+Watch the stack: default limits are ~1–8 MB; recursion depth above about $10^5$ to $10^6$ may crash.
 
 ```cpp
 #include <bits/stdc++.h>

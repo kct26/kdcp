@@ -1,14 +1,18 @@
 ---
 title: DP: Intervals & Games
-summary: dp[l][r] over subarrays, filled by increasing length.
+summary: DP over subarrays from l to r, filled by increasing length.
 ---
 
-When the answer for a segment `[l, r]` depends on smaller segments inside it, use `dp[l][r]`. Iterate by **length** so that all shorter segments are ready.
+When the answer for a segment $[l, r]$ depends on smaller segments inside it, use `dp[l][r]`. Iterate by **length** so that all shorter segments are ready.
 
 Two common shapes:
 
 - **Take from the ends** (two-player games): `dp[l][r]` = best score difference for the player to move.
-- **Split point** (merging slimes, matrix chain): `dp[l][r] = min over k of dp[l][k] + dp[k+1][r] + cost(l, r)`: O(n³).
+- **Split point** (merging slimes, matrix chain), which runs in $O(n^3)$:
+
+$$
+dp[l][r] = \min_{l \le k < r} \big(dp[l][k] + dp[k+1][r]\big) + \mathrm{cost}(l, r)
+$$
 
 ```cpp
 #include <bits/stdc++.h>

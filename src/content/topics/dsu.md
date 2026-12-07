@@ -5,10 +5,10 @@ summary: Merge sets and test connectivity in near-constant time and undo merges.
 
 A disjoint set union keeps a forest; each set is a tree identified by its root.
 
-- **Path compression** + **union by size** → almost O(1) per operation.
+- **Path compression** + **union by size** → almost $O(1)$ per operation.
 - Kruskal's MST: sort edges by weight, add an edge if its endpoints are in different sets.
 
-**Rollback**: drop path compression, keep union by size (depth stays O(log n)), and push every change on a stack so you can undo the last union. This powers offline dynamic connectivity (segment tree over time).
+**Rollback**: drop path compression, keep union by size (depth stays $O(\log n)$), and push every change on a stack so you can undo the last union. This powers offline dynamic connectivity (segment tree over time).
 
 ```cpp
 #include <bits/stdc++.h>

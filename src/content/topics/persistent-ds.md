@@ -3,15 +3,15 @@ title: Persistent Data Structures
 summary: Keep every past version by copying only the changed path.
 ---
 
-A persistent segment tree never modifies a node: an update creates **new copies of the O(log n) nodes on the path** and reuses everything else. Each version is identified by its root.
+A persistent segment tree never modifies a node: an update creates **new copies of the $O(\log n)$ nodes on the path** and reuses everything else. Each version is identified by its root.
 
 Classic uses:
 
 - **Range queries on old versions** (Range Queries and Copies).
-- **k-th smallest in a subarray**: version `i` = counts of values in `a[1..i]`; query `root[r] − root[l−1]` and walk down.
+- **$k$-th smallest in a subarray**: version $i$ holds the counts of values in $a_1, \ldots, a_i$; query the difference of versions $r$ and $l - 1$ and walk down.
 - **Distinct elements in a range online**.
 
-Allocate nodes from a big static pool: `n log n` nodes plus the initial tree.
+Allocate nodes from a big static pool: about $n \log n$ nodes plus the initial tree.
 
 ```cpp
 #include <bits/stdc++.h>

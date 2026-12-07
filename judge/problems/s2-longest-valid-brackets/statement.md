@@ -19,8 +19,8 @@ For each test case print the length of the longest balanced substring.
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ |s| ≤ 2·10⁵, s contains only `(` and `)`
+- $1 \le T \le 30$
+- $1 \le |s| \le 2 \cdot 10^5$, and $s$ contains only `(` and `)`
 
 ## Sample
 

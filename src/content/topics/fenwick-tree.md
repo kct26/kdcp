@@ -3,11 +3,11 @@ title: Fenwick Tree (BIT) & 2D BIT
 summary: Prefix sums with point updates in a dozen lines.
 ---
 
-A Binary Indexed Tree stores partial sums where index `i` covers `(i − lowbit(i), i]`, with `lowbit(i) = i & -i`. It handles **prefix** queries for invertible operations (sum, XOR).
+A Binary Indexed Tree stores partial sums where index $i$ covers the positions from $i - \mathrm{lowbit}(i) + 1$ to $i$, with `lowbit(i) = i & -i`. It handles **prefix** queries for invertible operations (sum, XOR).
 
 Tricks:
 
-- **Range update, point query**: add `v` at `l` and `−v` at `r + 1`; the value at `i` is the prefix sum.
+- **Range update, point query**: add $v$ at $l$ and $-v$ at $r + 1$; the value at $i$ is the prefix sum.
 - **Counting inversions**: sweep left to right, query how many larger values were inserted.
 - **2D BIT**: nest the loops; works for point updates and rectangle sums.
 

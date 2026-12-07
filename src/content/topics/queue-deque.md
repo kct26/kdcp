@@ -3,7 +3,7 @@ title: Queue & Deque
 summary: FIFO order, and the sliding-window minimum with a monotonic deque.
 ---
 
-`queue` gives FIFO order (BFS, simulations). `deque` allows O(1) push/pop at **both** ends.
+`queue` gives FIFO order (BFS, simulations). `deque` allows $O(1)$ push/pop at **both** ends.
 
 ## Sliding window minimum
 

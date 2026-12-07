@@ -3,10 +3,10 @@ title: Ternary Search
 summary: Find the extremum of a unimodal function.
 ---
 
-If `f` strictly decreases then strictly increases (unimodal), compare `f(m1)` and `f(m2)` at the two third-points and discard the third that cannot contain the minimum.
+If $f$ strictly decreases then strictly increases (unimodal), compare $f(m_1)$ and $f(m_2)$ at the two third-points and discard the third that cannot contain the minimum.
 
 - On **reals**, run a fixed number of iterations (100 is plenty for doubles).
-- On **integers**, shrink until the range is small, then brute force the rest. Alternatively, binary search on the sign of `f(x+1) − f(x)`.
+- On **integers**, shrink until the range is small, then brute force the rest. Alternatively, binary search on the sign of $f(x+1) - f(x)$.
 
 Plateaus (equal values) break ternary search: make sure the function is strictly unimodal around the optimum.
 

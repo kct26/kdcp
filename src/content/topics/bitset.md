@@ -3,9 +3,9 @@ title: bitset
 summary: Pack 64 booleans per machine word for a ~64× constant-factor speedup.
 ---
 
-`bitset<N>` stores `N` bits with a compile-time size. `&`, `|`, `^`, shifts and `count()` all run in O(N / 64).
+`bitset<N>` stores `N` bits with a compile-time size. `&`, `|`, `^`, shifts and `count()` all run in $O\left(\dfrac{N}{64}\right)$.
 
-The classic application is **subset sum**: bit `s` of `dp` is 1 if sum `s` is reachable. Adding an item of weight `w` is just `dp |= dp << w`.
+The classic application is **subset sum**: bit $s$ of `dp` is $1$ if the sum $s$ is reachable. Adding an item of weight `w` is just `dp |= dp << w`.
 
 ```cpp
 #include <bits/stdc++.h>

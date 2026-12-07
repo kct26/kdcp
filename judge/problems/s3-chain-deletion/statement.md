@@ -9,21 +9,21 @@ A list holds n non-negative integers. It changes in rounds. In each round, look 
 
 The process stops after a round in which nothing is marked. For every original element, report the round in which it was removed (rounds are numbered from 1), or `-1` if it is never removed.
 
-For example `8 3 2 5`: in round 1 only the 2 is marked, because 2 = |3 − 5|, leaving `8 3 5`. In round 2 the 3 is marked, because 3 = |8 − 5|, leaving `8 5`. The answer is `-1 2 1 -1`.
+For example `8 3 2 5`: in round 1 only the 2 is marked, because $2 = |3 - 5|$, leaving `8 3 5`. In round 2 the 3 is marked, because $3 = |8 - 5|$, leaving `8 5`. The answer is `-1 2 1 -1`.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with a₁ … aₙ.
+The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
-For each test case print n integers on one line: the removal round of each element in original order, or −1.
+For each test case print $n$ integers on one line: the removal round of each element in original order, or $-1$.
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 3 ≤ n ≤ 2·10⁵, and the sum of n over all test cases is at most 2·10⁵
-- 0 ≤ aᵢ ≤ 10⁹
+- $1 \le T \le 30$
+- $3 \le n \le 2 \cdot 10^5, and the sum of n over all test cases is at most 2 \cdot 10^5$
+- $0 \le a_i \le 10^9$
 
 ## Sample
 

@@ -9,11 +9,11 @@ A row holds n nonzero integers. A positive number moves right and a negative num
 
 Collisions keep happening until none are possible. Print what is left, in order.
 
-For example `[4, 1, -3]`: 1 meets −3 and disappears, leaving `[4, -3]`; then 4 meets −3 and −3 disappears, leaving `[4]`.
+For example `[4, 1, -3]`: $1$ meets $-3$ and disappears, leaving `[4, -3]`; then $4$ meets $-3$ and $-3$ disappears, leaving `[4]`.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with a₁ … aₙ.
+The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
@@ -21,9 +21,9 @@ For each test case print the number k of remaining elements on one line. If k > 
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ n ≤ 2·10⁵
-- −10⁹ ≤ aᵢ ≤ 10⁹, aᵢ ≠ 0
+- $1 \le T \le 30$
+- $1 \le n \le 2 \cdot 10^5$
+- $-10^9 \le a_i \le 10^9, a_i \ne 0$
 
 ## Sample
 

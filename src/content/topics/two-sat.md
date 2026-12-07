@@ -3,9 +3,9 @@ title: 2-SAT
 summary: Satisfy a conjunction of 2-literal clauses with SCCs.
 ---
 
-Each boolean variable `x` has two nodes: `x` and `¬x`. A clause `(a ∨ b)` becomes two implications: `¬a → b` and `¬b → a`.
+Each boolean variable $x$ has two nodes: $x$ and $\lnot x$. A clause $(a \lor b)$ becomes two implications: $\lnot a \to b$ and $\lnot b \to a$.
 
-The formula is satisfiable iff no variable has `x` and `¬x` in the same SCC. To build an assignment with Kosaraju (components numbered in topological order), set `x = true` iff `comp[x] > comp[¬x]`.
+The formula is satisfiable iff no variable has $x$ and $\lnot x$ in the same SCC. To build an assignment with Kosaraju (components numbered in topological order), set $x = \text{true}$ iff $\mathit{comp}[x] > \mathit{comp}[\lnot x]$.
 
 Typical models: "choose one of two options per item, with pairwise conflicts".
 

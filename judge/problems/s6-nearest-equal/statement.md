@@ -5,14 +5,14 @@ order: 3
 lesson: map-multimap
 ---
 
-For a list a₁ … aₙ, let D be the smallest distance j − i over all pairs i < j with aᵢ = aⱼ, or −1 if all values are different. Process q operations in order:
+For a list $a_1, \ldots, a_n$, let $D$ be the smallest distance $j - i$ over all pairs $i < j$ with $a_i = a_j$, or $-1$ if all values are different. Process $q$ operations in order:
 
-- `1 i x`: set aᵢ to x.
+- `1 i x`: set $a_i$ to $x$.
 - `2`: print the current D.
 
 ## Input
 
-The first line holds T. Each test case has a line with n and q, a line with a₁ … aₙ, then q operation lines.
+The first line holds T. Each test case has a line with n and q, a line with $a_1, \ldots, a_n$, then q operation lines.
 
 ## Output
 
@@ -20,9 +20,9 @@ For every operation of type 2, print D on its own line.
 
 ## Constraints
 
-- 1 ≤ T ≤ 10
-- 1 ≤ n, q ≤ 2·10⁵
-- −10⁶ ≤ aᵢ, x ≤ 10⁶, and 1 ≤ i ≤ n
+- $1 \le T \le 10$
+- $1 \le n, q \le 2 \cdot 10^5$
+- $-10^6 \le a_i, x \le 10^6, and 1 \le i \le n$
 
 ## Sample
 

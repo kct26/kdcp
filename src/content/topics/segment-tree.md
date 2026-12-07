@@ -3,7 +3,7 @@ title: Segment Tree
 summary: Point updates and range queries for any associative operation.
 ---
 
-A segment tree stores, for each node, the aggregate (sum, min, gcd, …) of a segment; children cover the two halves. Any range splits into O(log n) nodes.
+A segment tree stores, for each node, the aggregate (sum, min, gcd, …) of a segment; children cover the two halves. Any range splits into $O(\log n)$ nodes.
 
 The operation only needs to be **associative** with an identity element. Nodes can store structs, e.g. `(sum, best prefix, best suffix, best subarray)` for maximum subarray queries.
 

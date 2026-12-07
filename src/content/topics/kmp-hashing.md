@@ -3,9 +3,15 @@ title: KMP & String Hashing
 summary: Linear-time pattern matching, and comparing substrings in O(1).
 ---
 
-**Prefix function**: `π[i]` = length of the longest proper prefix of `s[0..i]` that is also a suffix. Matching `p` in `t`: compute `π` of `p + '#' + t`; positions with `π = |p|` are matches. Borders and periods of a string fall out of `π` directly.
+**Prefix function**: $\pi[i]$ = length of the longest proper prefix of $s[0..i]$ that is also a suffix of it. To find $p$ in $t$, compute $\pi$ of the string `p + '#' + t`; positions with $\pi = |p|$ are matches. Borders and periods of a string fall out of $\pi$ directly.
 
-**Polynomial hashing**: `h(s) = Σ s[i] · baseⁱ mod M`. Precompute prefix hashes and powers to get any substring's hash in O(1). Use a random base and mod `2⁶¹ − 1` (or two mods) to avoid collisions and anti-hash tests.
+**Polynomial hashing**:
+
+$$
+h(s) = \left( \sum_{i} s_i \cdot B^{\,i} \right) \bmod M
+$$
+
+Precompute prefix hashes and powers of $B$ to get any substring's hash in $O(1)$. Use a random base $B$ and the modulus $M = 2^{61} - 1$ (or two moduli) to avoid collisions and anti-hash tests.
 
 ```cpp
 #include <bits/stdc++.h>

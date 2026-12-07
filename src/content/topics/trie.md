@@ -5,7 +5,7 @@ summary: Prefix tree for strings and the binary trie for XOR queries.
 
 A trie stores strings character by character; shared prefixes share nodes. Use it for prefix counting, dictionary DP (Word Combinations), and autocomplete.
 
-**Binary trie**: insert numbers bit by bit from the most significant. To maximize `x ⊕ y` over stored `y`, walk down and prefer the child with the **opposite** bit at each level.
+**Binary trie**: insert numbers bit by bit from the most significant. To maximize $x \oplus y$ over the stored numbers $y$, walk down and prefer the child with the **opposite** bit at each level.
 
 ```cpp
 #include <bits/stdc++.h>

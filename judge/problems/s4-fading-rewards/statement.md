@@ -5,13 +5,13 @@ order: 3
 lesson: heap
 ---
 
-There are n reward machines. Machine i pays bᵢ the first time you use it, and each use lowers its payout by dᵢ, but never below 0. So its j-th use pays max(0, bᵢ − (j − 1)·dᵢ).
+There are $n$ reward machines. Machine $i$ pays $b_i$ the first time you use it, and each use lowers its payout by $d_i$, but never below $0$. So its $j$-th use pays $\max\big(0,\ b_i - (j - 1) \cdot d_i\big)$.
 
 You must make **exactly** k uses in total, spread across the machines any way you like (a machine can be used many times, or never). Find the maximum total payout.
 
 ## Input
 
-The first line holds T. Each test case has a line with n and k, then n lines, the i-th containing bᵢ and dᵢ.
+The first line holds T. Each test case has a line with n and k, then $n$ lines, the $i$-th containing $b_i$ and $d_i$.
 
 ## Output
 
@@ -19,10 +19,10 @@ For each test case print the maximum total payout.
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ n ≤ 2·10⁵
-- 0 ≤ k ≤ 2·10⁵
-- 0 ≤ bᵢ, dᵢ ≤ 10⁹
+- $1 \le T \le 30$
+- $1 \le n \le 2 \cdot 10^5$
+- $0 \le k \le 2 \cdot 10^5$
+- $0 \le b_i, d_i \le 10^9$
 
 ## Sample
 

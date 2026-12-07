@@ -3,9 +3,9 @@ title: Meet in the Middle
 summary: Split the input in half, enumerate each side, and combine.
 ---
 
-When n ≈ 40, `2⁴⁰` is too large but `2²⁰ ≈ 10⁶` is fine. Split items into two halves, enumerate all subset results of each half, then **combine** with sorting + two pointers, binary search, or a hash map.
+When $n \approx 40$, $2^{40}$ is too large but $2^{20} \approx 10^6$ is fine. Split items into two halves, enumerate all subset results of each half, then **combine** with sorting + two pointers, binary search, or a hash map.
 
-Example: count subsets with sum exactly `x`: enumerate sums of the left half into a sorted list, and for each right-half sum `s`, count how many left sums equal `x − s`.
+Example: count subsets with sum exactly $x$: enumerate sums of the left half into a sorted list, and for each right-half sum $s$, count how many left sums equal $x - s$.
 
 ```cpp
 #include <bits/stdc++.h>

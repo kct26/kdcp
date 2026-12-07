@@ -5,7 +5,7 @@ summary: Order a DAG so every edge points forward, then run DP on it.
 
 A topological order exists iff the directed graph has **no cycle**.
 
-**Kahn's algorithm**: repeatedly remove a node with in-degree 0. If fewer than `n` nodes get removed, there is a cycle.
+**Kahn's algorithm**: repeatedly remove a node with in-degree $0$. If fewer than $n$ nodes get removed, there is a cycle.
 
 Once you have the order, many problems become a simple DP: longest path, number of paths, earliest finish time.
 

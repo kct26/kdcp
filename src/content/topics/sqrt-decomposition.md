@@ -3,11 +3,11 @@ title: Square Root Decomposition
 summary: Blocks of size √n, and Mo's algorithm for offline range queries.
 ---
 
-**Blocks**: split the array into blocks of size `B ≈ √n` and keep an aggregate per block. A query touches O(√n) whole blocks and O(√n) loose elements.
+**Blocks**: split the array into blocks of size $B \approx \sqrt{n}$ and keep an aggregate per block. A query touches $O(\sqrt{n})$ whole blocks and $O(\sqrt{n})$ loose elements.
 
-**Mo's algorithm**: answer offline range queries when you can add/remove one element at a time. Sort queries by `(l / B, r)` and move two pointers; total pointer movement is O((n + q) √n).
+**Mo's algorithm**: answer offline range queries when you can add or remove one element at a time. Sort queries by the block of $l$ (that is, $\lfloor l / B \rfloor$), then by $r$, and move two pointers; the total pointer movement is $O\big((n + q)\sqrt{n}\big)$.
 
-**Heavy/light split by threshold**: handle "big" items (> √n of them is impossible) separately from small ones.
+**Heavy/light split by threshold**: handle "big" items separately from small ones; there can be at most $\sqrt{n}$ items bigger than $\sqrt{n}$ when the total size is $n$.
 
 ```cpp
 #include <bits/stdc++.h>

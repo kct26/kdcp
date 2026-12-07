@@ -9,7 +9,7 @@ You are given a list of n integers. Print only the even values, keeping the orde
 
 ## Input
 
-The first line holds T, the number of test cases. Each test case has two lines: the integer n, then the n integers a₁ … aₙ.
+The first line holds T, the number of test cases. Each test case has two lines: the integer n, then the n integers $a_1, \ldots, a_n$.
 
 ## Output
 
@@ -17,9 +17,9 @@ For each test case print one line: the even values separated by single spaces, o
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ n ≤ 10⁵
-- −10⁹ ≤ aᵢ ≤ 10⁹
+- $1 \le T \le 30$
+- $1 \le n \le 10^5$
+- $-10^9 \le a_i \le 10^9$
 
 ## Sample
 

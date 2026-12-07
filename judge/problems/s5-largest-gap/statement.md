@@ -5,7 +5,7 @@ order: 1
 lesson: set-multiset
 ---
 
-A ruler has integer marks at positions 0, 1, …, n. At the start only the two ends, 0 and n, are painted. Each of q operations paints or erases one inner mark x (0 < x < n); the two ends always stay painted. After every operation, report the largest distance between two **consecutive** painted marks.
+A ruler has integer marks at positions $0, 1, \ldots, n$. At the start only the two ends, $0$ and $n$, are painted. Each of $q$ operations paints or erases one inner mark $x$ ($0 < x < n$); the two ends always stay painted. After every operation, report the largest distance between two **consecutive** painted marks.
 
 ## Input
 
@@ -20,10 +20,10 @@ After each operation print the largest gap on its own line.
 
 ## Constraints
 
-- 1 ≤ T ≤ 25
-- 2 ≤ n ≤ 10⁹
-- 1 ≤ q ≤ 2·10⁵
-- 1 ≤ x < n, and every operation is valid
+- $1 \le T \le 25$
+- $2 \le n \le 10^9$
+- $1 \le q \le 2 \cdot 10^5$
+- $1 \le x < n$, and every operation is valid
 
 ## Sample
 

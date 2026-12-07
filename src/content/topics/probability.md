@@ -5,10 +5,10 @@ summary: DP over probabilities, and when to count instead.
 
 Two ways to compute a probability:
 
-1. **Count**: favourable outcomes / total outcomes (all equally likely).
+1. **Count**: $\dfrac{\text{favourable outcomes}}{\text{total outcomes}}$ (all outcomes equally likely).
 2. **DP**: `dp[state]` = probability of reaching it; transitions multiply by the probability of each move.
 
-Use `double` (print with enough digits, e.g. `setprecision(6)`), or work mod p with modular inverses when the problem asks for `P · Q⁻¹`.
+Use `double` (print with enough digits, e.g. `setprecision(6)`), or work modulo $p$ with modular inverses when the problem asks for $P \cdot Q^{-1} \bmod p$.
 
 ```cpp
 #include <bits/stdc++.h>

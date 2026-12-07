@@ -1,15 +1,24 @@
 ---
 title: Euler's Totient
-summary: φ(n) counts integers ≤ n coprime to n and powers up modular arithmetic.
+summary: φ(n) counts the numbers up to n that are coprime to n; key to modular powers.
 ---
 
-`φ(n) = n · Π (1 − 1/p)` over distinct primes `p | n`.
+$$
+\varphi(n) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right)
+$$
+
+where the product is over the distinct primes $p$ that divide $n$.
 
 Facts:
 
-- **Euler's theorem**: `a^φ(m) ≡ 1 (mod m)` when `gcd(a, m) = 1`. Fermat's little theorem is the case `m` prime.
-- **Exponent reduction**: `a^(b^c) mod p = a^(b^c mod (p − 1)) mod p` for prime p, `a` not divisible by p.
-- `Σ_{d | n} φ(d) = n`; so `Σ_{i=1..n} gcd(i, n) = Σ_{d | n} d · φ(n / d)`.
+- **Euler's theorem**: $a^{\varphi(m)} \equiv 1 \pmod{m}$ when $\gcd(a, m) = 1$. Fermat's little theorem is the case where $m$ is prime.
+- **Exponent reduction**: for a prime $p$ and $a$ not divisible by $p$,
+
+$$
+a^{b^c} \bmod p = a^{\,b^c \bmod (p-1)} \bmod p
+$$
+
+- $\displaystyle\sum_{d \mid n} \varphi(d) = n$, and so $\displaystyle\sum_{i=1}^{n} \gcd(i, n) = \sum_{d \mid n} d \cdot \varphi\left(\frac{n}{d}\right)$.
 
 ```cpp
 #include <bits/stdc++.h>

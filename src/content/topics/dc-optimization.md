@@ -1,14 +1,20 @@
 ---
 title: Divide & Conquer Optimization
-summary: dp[k][i] = min_j dp[k−1][j] + cost(j, i) with monotone optimal j.
+summary: Layered DP where the best split point only moves forward.
 ---
 
-For layered DP `dp[k][i] = min_{j < i} (dp[k−1][j] + C(j, i))`, let `opt[i]` be the best `j`. If `opt[i] ≤ opt[i+1]` (true when C satisfies the **quadrangle inequality**), compute one layer recursively:
+For a layered DP
 
-- solve the middle `mid` by scanning `j ∈ [optL, optR]`;
+$$
+dp[k][i] = \min_{j < i} \big(dp[k-1][j] + C(j, i)\big),
+$$
+
+let $opt[i]$ be the best $j$. If $opt[i] \le opt[i+1]$ (true when $C$ satisfies the **quadrangle inequality**), compute one layer recursively:
+
+- solve the middle `mid` by scanning $j$ from `optL` to `optR`;
 - recurse left with `[optL, opt[mid]]` and right with `[opt[mid], optR]`.
 
-Each recursion level scans O(n) candidates → O(n log n) per layer. If `C(j, i)` isn't O(1), maintain it with moving pointers (like Mo's).
+Each recursion level scans $O(n)$ candidates, so a layer costs $O(n \log n)$. If $C(j, i)$ is not $O(1)$ to compute, maintain it with moving pointers (like Mo's algorithm).
 
 ```cpp
 #include <bits/stdc++.h>

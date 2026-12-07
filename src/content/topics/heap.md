@@ -1,6 +1,6 @@
 ---
 title: Heap (priority_queue)
-summary: Always know the current best element in O(log n).
+summary: Always know the current best element, with O(log n) updates.
 ---
 
 A binary heap keeps the maximum (or minimum) at the top. In C++, `priority_queue<T>` is a max-heap; use `greater<T>` for a min-heap.

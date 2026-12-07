@@ -3,11 +3,11 @@ title: XOR Basis (Linear Basis)
 summary: Gaussian elimination over GF(2) for subset-XOR questions.
 ---
 
-Treat numbers as vectors over GF(2). A **basis** of at most B numbers spans exactly the set of XORs of all subsets.
+Treat numbers as vectors over GF(2). A **basis** of at most $B$ numbers (one per bit) spans exactly the set of XORs of all subsets.
 
-- **Insert**: reduce `x` by basis vectors from the highest bit; if something remains, it's a new basis vector.
+- **Insert**: reduce $x$ by basis vectors from the highest bit; if something remains, it's a new basis vector.
 - **Max subset XOR**: greedily XOR in basis vectors that increase the value, from high bit to low.
-- **Count**: with r basis vectors, there are `2^r` distinct subset XORs, each achieved `2^(n − r)` times.
+- **Count**: with $r$ basis vectors, there are $2^r$ distinct subset XORs, each achieved by exactly $2^{n-r}$ subsets.
 
 ```cpp
 #include <bits/stdc++.h>

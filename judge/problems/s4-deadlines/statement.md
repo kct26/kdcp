@@ -5,13 +5,13 @@ order: 1
 lesson: heap
 ---
 
-There are n tasks. Each task takes exactly one day; task i earns wᵢ points if it is finished on day dᵢ or earlier (days are numbered from 1). You can work on at most one task per day, and each task is done at most once. Tasks you skip earn nothing.
+There are $n$ tasks. Each task takes exactly one day; task $i$ earns $w_i$ points if it is finished on day $d_i$ or earlier (days are numbered from 1). You can work on at most one task per day, and each task is done at most once. Tasks you skip earn nothing.
 
 Find the maximum total number of points.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then n lines, the i-th containing dᵢ and wᵢ.
+The first line holds T. Each test case has a line with n, then $n$ lines, the $i$-th containing $d_i$ and $w_i$.
 
 ## Output
 
@@ -19,9 +19,9 @@ For each test case print the maximum total.
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ n ≤ 2·10⁵
-- 1 ≤ dᵢ ≤ n, 1 ≤ wᵢ ≤ 10⁹
+- $1 \le T \le 30$
+- $1 \le n \le 2 \cdot 10^5$
+- $1 \le d_i \le n, 1 \le w_i \le 10^9$
 
 ## Sample
 

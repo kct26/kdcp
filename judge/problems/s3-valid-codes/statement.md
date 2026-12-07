@@ -21,8 +21,8 @@ For each test case print the k-th code.
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ k ≤ 2·10⁵
+- $1 \le T \le 30$
+- $1 \le k \le 2 \cdot 10^5$
 
 ## Sample
 

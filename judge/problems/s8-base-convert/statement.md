@@ -22,10 +22,10 @@ For each operation print its result on its own line.
 
 ## Constraints
 
-- 1 ≤ T ≤ 24
-- 1 ≤ q ≤ 10⁴
-- 1 ≤ |s| ≤ 60, s contains only 0 and 1 and may start with zeros
-- 0 ≤ x < 2⁶⁰
+- $1 \le T \le 24$
+- $1 \le q \le 10^4$
+- $1 \le |s| \le 60, s contains only 0 and 1 and may start with zeros$
+- $0 \le x < 2^{60}$
 
 ## Sample
 
@@ -50,4 +50,4 @@ For each operation print its result on its own line.
 10000000000
 ```
 
-Reading s left to right, each new digit doubles the value so far and adds itself: `v = v * 2 + (c - '0')`. To print x, test bits 59 down to 0 with `x >> b & 1` and start writing from the first 1. Values reach 2⁶⁰, so everything must be `long long`, and shifts must start from `1LL`, not `1`.
+Reading s left to right, each new digit doubles the value so far and adds itself: `v = v * 2 + (c - '0')`. To print x, test bits 59 down to 0 with `x >> b & 1` and start writing from the first 1. Values reach $2^{60}$, so everything must be `long long`, and shifts must start from `1LL`, not `1`.

@@ -3,10 +3,10 @@ title: Bridges & Articulation Points
 summary: Find edges and vertices whose removal disconnects the graph.
 ---
 
-Run DFS and record `tin[u]` (entry time) and `low[u]`: the smallest `tin` reachable from `u`'s subtree using **at most one back edge**.
+Run DFS and record $\mathit{tin}[u]$ (entry time) and $\mathit{low}[u]$: the smallest $\mathit{tin}$ reachable from the subtree of $u$ using **at most one back edge**.
 
-- Tree edge `(u, v)` is a **bridge** iff `low[v] > tin[u]`.
-- Non-root `u` is an **articulation point** iff some child `v` has `low[v] ≥ tin[u]`. The root is one iff it has ≥ 2 DFS children.
+- Tree edge $(u, v)$ is a **bridge** iff $\mathit{low}[v] > \mathit{tin}[u]$.
+- A non-root node $u$ is an **articulation point** iff some child $v$ has $\mathit{low}[v] \ge \mathit{tin}[u]$. The root is one iff it has at least $2$ DFS children.
 
 Skip the edge you came from by **edge id**, not by parent vertex, so multi-edges are handled correctly.
 

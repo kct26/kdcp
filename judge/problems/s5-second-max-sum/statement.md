@@ -5,7 +5,7 @@ order: 3
 lesson: set-multiset
 ---
 
-You are given a permutation a₁ … aₙ of the numbers 1 to n. Every contiguous segment with at least two elements awards a silver medal to its **second largest** element. Find the sum of all silver medals, that is, the sum of the second largest value over all segments [l, r] with l < r.
+You are given a permutation $a_1, \ldots, a_n$ of the numbers 1 to n. Every contiguous segment with at least two elements awards a silver medal to its **second largest** element. Find the sum of all silver medals, that is, the sum of the second largest value over all segments [l, r] with l < r.
 
 ## Input
 
@@ -17,9 +17,9 @@ For each test case print the sum.
 
 ## Constraints
 
-- 1 ≤ T ≤ 25
-- 2 ≤ n ≤ 2·10⁵
-- a is a permutation of 1 … n; the answer fits in a signed 64-bit integer
+- $1 \le T \le 25$
+- $2 \le n \le 2 \cdot 10^5$
+- $a$ is a permutation of $1, \ldots, n$; the answer fits in a signed 64-bit integer
 
 ## Sample
 

@@ -3,11 +3,16 @@ title: DP with Matrix Exponentiation
 summary: Linear recurrences with huge n in O(k³ log n).
 ---
 
-If the DP transition is **linear and identical at every step** (`v[i+1] = M · v[i]`), then `v[n] = Mⁿ · v[0]`, computed by fast exponentiation.
+If the DP transition is **linear and identical at every step**, $v_{i+1} = M \cdot v_i$, then $v_n = M^n \cdot v_0$, computed by fast exponentiation in $O(k^3 \log n)$ for a $k \times k$ matrix.
 
-- Fibonacci: `M = [[1,1],[1,0]]`.
-- Paths of length exactly k in a graph: the k-th power of the adjacency matrix (Graph Paths I).
-- Replace (+, ×) with (min, +) to get shortest paths with exactly k edges (Graph Paths II).
+- Fibonacci:
+
+$$
+\begin{pmatrix} F_{n+1} \\ F_n \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}^{n} \begin{pmatrix} 1 \\ 0 \end{pmatrix}
+$$
+
+- Paths of length exactly $k$ in a graph: the $k$-th power of the adjacency matrix (Graph Paths I).
+- Replace $(+, \times)$ with $(\min, +)$ to get shortest paths with exactly $k$ edges (Graph Paths II).
 
 ```cpp
 #include <bits/stdc++.h>

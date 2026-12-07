@@ -5,9 +5,13 @@ summary: Winning/losing positions, Nim, and Sprague–Grundy.
 
 In a finite two-player game with no draws, a position is **winning** iff some move leads to a **losing** position. Compute it bottom-up.
 
-**Nim**: piles `a₁ … aₙ`, take any positive amount from one pile. The first player wins iff `a₁ ⊕ a₂ ⊕ … ⊕ aₙ ≠ 0`.
+**Nim**: piles $a_1, \ldots, a_n$; take any positive amount from one pile. The first player wins iff
 
-**Sprague–Grundy**: every impartial game is equivalent to a Nim pile of size `g = mex{ g(next) }`. The sum of independent games has Grundy value equal to the XOR of the parts.
+$$
+a_1 \oplus a_2 \oplus \cdots \oplus a_n \ne 0
+$$
+
+**Sprague–Grundy**: every impartial game is equivalent to a Nim pile of size $g = \operatorname{mex}\{\, g(\text{next}) \,\}$. The sum of independent games has Grundy value equal to the XOR of the parts.
 
 ```cpp
 #include <bits/stdc++.h>

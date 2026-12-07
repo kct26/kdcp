@@ -5,7 +5,7 @@ summary: Sorted key → value storage, plus when to reach for unordered_map.
 
 `map<K, V>` is a balanced BST keyed by `K`. `m[k]` inserts a default value if `k` is missing: use `m.count(k)` or `m.find(k)` to test without inserting.
 
-`unordered_map` is a hash table with O(1) average operations, but it can be hacked with anti-hash tests on Codeforces. Use a custom hash (e.g. splitmix64) if you need it.
+`unordered_map` is a hash table with $O(1)$ average operations, but it can be hacked with anti-hash tests on Codeforces. Use a custom hash (e.g. splitmix64) if you need it.
 
 Common patterns: frequency counting, coordinate compression, prefix-sum counting.
 

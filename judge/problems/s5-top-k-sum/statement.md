@@ -20,10 +20,10 @@ After each operation print the sum on its own line.
 
 ## Constraints
 
-- 1 ≤ T ≤ 25
-- 1 ≤ n, q ≤ 2·10⁵
-- 0 ≤ k ≤ n at all times
-- −10⁹ ≤ scores, x, y ≤ 10⁹
+- $1 \le T \le 25$
+- $1 \le n, q \le 2 \cdot 10^5$
+- $0 \le k \le n at all times$
+- $-10^9 \le scores, x, y \le 10^9$
 
 ## Sample
 

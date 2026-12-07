@@ -3,15 +3,15 @@ title: Sweep Line
 summary: Turn geometry and interval problems into sorted events.
 ---
 
-Convert objects into **events** sorted by coordinate (e.g. `+1` at an interval's start, `−1` after its end), then sweep while maintaining a data structure for the "active" set.
+Convert objects into **events** sorted by coordinate (e.g. $+1$ at an interval's start, $-1$ after its end), then sweep while maintaining a data structure for the "active" set.
 
 Typical problems:
 
-- Max overlapping intervals / points covered by k segments.
-- Union length or area of rectangles (sweep x, segment tree over y).
-- Closest pair of points (sweep x, `set` ordered by y within the current strip).
+- Max overlapping intervals / points covered by $k$ segments.
+- Union length or area of rectangles (sweep $x$, segment tree over $y$).
+- Closest pair of points (sweep $x$, `set` ordered by $y$ within the current strip).
 
-Be careful with **tie-breaking** at equal coordinates: decide whether an end at x and a start at x overlap.
+Be careful with **tie-breaking** at equal coordinates: decide whether an end at $x$ and a start at $x$ overlap.
 
 ```cpp
 #include <bits/stdc++.h>

@@ -9,7 +9,7 @@ Add up only the elements of the list that are strictly greater than 0. If there 
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with a₁ … aₙ.
+The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
@@ -17,9 +17,9 @@ For each test case print the sum of the positive elements.
 
 ## Constraints
 
-- 1 ≤ T ≤ 30
-- 1 ≤ n ≤ 10⁵
-- −10⁶ ≤ aᵢ ≤ 10⁶
+- $1 \le T \le 30$
+- $1 \le n \le 10^5$
+- $-10^6 \le a_i \le 10^6$
 
 ## Sample
 
@@ -39,4 +39,4 @@ For each test case print the sum of the positive elements.
 2000000
 ```
 
-The total can reach 10¹¹, which does not fit in `int`: use `long long`.
+The total can reach $10^{11}$, which does not fit in `int`: use `long long`.

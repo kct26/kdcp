@@ -17,9 +17,9 @@ For each query print the number of positions covered by a 1 in at least one chos
 
 ## Constraints
 
-- 1 ≤ T ≤ 3
-- 1 ≤ n ≤ 300, 1 ≤ m ≤ 4096, 1 ≤ q ≤ 20000
-- 1 ≤ t ≤ n, and the sum of t over the queries of one test case is at most 2·10⁵
+- $1 \le T \le 3$
+- $1 \le n \le 300, 1 \le m \le 4096, 1 \le q \le 20000$
+- $1 \le t \le n, and the sum of t over the queries of one test case is at most 2 \cdot 10^5$
 
 ## Sample
 
@@ -42,4 +42,4 @@ For each query print the number of positions covered by a 1 in at least one chos
 
 Strings 1 and 2 together have 1s at positions 1, 2 and 4. Strings 1 and 3 have 1s at positions 1, 4 and 5.
 
-Store each string as a `bitset<4096>`. A query is then the OR of the chosen bitsets followed by `count()`, about t · 4096 / 64 operations. Checking every position against every chosen string costs t · m per query, 64 times more.
+Store each string as a `bitset<4096>`. A query is then the OR of the chosen bitsets followed by `count()`, about $t \cdot \dfrac{4096}{64}$ operations. Checking every position against every chosen string costs $t \cdot m$ per query, $64$ times more.

@@ -3,19 +3,19 @@ title: Max Flow & Min Cut
 summary: Dinic's algorithm, the max-flow min-cut theorem, and matching as a special case of flow.
 ---
 
-A flow network has capacities on edges; max flow pushes as much as possible from source `s` to sink `t`. Each edge has a **reverse residual edge** so flow can be undone.
+A flow network has capacities on edges; max flow pushes as much as possible from source $s$ to sink $t$. Each edge has a **reverse residual edge** so flow can be undone.
 
-**Dinic**: BFS builds a level graph, DFS sends blocking flow along increasing levels; repeat until `t` is unreachable.
+**Dinic**: BFS builds a level graph, DFS sends blocking flow along increasing levels; repeat until $t$ is unreachable.
 
-**Bipartite matching**: source → left (cap 1), left → right (cap 1), right → sink (cap 1). Max flow = max matching. Disjoint paths, assignment and many scheduling problems reduce to this.
+**Bipartite matching**: source → left, left → right, right → sink, every edge with capacity $1$. Max flow = max matching. Disjoint paths, assignment and many scheduling problems reduce to this.
 
-**Max-flow min-cut theorem**: the maximum flow equals the minimum total capacity of edges whose removal disconnects `s` from `t`. To recover the cut, after max flow mark every node reachable from `s` in the **residual graph**; original edges from marked to unmarked nodes form a minimum cut.
+**Max-flow min-cut theorem**: the maximum flow equals the minimum total capacity of edges whose removal disconnects $s$ from $t$. To recover the cut, after max flow mark every node reachable from $s$ in the **residual graph**; original edges from marked to unmarked nodes form a minimum cut.
 
 Modeling with cuts: "each item goes to side A or B, with costs and penalties":
 
-- `s → v` with capacity = cost of putting v in B,
-- `v → t` with capacity = cost of putting v in A,
-- `u → v` with capacity = penalty if u ∈ A and v ∈ B.
+- $s \to v$ with capacity = cost of putting $v$ in B,
+- $v \to t$ with capacity = cost of putting $v$ in A,
+- $u \to v$ with capacity = penalty if $u$ is in A and $v$ is in B.
 
 This solves project selection, image segmentation and many "choose a subset" problems.
 
