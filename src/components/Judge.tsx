@@ -26,32 +26,16 @@ const TIME_LIMIT_MS = 3000;
 const SHOW_LIMIT = 6000; // characters of input/output shown per test
 const TEMPLATE = `#include <bits/stdc++.h>
 using namespace std;
-using ll = long long;
-using lb = long double;
-
-const int MOD = 1000000007;
-const int MAX = 200005;
-
-void solve() {
-    
-}
 
 int main() {
-    ios_base::sync_with_stdio(false); cin.tie(NULL);
 
-    if (fopen("input.txt", "r")) {
-        freopen("input.txt", "r", stdin);
-        freopen("output.txt", "w", stdout);
-    }
-
-    int test = 1;
-    cin >> test;
-    while (test--) {
-        solve();
-    }
     return 0;
 }
 `;
+// A draft that is still the old, longer template was never edited: show the new one instead.
+const OLD_TEMPLATE_START = "#include <bits/stdc++.h>\nusing namespace std;\nusing ll = long long;\nusing lb = long double;\n\nconst int MOD = 1000000007;";
+const OLD_TEMPLATE_SOLVE = "void solve() {\n    \n}";
+const isOldTemplate = (s: string) => s.startsWith(OLD_TEMPLATE_START) && s.includes(OLD_TEMPLATE_SOLVE);
 
 const LABEL: Record<Verdict, string> = {
   waiting: "Waiting",
@@ -142,7 +126,7 @@ export function Judge({ id }: { id: string }) {
   useEffect(() => {
     try {
       const saved = localStorage.getItem(key);
-      if (saved) setCode(saved);
+      if (saved && !isOldTemplate(saved)) setCode(saved);
     } catch {}
   }, [key]);
 
