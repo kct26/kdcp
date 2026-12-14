@@ -1,8 +1,9 @@
 import { phases } from "@/content/roadmap";
-import { getTopic } from "@/lib/content";
+import { examMonths, getTopic } from "@/lib/content";
 import { Roadmap } from "@/components/Roadmap";
 
 export default function Home() {
+  const exams = new Set(examMonths());
   const data = phases.map((p) => ({
     name: p.name,
     range: p.range,
@@ -10,6 +11,7 @@ export default function Home() {
       n: m.n,
       title: m.title,
       topics: m.topics.map((slug) => ({ slug, title: getTopic(slug).title })),
+      exam: exams.has(m.n),
     })),
   }));
 

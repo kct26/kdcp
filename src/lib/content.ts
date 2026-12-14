@@ -92,4 +92,8 @@ export function getExtras(): Extra[] {
   return extrasCache;
 }
 
-export const extrasFor = (lesson: string) => getExtras().filter((e) => e.lesson === lesson);
+// exam problems are listed on their own revision page, not under a lesson
+export const extrasFor = (lesson: string) => getExtras().filter((e) => e.lesson === lesson && !e.exam);
+export const examProblems = (month: number) =>
+  getExtras().filter((e) => e.exam === month).sort((a, b) => a.order - b.order);
+export const examMonths = () => [...new Set(getExtras().flatMap((e) => (e.exam ? [e.exam] : [])))].sort((a, b) => a - b);

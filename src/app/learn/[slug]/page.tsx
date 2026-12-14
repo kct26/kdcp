@@ -97,7 +97,6 @@ export default async function TopicPage({ params }: Props) {
                       <Link href={`/extra/${e.id}`} className="text-link hover:underline hover:underline-offset-4">
                         {e.title}
                       </Link>
-                      {e.exam && <span className="ml-2 text-xs text-muted">Month {e.exam} exam</span>}
                     </td>
                     <td className="py-2.5 pr-4 text-right">
                       <span className="inline-block rounded-full bg-head px-2.5 py-0.5 text-[11px] font-medium text-head-fg">

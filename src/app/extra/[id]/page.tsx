@@ -71,10 +71,18 @@ export default async function ExtraPage({ params }: Props) {
         <div className="flex items-center gap-3">
           <BackButton />
           <p className="truncate font-mono text-xs text-muted">
-            {e.exam ? `Month ${e.exam} exam` : `Session ${e.session} extra`} ·{" "}
-            <Link href={`/learn/${e.lesson}`} className="hover:text-fg hover:underline hover:underline-offset-4">
-              {lesson.title}
-            </Link>
+            {e.exam ? (
+              <Link href={`/exam/${e.exam}`} className="hover:text-fg hover:underline hover:underline-offset-4">
+                Month {e.exam} Revision
+              </Link>
+            ) : (
+              <>
+                Session {e.session} extra ·{" "}
+                <Link href={`/learn/${e.lesson}`} className="hover:text-fg hover:underline hover:underline-offset-4">
+                  {lesson.title}
+                </Link>
+              </>
+            )}
           </p>
         </div>
         <h1 className="mt-4 text-2xl font-bold tracking-tight">{e.title}</h1>

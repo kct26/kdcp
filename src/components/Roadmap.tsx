@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 type NavTopic = { slug: string; title: string };
-type NavMonth = { n: number; title: string; topics: NavTopic[] };
+type NavMonth = { n: number; title: string; topics: NavTopic[]; exam?: boolean };
 type NavPhase = { name: string; range: string; months: NavMonth[] };
 
 export function Roadmap({ phases }: { phases: NavPhase[] }) {
@@ -34,6 +34,15 @@ export function Roadmap({ phases }: { phases: NavPhase[] }) {
                     </li>
                   ))}
                 </ol>
+                {m.exam && (
+                  <Link
+                    href={`/exam/${m.n}`}
+                    className="-mx-2 mt-3 flex items-center justify-between rounded-md border-t border-line px-2 pt-3 pb-1.5 text-sm font-medium transition-colors hover:bg-soft"
+                  >
+                    Month {m.n} Revision
+                    <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-white">Exam</span>
+                  </Link>
+                )}
               </article>
             ))}
           </div>
