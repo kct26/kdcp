@@ -22,8 +22,8 @@ After each operation print the sum on its own line.
 
 - $1 \le T \le 25$
 - $1 \le n, q \le 2 \cdot 10^5$
-- $0 \le k \le n at all times$
-- $-10^9 \le scores, x, y \le 10^9$
+- $0 \le k \le n$ at all times
+- Every score, $x$ and $y$ is between $-10^9$ and $10^9$
 
 ## Sample
 

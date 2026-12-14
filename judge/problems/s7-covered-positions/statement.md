@@ -19,7 +19,7 @@ For each query print the number of positions covered by a 1 in at least one chos
 
 - $1 \le T \le 3$
 - $1 \le n \le 300, 1 \le m \le 4096, 1 \le q \le 20000$
-- $1 \le t \le n, and the sum of t over the queries of one test case is at most 2 \cdot 10^5$
+- $1 \le t \le n$, and the sum of $t$ over the queries of one test case is at most $2 \cdot 10^5$
 
 ## Sample
 

@@ -24,7 +24,7 @@ For each operation print its result on its own line.
 
 - $1 \le T \le 24$
 - $1 \le q \le 10^4$
-- $1 \le |s| \le 60, s contains only 0 and 1 and may start with zeros$
+- $1 \le |s| \le 60$; $s$ contains only `0` and `1` and may start with zeros
 - $0 \le x < 2^{60}$
 
 ## Sample

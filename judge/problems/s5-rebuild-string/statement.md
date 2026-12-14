@@ -22,7 +22,7 @@ For each test case print the message s.
 - $1 \le T \le 25$
 - $1 \le n \le 10^5$
 - Every word is made of lowercase letters; in one test case the total length of all words is at most $10^6$, the total of all $k$ is at most $10^6$, and $|s| \le 10^6$
-- $1 \le positions \le 10^6$
+- Every starting position is between $1$ and $10^6$
 
 ## Sample
 

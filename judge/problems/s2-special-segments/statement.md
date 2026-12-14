@@ -21,7 +21,7 @@ For each test case print the number of pairs.
 
 - $1 \le T \le 30$
 - $1 \le n \le 2 \cdot 10^5$
-- $1 \le a_i \le 10^9, all a_i distinct$
+- $1 \le a_i \le 10^9$, all $a_i$ distinct
 
 ## Sample
 

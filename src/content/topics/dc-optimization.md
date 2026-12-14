@@ -9,7 +9,7 @@ $$
 dp[k][i] = \min_{j < i} \big(dp[k-1][j] + C(j, i)\big),
 $$
 
-let $opt[i]$ be the best $j$. If $opt[i] \le opt[i+1]$ (true when $C$ satisfies the **quadrangle inequality**), compute one layer recursively:
+let $\mathit{opt}[i]$ be the best $j$. If $\mathit{opt}[i] \le \mathit{opt}[i+1]$ (true when $C$ satisfies the **quadrangle inequality**), compute one layer recursively:
 
 - solve the middle `mid` by scanning $j$ from `optL` to `optR`;
 - recurse left with `[optL, opt[mid]]` and right with `[opt[mid], optR]`.

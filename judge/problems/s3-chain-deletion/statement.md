@@ -22,7 +22,7 @@ For each test case print $n$ integers on one line: the removal round of each ele
 ## Constraints
 
 - $1 \le T \le 30$
-- $3 \le n \le 2 \cdot 10^5, and the sum of n over all test cases is at most 2 \cdot 10^5$
+- $3 \le n \le 2 \cdot 10^5$, and the sum of $n$ over all test cases is at most $2 \cdot 10^5$
 - $0 \le a_i \le 10^9$
 
 ## Sample

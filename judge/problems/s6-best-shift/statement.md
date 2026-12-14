@@ -23,7 +23,7 @@ For every operation of type 3, print F on its own line.
 
 - $1 \le T \le 10$
 - $1 \le n, q \le 2 \cdot 10^5$
-- $-10^6 \le a_i, b_i, x \le 10^6, and 1 \le i \le n$
+- $-10^6 \le a_i, b_i, x \le 10^6$, and $1 \le i \le n$
 
 ## Sample
 

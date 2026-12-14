@@ -18,7 +18,7 @@ For each test case print the number of positions where t appears in s.
 ## Constraints
 
 - $1 \le T \le 10$
-- $1 \le k \le n \le 10^5, and the sum of n over all test cases is at most 10^5$
+- $1 \le k \le n \le 10^5$, and the sum of $n$ over all test cases is at most $10^5$
 - s and t contain only the characters 0 and 1
 
 ## Sample

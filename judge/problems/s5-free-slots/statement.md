@@ -22,7 +22,7 @@ For each operation of type 1, print the result on its own line.
 
 - $1 \le T \le 25$
 - $1 \le n, q \le 2 \cdot 10^5$
-- $1 \le l \le r \le n, 1 \le x \le n, and every type 2 operation is valid$
+- $1 \le l \le r \le n$, $1 \le x \le n$, and every type 2 operation is valid
 
 ## Sample
 

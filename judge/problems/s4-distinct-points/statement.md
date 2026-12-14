@@ -20,7 +20,7 @@ For each test case print the maximum total value.
 ## Constraints
 
 - $1 \le T \le 30$
-- $1 \le n \le 2 \cdot 10^5, and the sum of n over all test cases is at most 7 \cdot 10^5$
+- $1 \le n \le 2 \cdot 10^5$, and the sum of $n$ over all test cases is at most $7 \cdot 10^5$
 - $1 \le r_i, w_i \le 10^9$
 
 ## Sample

@@ -28,7 +28,7 @@ For each test case print the log on one line, labels separated by spaces.
 
 - $1 \le T \le 30$
 - $1 \le n \le 2 \cdot 10^5$
-- $a_i \ge 1 and a_1 + \ldots + a_n \le 2 \cdot 10^5 in each test case$
+- $a_i \ge 1$ and $a_1 + \cdots + a_n \le 2 \cdot 10^5$ in each test case
 
 ## Sample
 

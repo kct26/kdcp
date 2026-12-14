@@ -18,7 +18,7 @@ For each test case print the number of segments.
 ## Constraints
 
 - $1 \le T \le 24$
-- $1 \le n \le 2 \cdot 10^5, and the sum of n over all test cases is at most 2 \cdot 10^5$
+- $1 \le n \le 2 \cdot 10^5$, and the sum of $n$ over all test cases is at most $2 \cdot 10^5$
 - $0 \le a_i, k < 2^{30}$
 
 ## Sample

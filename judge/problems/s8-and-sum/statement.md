@@ -18,7 +18,7 @@ For each test case print the sum.
 ## Constraints
 
 - $1 \le T \le 24$
-- $1 \le n \le 10^5, and the sum of n over all test cases is at most 3 \cdot 10^5$
+- $1 \le n \le 10^5$, and the sum of $n$ over all test cases is at most $3 \cdot 10^5$
 - $0 \le a_i < 2^{30}$
 
 ## Sample

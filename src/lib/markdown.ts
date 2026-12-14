@@ -4,7 +4,25 @@ import { createHighlighter, type Highlighter } from "shiki";
 
 /** Math in TeX: $x^2$ inline, and $$ … $$ on lines of their own for a centred formula.
  *  Rendered to HTML at build time by KaTeX; a mistake in the TeX fails the build. */
-const tex = (src: string, displayMode: boolean) => katex.renderToString(src, { displayMode, throwOnError: true });
+const tex = (src: string, displayMode: boolean) => {
+  // Plain words inside math come out as squashed italic letters ("andthesumof…"):
+  // words belong outside the $…$, or inside \text{…} / \mathit{…}.
+  const bare = src.replace(/\\(?:text|mathit|mathrm|operatorname|mathbf|begin|end)\{[^}]*\}/g, " ").replace(/\\[a-zA-Z]+/g, " ");
+  const word = bare.match(/[a-zA-Z]{3,}/);
+  if (word) throw new Error(`Plain word "${word[0]}" inside math: $${src}$`);
+  return katex.renderToString(src, { displayMode, throwOnError: true });
+};
+/** Math written without $…$ (like k_i or 2^n) would show up raw: fail the build instead. */
+function checkRawMath(md: string) {
+  const prose = md
+    .replace(/^```[\s\S]*?^```/gm, "")
+    .replace(/^\$\$\n[\s\S]*?\n\$\$/gm, "")
+    .replace(/`[^`\n]*`/g, "")
+    .replace(/\$[^$\n]+\$/g, "")
+    .replace(/\]\([^)]*\)/g, "]");
+  const raw = prose.match(/.{0,30}(?:\b[a-zA-Z]_[a-zA-Z0-9{]|\b\w\^[\w{(]).{0,30}/);
+  if (raw) throw new Error(`Math outside $…$: "${raw[0]}"`);
+}
 const mathBlock: TokenizerAndRendererExtension = {
   name: "mathBlock",
   level: "block",
@@ -26,10 +44,10 @@ const mathInline: TokenizerAndRendererExtension = {
   renderer: (token) => tex(token.text, false),
 };
 
-/** Colours of the Kattis code editor (Ace "Tomorrow Night"). */
 let hl: Promise<Highlighter> | undefined;
 
 export async function renderMarkdown(md: string): Promise<string> {
+  checkRawMath(md);
   const h = await (hl ??= createHighlighter({ themes: ["github-light"], langs: ["cpp", "bash"] }));
   const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const marked = new Marked({

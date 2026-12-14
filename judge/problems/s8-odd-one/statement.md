@@ -18,7 +18,7 @@ For each test case print the value that appears an odd number of times.
 ## Constraints
 
 - $1 \le T \le 24$
-- $1 \le n \le 2 \cdot 10^5, and the sum of n over all test cases is at most 2 \cdot 10^5$
+- $1 \le n \le 2 \cdot 10^5$, and the sum of $n$ over all test cases is at most $2 \cdot 10^5$
 - $0 \le a_i \le 10^{18}$
 - Exactly one value appears an odd number of times.
 
