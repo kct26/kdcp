@@ -50,16 +50,16 @@ html.dark {
   --card: #262626;           /* panels, like LeetCode's layer-01 */
   --header: #1a1a1a;
   --fg: #f5f5f5;
-  --muted: rgba(255, 255, 255, 0.6);
+  --muted: #a8a8a8;
   --line: rgba(255, 255, 255, 0.1);
   --soft: rgba(255, 255, 255, 0.06);
   --code: #262626;
-  --link: #0a84ff;
+  --link: #f5f5f5;           /* LeetCode titles are white; prose links keep their underline */
   --head: #333333;           /* layer-02: bars and table headers */
   --head-fg: rgba(255, 255, 255, 0.6);
-  --easy: #46c6c2;
-  --medium: #fac31d;
-  --hard: #f8615c;
+  --easy: #1cbaba;
+  --medium: #ffb700;
+  --hard: #f63737;
   --panel: #333333;
   --hover: rgba(255, 255, 255, 0.1);
   --grip: rgba(255, 255, 255, 0.2);
@@ -110,7 +110,8 @@ html.dark {
 
 html { background: var(--bg); color: var(--fg); color-scheme: light; }
 html.dark { color-scheme: dark; }
-body { background: var(--bg); -webkit-font-smoothing: antialiased; }
+/* LeetCode's list text: system font at medium weight (500) */
+body { background: var(--bg); font-weight: 500; -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--brand); color: #111114; }
 
 /* ---------- article prose ---------- */
@@ -157,7 +158,19 @@ body { background: var(--bg); -webkit-font-smoothing: antialiased; }
 /* dark mode: Shiki writes both colours; switch to the dark one */
 html.dark .code .shiki span { color: var(--shiki-dark) !important; }
 /* dark mode buttons and difficulty labels, as on LeetCode */
-html.dark .level { background-color: rgba(255, 255, 255, 0.1); }
+html.dark .level { background-color: transparent; font-size: 14px; font-weight: 500; padding: 0; }
+/* dark problem tables look like LeetCode's problem list: no lines, rounded rows with alternating shade */
+html.dark .lc-table { border: 0; background: transparent; box-shadow: none; overflow: visible; }
+html.dark .lc-table table { border-collapse: separate; border-spacing: 0; }
+html.dark .lc-table thead { background: transparent; color: var(--muted); }
+html.dark .lc-table tbody > tr { border: 0; }
+html.dark .lc-table tbody > tr > td { padding-top: 0.75rem; padding-bottom: 0.75rem; font-size: 15px; }
+html.dark .lc-table tbody > tr:nth-child(odd) > td { background: rgba(255, 255, 255, 0.06); }
+html.dark .lc-table tbody > tr > td:first-child { border-radius: 8px 0 0 8px; }
+html.dark .lc-table tbody > tr > td:last-child { border-radius: 0 8px 8px 0; }
+html.dark .lc-table tbody > tr:hover > td { background: rgba(255, 255, 255, 0.1); }
+html.dark .lc-table td a { color: var(--fg); }
+html.dark .lc-table .local { background: transparent; color: var(--muted); font-size: 14px; padding: 0; }
 html.dark .level-Easy { color: var(--easy); }
 html.dark .level-Medium { color: var(--medium); }
 html.dark .level-Hard { color: var(--hard); }

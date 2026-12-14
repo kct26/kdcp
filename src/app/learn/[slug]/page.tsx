@@ -41,7 +41,7 @@ export default async function TopicPage({ params }: Props) {
       {t.problems.length > 0 && (
         <section className="mt-14">
           <h2 className="mb-4 text-[1.05rem] font-medium tracking-tight">Problems</h2>
-          <div className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+          <div className="lc-table overflow-hidden rounded-xl border border-line bg-card shadow-sm">
             <table className="w-full text-sm">
               <thead className="bg-head text-left text-[11px] uppercase tracking-wider text-head-fg">
                 <tr>
@@ -80,7 +80,7 @@ export default async function TopicPage({ params }: Props) {
         <section className="mt-12">
           <h2 className="text-[1.05rem] font-medium tracking-tight">Extra practice</h2>
           <p className="mb-4 mt-1 text-sm text-muted">Checked by the local C++ judge in this project.</p>
-          <div className="overflow-hidden rounded-xl border border-line bg-card shadow-sm">
+          <div className="lc-table overflow-hidden rounded-xl border border-line bg-card shadow-sm">
             <table className="w-full text-sm">
               <thead className="bg-head text-left text-[11px] uppercase tracking-wider text-head-fg">
                 <tr>
@@ -99,7 +99,7 @@ export default async function TopicPage({ params }: Props) {
                       </Link>
                     </td>
                     <td className="py-2.5 pr-4 text-right">
-                      <span className="inline-block rounded-full bg-head px-2.5 py-0.5 text-[11px] font-medium text-head-fg">
+                      <span className="local inline-block rounded-full bg-head px-2.5 py-0.5 text-[11px] font-medium text-head-fg">
                         Local
                       </span>
                     </td>
