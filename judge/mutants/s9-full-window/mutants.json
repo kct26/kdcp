@@ -1,0 +1,7 @@
+{
+ "mutants": [
+  {"name": "counts a value every time it is at or above its quota", "edits": [["if (++cnt[a[r]] == b[a[r]]) good++;", "if (++cnt[a[r]] >= b[a[r]]) good++;"]]},
+  {"name": "length off by one", "edits": [["best = min(best, r - l + 1);", "best = min(best, r - l);"]]},
+  {"name": "prints a huge number instead of -1", "edits": [["(best == INT_MAX ? -1 : best)", "best"]]}
+ ]
+}

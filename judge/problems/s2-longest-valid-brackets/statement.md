@@ -7,11 +7,11 @@ lesson: stack
 
 A string of `(` and `)` is **balanced** when its brackets can be paired so that every `(` is closed by a later `)`. For example `(())()` is balanced, while `)(` and `(()` are not.
 
-Given a bracket string s, find the length of the longest **contiguous** substring that is balanced. Print 0 if there is none.
+Given a bracket string $s$, find the length of the longest **contiguous** substring that is balanced. Print 0 if there is none.
 
 ## Input
 
-The first line holds T. Each test case is one line containing s.
+The first line holds $T$. Each test case is one line containing $s$.
 
 ## Output
 

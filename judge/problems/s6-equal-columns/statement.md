@@ -9,7 +9,7 @@ A grid has $n$ rows and $m$ columns of 0s and 1s. A block of consecutive rows $l
 
 ## Input
 
-The first line holds T. Each test case has a line with n and m, then n lines of m values each.
+The first line holds $T$. Each test case has a line with $n$ and $m$, then $n$ lines of $m$ values each.
 
 ## Output
 

@@ -5,7 +5,7 @@ order: 2
 lesson: stack
 ---
 
-A row holds n nonzero integers. A positive number moves right and a negative number moves left, at the same speed. Whenever a positive number stands **immediately to the left** of a negative number, they collide: the one with the smaller absolute value disappears, and if the absolute values are equal both disappear. Numbers moving in the same direction, or a negative number to the left of a positive one, never collide.
+A row holds $n$ nonzero integers. A positive number moves right and a negative number moves left, at the same speed. Whenever a positive number stands **immediately to the left** of a negative number, they collide: the one with the smaller absolute value disappears, and if the absolute values are equal both disappear. Numbers moving in the same direction, or a negative number to the left of a positive one, never collide.
 
 Collisions keep happening until none are possible. Print what is left, in order.
 
@@ -13,11 +13,11 @@ For example `[4, 1, -3]`: $1$ meets $-3$ and disappears, leaving `[4, -3]`; then
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
-For each test case print the number k of remaining elements on one line. If k > 0, print the remaining elements on a second line.
+For each test case print the number $k$ of remaining elements on one line. If $k > 0$, print the remaining elements on a second line.
 
 ## Constraints
 

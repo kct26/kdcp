@@ -11,7 +11,7 @@ Choose two different workers so that the number of days on which both of them ar
 
 ## Input
 
-The first line holds T. Each test case starts with a line holding n. Each of the next $n$ lines holds $k_i$ followed by the $k_i$ distinct free days of worker $i$.
+The first line holds $T$. Each test case starts with a line holding $n$. Each of the next $n$ lines holds $k_i$ followed by the $k_i$ distinct free days of worker $i$.
 
 ## Output
 

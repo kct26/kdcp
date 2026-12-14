@@ -9,10 +9,10 @@ A ruler has integer marks at positions $0, 1, \ldots, n$. At the start only the 
 
 ## Input
 
-The first line holds T. Each test case starts with a line containing n and q, followed by q lines with t and x:
+The first line holds $T$. Each test case starts with a line containing $n$ and $q$, followed by $q$ lines with $t$ and $x$:
 
-- `1 x`: paint mark x (it is currently unpainted),
-- `2 x`: erase mark x (it is currently painted).
+- `1 x`: paint mark $x$ (it is currently unpainted),
+- `2 x`: erase mark $x$ (it is currently painted).
 
 ## Output
 
@@ -45,4 +45,4 @@ After each operation print the largest gap on its own line.
 10
 ```
 
-Keep the painted marks in a `set` and all current gap lengths in a `multiset`. Painting x splits the gap between its neighbours in two; erasing merges two gaps back. The answer is the largest element of the multiset.
+Keep the painted marks in a `set` and all current gap lengths in a `multiset`. Painting $x$ splits the gap between its neighbours in two; erasing merges two gaps back. The answer is the largest element of the multiset.

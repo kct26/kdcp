@@ -5,11 +5,11 @@ order: 3
 lesson: bit-manipulation
 ---
 
-You are given n non-negative integers $a_1, \ldots, a_n$ and a number k. Choose exactly k different positions. What is the largest possible bitwise AND of the chosen elements?
+You are given $n$ non-negative integers $a_1, \ldots, a_n$ and a number $k$. Choose exactly $k$ different positions. What is the largest possible bitwise AND of the chosen elements?
 
 ## Input
 
-The first line holds T. Each test case has a line with n and k, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$ and $k$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
@@ -38,4 +38,4 @@ For each test case print the largest AND.
 
 In the first case 6 AND 7 = 6. No pair has an AND of 7 or more.
 
-Decide the answer bit by bit, from bit 29 down to 0: a higher bit is worth more than all lower bits together. Keep `ans`, the bits fixed so far, and try `cand = ans | (1 << b)`. It is possible if at least k elements contain every bit of `cand`, that is `(x & cand) == cand`. That is 30 passes over the array.
+Decide the answer bit by bit, from bit 29 down to 0: a higher bit is worth more than all lower bits together. Keep `ans`, the bits fixed so far, and try `cand = ans | (1 << b)`. It is possible if at least $k$ elements contain every bit of `cand`, that is `(x & cand) == cand`. That is 30 passes over the array.

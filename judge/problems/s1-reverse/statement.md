@@ -5,11 +5,11 @@ order: 5
 lesson: complexity-sorting
 ---
 
-Print a list of n integers in reverse order: the last element first and the first element last.
+Print a list of $n$ integers in reverse order: the last element first and the first element last.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 

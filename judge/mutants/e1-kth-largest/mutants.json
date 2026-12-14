@@ -1,0 +1,7 @@
+{
+ "mutants": [
+  {"name": "max-heap instead of min-heap", "edits": [["priority_queue<int, vector<int>, greater<int>> pq;", "priority_queue<int> pq;"]]},
+  {"name": "keeps only k - 1 values", "edits": [["if ((int)pq.size() > k) pq.pop();", "if ((int)pq.size() >= k) pq.pop();"]]},
+  {"name": "equal values counted once", "edits": [["            pq.push(x);\n", "            { auto c = pq; bool seen = false; while (!c.empty()) { if (c.top() == x) seen = true; c.pop(); } if (!seen) pq.push(x); else if ((int)pq.size() < k) pq.push(x); }\n"]]}
+ ]
+}

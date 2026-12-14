@@ -11,7 +11,7 @@ Find the maximum total value of seated guests.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, a line with $r_1, \ldots, r_n$, and a line with $w_1, \ldots, w_n$.
+The first line holds $T$. Each test case has a line with $n$, a line with $r_1, \ldots, r_n$, and a line with $w_1, \ldots, w_n$.
 
 ## Output
 

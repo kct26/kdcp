@@ -9,7 +9,7 @@ Reorder a list of $n$ integers by how far each one is from a target value $x$: a
 
 ## Input
 
-The first line holds T. Each test case has a line with n and x, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$ and $x$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 

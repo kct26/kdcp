@@ -9,15 +9,15 @@ Two lists $a$ and $b$ each have $n$ integers. For an integer $x$, let $f(x)$ be 
 
 - `1 i x`: set $a_i$ to $x$.
 - `2 i x`: set $b_i$ to $x$.
-- `3`: print the current F.
+- `3`: print the current $F$.
 
 ## Input
 
-The first line holds T. Each test case has a line with n and q, a line with $a_1, \ldots, a_n$, a line with $b_1, \ldots, b_n$, then $q$ operation lines.
+The first line holds $T$. Each test case has a line with $n$ and $q$, a line with $a_1, \ldots, a_n$, a line with $b_1, \ldots, b_n$, then $q$ operation lines.
 
 ## Output
 
-For every operation of type 3, print F on its own line.
+For every operation of type 3, print $F$ on its own line.
 
 ## Constraints
 

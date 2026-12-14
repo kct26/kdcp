@@ -1,0 +1,8 @@
+{
+ "brute_is_fast": true,
+ "mutants": [
+  {"name": "AND instead of XOR", "edits": [["(s[u] ^ s[v]).count()", "(s[u] & s[v]).count()"]]},
+  {"name": "OR instead of XOR", "edits": [["(s[u] ^ s[v]).count()", "(s[u] | s[v]).count()"]]},
+  {"name": "bitset too short for long strings", "edits": [["vector<bitset<4096>> s(n + 1);", "vector<bitset<1024>> s(n + 1);"], ["s[i] = bitset<4096>(t);", "s[i] = bitset<1024>(t);"]]}
+ ]
+}

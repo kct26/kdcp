@@ -1,0 +1,7 @@
+{
+ "mutants": [
+  {"name": "letters already kept are added again", "edits": [["            if (inStack[c]) continue;\n", ""]]},
+  {"name": "pops letters that never come back", "edits": [["while (!st.empty() && st.back() > s[i] && last[st.back() - 'a'] > i)", "while (!st.empty() && st.back() > s[i])"]]},
+  {"name": "never pops", "edits": [["while (!st.empty() && st.back() > s[i] && last[st.back() - 'a'] > i)", "while (false)"]]}
+ ]
+}

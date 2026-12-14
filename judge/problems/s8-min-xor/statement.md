@@ -5,11 +5,11 @@ order: 4
 lesson: bit-manipulation
 ---
 
-You are given n non-negative integers $a_1, \ldots, a_n$. Find the smallest value of $a_i \oplus a_j$ over all pairs $1 \le i < j \le n$, where $\oplus$ is bitwise XOR.
+You are given $n$ non-negative integers $a_1, \ldots, a_n$. Find the smallest value of $a_i \oplus a_j$ over all pairs $1 \le i < j \le n$, where $\oplus$ is bitwise XOR.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 

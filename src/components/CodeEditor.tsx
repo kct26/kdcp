@@ -4,7 +4,8 @@ import { EditorView, basicSetup } from "codemirror";
 import { keymap } from "@codemirror/view";
 import { EditorState, Prec } from "@codemirror/state";
 import { indentWithTab } from "@codemirror/commands";
-import { indentUnit } from "@codemirror/language";
+import { indentUnit, HighlightStyle, syntaxHighlighting } from "@codemirror/language";
+import { tags as t } from "@lezer/highlight";
 import { cpp } from "@codemirror/lang-cpp";
 
 /** C++ code editor (CodeMirror 6): auto-indent, Tab / Shift+Tab, bracket closing, line numbers. */
@@ -44,14 +45,28 @@ export function CodeEditor({
             if (u.docChanged) callbacks.current.onChange(u.state.doc.toString());
           }),
           EditorView.theme({
-            "&": { fontSize: "14px", backgroundColor: "#ffffff", height: "100%" },
+            "&": { fontSize: "14px", backgroundColor: "var(--card)", color: "var(--fg)", height: "100%" },
             "&.cm-focused": { outline: "none" },
             ".cm-scroller": { fontFamily: "var(--font-mono)", lineHeight: "1.65", overflow: "auto" },
             ".cm-content": { padding: "10px 0" },
-            ".cm-gutters": { backgroundColor: "#f3f5f7", color: "#8a94a6", border: "none", borderRight: "1px solid #e4e8ee" },
-            ".cm-activeLine": { backgroundColor: "#f5f8fc" },
-            ".cm-activeLineGutter": { backgroundColor: "#e8eef6", color: "#39424e" },
+            ".cm-gutters": { backgroundColor: "var(--panel)", color: "var(--line-no)", border: "none", borderRight: "1px solid var(--line)" },
+            ".cm-activeLine": { backgroundColor: "var(--cm-active)" },
+            ".cm-activeLineGutter": { backgroundColor: "var(--hover)", color: "var(--fg)" },
+            ".cm-cursor": { borderLeftColor: "var(--fg)" },
+            "&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection": { backgroundColor: "var(--cm-select) !important" },
+            ".cm-matchingBracket": { backgroundColor: "var(--hover) !important", outline: "1px solid var(--grip)" },
           }),
+          // colours come from CSS variables, so the editor follows light/dark mode
+          syntaxHighlighting(
+            HighlightStyle.define([
+              { tag: [t.keyword, t.processingInstruction, t.modifier, t.controlKeyword], color: "var(--tok-keyword)" },
+              { tag: [t.string, t.character], color: "var(--tok-string)" },
+              { tag: [t.number, t.bool, t.null], color: "var(--tok-number)" },
+              { tag: [t.comment, t.lineComment, t.blockComment], color: "var(--tok-comment)", fontStyle: "italic" },
+              { tag: [t.function(t.variableName), t.function(t.propertyName), t.macroName], color: "var(--tok-func)" },
+              { tag: [t.typeName, t.className, t.namespace, t.standard(t.typeName)], color: "var(--tok-type)" },
+            ]),
+          ),
         ],
       }),
     });

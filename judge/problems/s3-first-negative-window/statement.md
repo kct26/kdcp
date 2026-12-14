@@ -9,7 +9,7 @@ Slide a window of exactly $k$ consecutive elements across a list of $n$ integers
 
 ## Input
 
-The first line holds T. Each test case has a line with n and k, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$ and $k$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 

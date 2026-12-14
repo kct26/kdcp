@@ -1,0 +1,8 @@
+{
+ "brute_is_fast": true,
+ "mutants": [
+  {"name": "takes the larger front element", "edits": [["if (a[i] <= b[j])", "if (a[i] >= b[j])"]]},
+  {"name": "drops the rest of b", "edits": [["        while (j < m) c.push_back(b[j++]);\n", ""]]},
+  {"name": "drops the rest of a", "edits": [["        while (i < n) c.push_back(a[i++]);\n", ""]]}
+ ]
+}

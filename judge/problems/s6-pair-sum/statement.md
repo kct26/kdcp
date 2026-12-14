@@ -9,7 +9,7 @@ Given $n$ integers $a_1, \ldots, a_n$ and a target $M$, count the index pairs $(
 
 ## Input
 
-The first line holds T. Each test case has a line with n and M, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$ and $M$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 

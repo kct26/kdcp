@@ -5,17 +5,17 @@ order: 2
 lesson: set-multiset
 ---
 
-A lowercase message s was lost, but n clues survive. Each clue is a word t together with a list of starting positions: the word t appears in s starting at each of those positions (positions start at 1). Clues may overlap one another.
+A lowercase message $s$ was lost, but $n$ clues survive. Each clue is a word $t$ together with a list of starting positions: the word $t$ appears in $s$ starting at each of those positions (positions start at 1). Clues may overlap one another.
 
-The clues never contradict each other, every position of s is covered by at least one clue, and the length of s equals the largest end position of any clue. So s is uniquely determined. Rebuild it.
+The clues never contradict each other, every position of $s$ is covered by at least one clue, and the length of $s$ equals the largest end position of any clue. So $s$ is uniquely determined. Rebuild it.
 
 ## Input
 
-The first line holds T. Each test case starts with a line containing n. Each of the next n lines describes a clue: the word t, a number k, then k starting positions in increasing order.
+The first line holds $T$. Each test case starts with a line containing $n$. Each of the next $n$ lines describes a clue: the word $t$, a number $k$, then $k$ starting positions in increasing order.
 
 ## Output
 
-For each test case print the message s.
+For each test case print the message $s$.
 
 ## Constraints
 
@@ -40,4 +40,4 @@ abcab
 zzz
 ```
 
-Copying every clue letter by letter can take $|t| \cdot k$ steps, which is far too many. Each position of s needs to be written only once: keep the positions that are still empty in a `set` (or a "next empty position" jump array) and fill only those.
+Copying every clue letter by letter can take $|t| \cdot k$ steps, which is far too many. Each position of $s$ needs to be written only once: keep the positions that are still empty in a `set` (or a "next empty position" jump array) and fill only those.

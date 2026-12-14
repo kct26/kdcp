@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function Header() {
   return (
@@ -11,6 +12,7 @@ export function Header() {
         >
           KDCP
         </Link>
+        <ThemeToggle />
       </div>
     </header>
   );

@@ -1,0 +1,7 @@
+{
+ "mutants": [
+  {"name": "serves the segment that ends latest", "edits": [["priority_queue<int, vector<int>, greater<int>> pq;", "priority_queue<int> pq;"]]},
+  {"name": "never notices a segment that already ended", "edits": [["            if (pq.top() < x) { ok = false; break; }\n", ""]]},
+  {"name": "forgets segments still waiting at the end", "edits": [["        if (!pq.empty()) ok = false;\n", ""]]}
+ ]
+}

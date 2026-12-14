@@ -9,7 +9,7 @@ Replace each of $n$ integers $a_1, \ldots, a_n$ by a positive integer $b_i$ so t
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 

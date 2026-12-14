@@ -1,0 +1,7 @@
+{
+ "mutants": [
+  {"name": "leaves the last position of the range", "edits": [["while (it != alive.end() && *it <= q)", "while (it != alive.end() && *it < q)"]]},
+  {"name": "erases only from the smallest to the end", "edits": [["int p = min(pos[lo], pos[hi]), q = max(pos[lo], pos[hi]);", "int p = pos[lo], q = n;"]]},
+  {"name": "counts a lone element as zero operations", "edits": [["            ops++;\n", "            if (p != q) ops++;\n"]]}
+ ]
+}

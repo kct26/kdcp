@@ -5,14 +5,14 @@ order: 4
 lesson: set-multiset
 ---
 
-A street has n parking spots numbered 1 to n, all free at the start. Process q operations:
+A street has $n$ parking spots numbered 1 to $n$, all free at the start. Process $q$ operations:
 
-- `1 l r`: a car wants a spot between l and r inclusive. It takes the **smallest free** spot in that range; print the spot number, or `-1` if every spot in the range is taken (the car then leaves without parking).
-- `2 x`: the car in spot x leaves, so spot x becomes free. Spot x is guaranteed to be taken.
+- `1 l r`: a car wants a spot between $l$ and $r$ inclusive. It takes the **smallest free** spot in that range; print the spot number, or `-1` if every spot in the range is taken (the car then leaves without parking).
+- `2 x`: the car in spot $x$ leaves, so spot $x$ becomes free. Spot $x$ is guaranteed to be taken.
 
 ## Input
 
-The first line holds T. Each test case starts with a line containing n and q, followed by q operation lines.
+The first line holds $T$. Each test case starts with a line containing $n$ and $q$, followed by $q$ operation lines.
 
 ## Output
 
@@ -45,4 +45,4 @@ For each operation of type 1, print the result on its own line.
 1
 ```
 
-Keep the free spots in a `set`. `lower_bound(l)` gives the smallest free spot that is at least l; it is the answer if it is at most r.
+Keep the free spots in a `set`. `lower_bound(l)` gives the smallest free spot that is at least $l$; it is the answer if it is at most $r$.

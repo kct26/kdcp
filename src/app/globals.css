@@ -17,6 +17,61 @@
   --easy: #1b7b18;
   --medium: #e3ad00;
   --hard: #c12100;
+  --panel: #f6f7f9;          /* bars, sample boxes */
+  --hover: #e8eef6;
+  --grip: #c2c7d0;           /* drag handles, outlined buttons */
+  --accent: #1ba94c;         /* green: submit, active tab */
+  --accent-dark: #178f41;
+  --code-bg: #fafbfc;
+  --line-no: #b0b3c0;
+  /* variables and inline code: small grey boxes like on LeetCode */
+  --chip-bg: rgba(0, 10, 32, 0.05);
+  --chip-line: rgba(0, 0, 0, 0.1);
+  --chip-fg: #262626;
+  /* code editor */
+  --cm-active: #f5f8fc;
+  --cm-select: #d7e4f7;
+  --tok-keyword: #cf222e;
+  --tok-string: #0a3069;
+  --tok-number: #0550ae;
+  --tok-comment: #6e7781;
+  --tok-func: #8250df;
+  --tok-type: #953800;
+}
+html.dark {
+  --bg: #1a1a1a;
+  --card: #262626;
+  --header: #262626;
+  --fg: #eff1f6;
+  --muted: #a8abb8;
+  --line: #3a3a3a;
+  --soft: #303030;
+  --code: #2a2a2a;
+  --link: #8ab4f8;
+  --head: #3d4366;
+  --head-fg: #ffffff;
+  --easy: #46c45a;
+  --medium: #f0c341;
+  --hard: #ff6b57;
+  --panel: #2e2e2e;
+  --hover: #383d47;
+  --grip: #5a5a5a;
+  --accent: #2cbb5d;
+  --accent-dark: #26a352;
+  --code-bg: #1e1e1e;
+  --line-no: #6a6d78;
+  --chip-bg: rgba(255, 255, 255, 0.07);
+  --chip-line: rgba(247, 250, 255, 0.12);
+  --chip-fg: rgba(239, 241, 246, 0.9);
+  --cm-active: #2c2c2c;
+  --cm-select: #264f78;
+  --tok-keyword: #ff7b72;
+  --tok-string: #a5d6ff;
+  --tok-number: #79c0ff;
+  --tok-comment: #8b949e;
+  --tok-func: #d2a8ff;
+  --tok-type: #ffa657;
+  color-scheme: dark;
 }
 @theme inline {
   --color-bg: var(--bg);
@@ -33,32 +88,43 @@
   --color-brand: var(--brand);
   --color-head: var(--head);
   --color-head-fg: var(--head-fg);
+  --color-panel: var(--panel);
+  --color-hover: var(--hover);
+  --color-grip: var(--grip);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
   --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html { background: var(--bg); color: var(--fg); color-scheme: light; }
+html.dark { color-scheme: dark; }
 body { background: var(--bg); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--brand); color: #111114; }
 
 /* ---------- article prose ---------- */
 .prose { font-size: 17px; line-height: 1.8; }
 .prose > * + * { margin-top: 1rem; }
-.prose h2 { font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; margin-top: 2.25rem; }
-.prose h3 { font-weight: 500; margin-top: 1.5rem; }
+.prose h2 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 2.25rem; }
+.prose h3 { font-weight: 700; margin-top: 1.5rem; }
 .prose ul, .prose ol { padding-left: 1.25rem; }
 .prose ul { list-style: disc; }
 .prose ol { list-style: decimal; }
 /* KaTeX math: slightly smaller than KaTeX's default, wide formulas scroll instead of overflowing */
 .prose .katex { font-size: 1.08em; }
+/* variables and formulas inside a sentence sit in a small grey box, like LeetCode's code chips */
+.prose :not(.math-block) > .katex {
+  background: var(--chip-bg); border: 1px solid var(--chip-line); color: var(--chip-fg);
+  padding: 0.05em 0.3em; border-radius: 5px;
+}
 .prose .math-block { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
 .prose li + li { margin-top: 0.35rem; }
 .prose li::marker { color: var(--muted); }
-.prose strong { font-weight: 500; }
+.prose strong { font-weight: 700; }
 .prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .prose :not(pre) > code {
   font-family: var(--font-mono); font-size: 0.85em;
-  background: var(--soft); border: 1px solid var(--line);
+  background: var(--chip-bg); border: 1px solid var(--chip-line); color: var(--chip-fg);
   padding: 0.1em 0.35em; border-radius: 5px;
 }
 .prose .table { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
@@ -70,37 +136,41 @@ body { background: var(--bg); -webkit-font-smoothing: antialiased; }
 /* ---------- code blocks (light, like USACO Guide / cp-algorithms) ---------- */
 .code {
   margin-top: 1.25rem; border-radius: 10px; overflow: hidden;
-  background: #fafbfc; border: 1px solid var(--line);
+  background: var(--code-bg); border: 1px solid var(--line);
 }
 .code-bar {
   display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem 0.4rem 1rem;
   background: var(--soft); border-bottom: 1px solid var(--line);
 }
 .code-lang { font-size: 13px; font-weight: 600; color: var(--muted); }
-.code .copy {
+/* dark mode: Shiki writes both colours; switch to the dark one */
+html.dark .code .shiki span { color: var(--shiki-dark) !important; }
+.code .copy, .sample .copy {
   margin-left: auto; font-size: 13px; color: var(--fg); padding: 0.2rem 0.75rem;
   border: 1px solid var(--line); border-radius: 6px; background: var(--card);
   cursor: pointer; transition: background 0.15s;
 }
-.code .copy:hover { background: var(--soft); }
+.code .copy:hover, .sample .copy:hover { background: var(--soft); }
 .code pre {
   font-family: var(--font-mono); font-size: 15px; line-height: 1.65;
-  padding: 0.9rem 0; overflow-x: auto; background: #fafbfc !important;
+  padding: 0.9rem 0; overflow-x: auto; background: var(--code-bg) !important;
 }
 .code pre code { counter-reset: line; display: block; min-width: max-content; padding-right: 1.25rem; }
 .code .line::before {
   counter-increment: line; content: counter(line);
   display: inline-block; width: 2.25rem; margin-right: 1.1rem;
-  text-align: right; color: #b0b3c0;
+  text-align: right; color: var(--line-no);
 }
 /* shell commands: no line numbers */
 .code.shell pre code { padding-left: 1.1rem; }
 .code.shell .line::before { content: none; }
 /* sample input/output: light boxes like on Kattis/TopAlgo */
-.prose .sample-label { font-weight: 700; margin-top: 1.25rem; }
+.prose .sample-head { display: flex; align-items: center; margin-top: 1.25rem; }
+.prose .sample-label { font-weight: 700; }
+.sample .copy { padding: 0.1rem 0.6rem; font-size: 12px; }
 .prose .sample-box {
   margin-top: 0.5rem; padding: 0.9rem 1.25rem; overflow-x: auto;
-  background: #f6f7f9; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
   font-family: var(--font-mono); font-size: 15px; line-height: 1.7; color: var(--fg);
 }
 

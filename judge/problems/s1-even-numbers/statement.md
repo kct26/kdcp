@@ -5,11 +5,11 @@ order: 1
 lesson: complexity-sorting
 ---
 
-You are given a list of n integers. Print only the even values, keeping the order in which they appear. If the list has no even value at all, print `-1`.
+You are given a list of $n$ integers. Print only the even values, keeping the order in which they appear. If the list has no even value at all, print `-1`.
 
 ## Input
 
-The first line holds T, the number of test cases. Each test case has two lines: the integer n, then the n integers $a_1, \ldots, a_n$.
+The first line holds $T$, the number of test cases. Each test case has two lines: the integer $n$, then the $n$ integers $a_1, \ldots, a_n$.
 
 ## Output
 

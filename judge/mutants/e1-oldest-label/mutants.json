@@ -1,0 +1,7 @@
+{
+ "mutants": [
+  {"name": "removes the newest element of the label", "edits": [["removed[byLabel[c].front()] = 1;\n                byLabel[c].pop_front();", "removed[byLabel[c].back()] = 1;\n                byLabel[c].pop_back();"]]},
+  {"name": "does not skip removed elements", "edits": [["                while (!all.empty() && removed[all.front().first]) all.pop_front();\n", ""]]},
+  {"name": "never prints -1", "edits": [["(all.empty() ? -1 : all.front().second)", "(all.empty() ? 0 : all.front().second)"]]}
+ ]
+}

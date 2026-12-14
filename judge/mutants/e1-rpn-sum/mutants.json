@@ -1,0 +1,8 @@
+{
+ "brute_is_fast": true,
+ "mutants": [
+  {"name": "values kept in int", "edits": [["stack<long long> st;", "stack<int> st;"]]},
+  {"name": "pushes only one operand back", "edits": [["st.push(a + b);", "st.push(b);"]]},
+  {"name": "pops only one operand", "edits": [["                long long a = st.top(); st.pop();\n", "                long long a = 0;\n"]]}
+ ]
+}

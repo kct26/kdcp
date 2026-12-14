@@ -52,7 +52,7 @@ export function SplitView({ left, right }: { left: React.ReactNode; right: React
       style={{ "--left": `${pct}%` } as React.CSSProperties}
       className="lg:flex lg:h-[calc(100dvh-59px)]"
     >
-      <section className="min-h-0 overflow-y-auto bg-white lg:w-[var(--left)] lg:shrink-0">{left}</section>
+      <section className="min-h-0 overflow-y-auto bg-card lg:w-[var(--left)] lg:shrink-0">{left}</section>
 
       <div
         role="separator"
@@ -71,11 +71,11 @@ export function SplitView({ left, right }: { left: React.ReactNode; right: React
           }
         }}
         title="Drag to resize · double-click to reset"
-        className={`group relative hidden w-1.5 shrink-0 cursor-col-resize touch-none items-center justify-center border-x border-line outline-none transition-colors hover:bg-[#e8eef6] focus-visible:bg-[#e8eef6] lg:flex ${
-          dragging ? "bg-[#e8eef6]" : "bg-[#f3f5f7]"
+        className={`group relative hidden w-1.5 shrink-0 cursor-col-resize touch-none items-center justify-center border-x border-line outline-none transition-colors hover:bg-hover focus-visible:bg-hover lg:flex ${
+          dragging ? "bg-hover" : "bg-panel"
         }`}
       >
-        <span className={`h-10 w-1 rounded-full transition-colors group-hover:bg-[#1ba94c] ${dragging ? "bg-[#1ba94c]" : "bg-[#c2c7d0]"}`} />
+        <span className={`h-10 w-1 rounded-full transition-colors group-hover:bg-accent ${dragging ? "bg-accent" : "bg-grip"}`} />
       </div>
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">{right}</div>

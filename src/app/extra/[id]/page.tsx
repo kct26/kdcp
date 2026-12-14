@@ -46,10 +46,10 @@ export default async function ExtraPage({ params }: Props) {
   const solution = solutionHtml ? (
     <div className="px-6 py-6">
       <p className="text-sm text-muted">Try the problem yourself first. The full source code is hidden below.</p>
-      <details className="group mt-4 overflow-hidden rounded-lg border border-line bg-white">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-[#f6f7f9] px-4 py-3 text-sm font-bold transition-colors hover:bg-[#eef1f5] [&::-webkit-details-marker]:hidden">
+      <details className="group mt-4 overflow-hidden rounded-lg border border-line bg-card">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-panel px-4 py-3 text-sm font-bold transition-colors hover:bg-hover [&::-webkit-details-marker]:hidden">
           <span className="flex items-center gap-2">
-            <svg viewBox="0 0 16 16" className="size-4 text-[#1ba94c]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg viewBox="0 0 16 16" className="size-4 text-accent" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5" />
             </svg>
             <span className="group-open:hidden">Show full solution</span>
@@ -71,7 +71,7 @@ export default async function ExtraPage({ params }: Props) {
         <div className="flex items-center gap-3">
           <BackButton />
           <p className="truncate font-mono text-xs text-muted">
-            Session {e.session} extra ·{" "}
+            {e.exam ? `Month ${e.exam} exam` : `Session ${e.session} extra`} ·{" "}
             <Link href={`/learn/${e.lesson}`} className="hover:text-fg hover:underline hover:underline-offset-4">
               {lesson.title}
             </Link>

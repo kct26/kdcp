@@ -31,6 +31,9 @@ int main() {
 
 ## Problems
 - [Books](https://codeforces.com/problemset/problem/279/B) Easy
+- [STPAR - Street Parade](https://www.spoj.com/problems/STPAR/) Easy
+- [Credit](https://oj.vnoi.info/problem/olp_kc24_credit) Medium
+- [MEX maximizing](https://codeforces.com/problemset/problem/1294/D) Medium
 - [Sum of Two Values](https://cses.fi/problemset/task/1640) Easy
 - [Subarray Sums I](https://cses.fi/problemset/task/1660) Easy
 - [Playlist](https://cses.fi/problemset/task/1141) Medium

@@ -103,7 +103,7 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   return (
     <div>
       <p className="mb-1.5 text-[13px] font-bold text-fg">{title}</p>
-      <pre className="max-h-48 overflow-auto rounded-md border border-line bg-[#f6f7f9] px-3 py-2 font-mono text-[13px] leading-relaxed whitespace-pre-wrap">
+      <pre className="max-h-48 overflow-auto rounded-md border border-line bg-panel px-3 py-2 font-mono text-[13px] leading-relaxed whitespace-pre-wrap">
         {children}
       </pre>
     </div>
@@ -267,7 +267,7 @@ export function Judge({ id }: { id: string }) {
   const current = results?.[selected];
 
   return (
-    <div ref={workspace} className="flex min-h-0 flex-col bg-white lg:h-full">
+    <div ref={workspace} className="flex min-h-0 flex-col bg-card lg:h-full">
       {/* toolbar */}
       <div className="flex items-center justify-between border-b border-line px-4 py-2">
         <span className="rounded-md border border-line px-2.5 py-1 text-[13px] font-medium">C++17</span>
@@ -304,9 +304,9 @@ export function Judge({ id }: { id: string }) {
           onKeyDown={resizeByKey}
           onDoubleClick={() => setPanelH(null)}
           title="Drag to resize · double-click to reset"
-          className="hidden h-2.5 shrink-0 cursor-row-resize touch-none items-center justify-center border-b border-line bg-[#f3f5f7] outline-none transition-colors hover:bg-[#e8eef6] focus-visible:bg-[#e8eef6] lg:flex"
+          className="hidden h-2.5 shrink-0 cursor-row-resize touch-none items-center justify-center border-b border-line bg-panel outline-none transition-colors hover:bg-hover focus-visible:bg-hover lg:flex"
         >
-          <span className="h-1 w-10 rounded-full bg-[#c2c7d0]" />
+          <span className="h-1 w-10 rounded-full bg-grip" />
         </div>
       )}
       {results && open && (
@@ -358,7 +358,7 @@ export function Judge({ id }: { id: string }) {
                 aria-selected={i === selected}
                 onClick={() => setSelected(i)}
                 className={`-mb-px flex items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2 text-[13px] transition-colors ${
-                  i === selected ? "border-[#1ba94c] font-bold text-fg" : "border-transparent text-muted hover:text-fg"
+                  i === selected ? "border-accent font-bold text-fg" : "border-transparent text-muted hover:text-fg"
                 }`}
               >
                 <Icon v={r.verdict} />
@@ -405,7 +405,7 @@ export function Judge({ id }: { id: string }) {
             type="button"
             onClick={() => judge("run")}
             disabled={busy}
-            className="rounded-md border border-[#c2c7d0] bg-white px-4 py-2 text-sm font-bold text-fg transition-colors hover:bg-soft disabled:opacity-60"
+            className="rounded-md border border-grip bg-card px-4 py-2 text-sm font-bold text-fg transition-colors hover:bg-soft disabled:opacity-60"
           >
             {busy && mode === "run" ? "Running…" : "Run Code"}
           </button>
@@ -413,7 +413,7 @@ export function Judge({ id }: { id: string }) {
             type="button"
             onClick={() => judge("submit")}
             disabled={busy}
-            className="rounded-md bg-[#1ba94c] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#178f41] disabled:opacity-60"
+            className="rounded-md bg-accent px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-accent-dark disabled:opacity-60"
           >
             {busy && mode === "submit" ? "Judging…" : "Submit Code"}
           </button>

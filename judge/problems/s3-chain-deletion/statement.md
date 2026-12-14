@@ -5,7 +5,7 @@ order: 5
 lesson: queue-deque
 ---
 
-A list holds n non-negative integers. It changes in rounds. In each round, look at every element that has a neighbour on **both** sides; if it equals the absolute difference of those two neighbours, it is marked. All marked elements are then removed **at the same time**, and the remaining elements close up while keeping their order. Marking always uses the list as it was at the start of the round.
+A list holds $n$ non-negative integers. It changes in rounds. In each round, look at every element that has a neighbour on **both** sides; if it equals the absolute difference of those two neighbours, it is marked. All marked elements are then removed **at the same time**, and the remaining elements close up while keeping their order. Marking always uses the list as it was at the start of the round.
 
 The process stops after a round in which nothing is marked. For every original element, report the round in which it was removed (rounds are numbered from 1), or `-1` if it is never removed.
 
@@ -13,7 +13,7 @@ For example `8 3 2 5`: in round 1 only the 2 is marked, because $2 = |3 - 5|$, l
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 

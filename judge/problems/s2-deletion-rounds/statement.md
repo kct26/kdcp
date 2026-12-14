@@ -5,7 +5,7 @@ order: 5
 lesson: stack
 ---
 
-A list of n positive integers changes in rounds. In each round, **every** element that is strictly smaller than the element right after it is removed, all at the same time (the comparisons use the list as it was at the start of the round). The remaining elements then close up.
+A list of $n$ positive integers changes in rounds. In each round, **every** element that is strictly smaller than the element right after it is removed, all at the same time (the comparisons use the list as it was at the start of the round). The remaining elements then close up.
 
 How many rounds remove at least one element?
 
@@ -13,7 +13,7 @@ For example `3 1 2 4 1`: round 1 removes 1 and 2 (each is smaller than its right
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 

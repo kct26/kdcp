@@ -9,15 +9,15 @@ A **code** is a non-empty string over the digits `1`, `2`, `3` in which no two n
 
 `1, 2, 3, 12, 13, 21, 23, 31, 32, 121, 123, 131, …`
 
-Given k, print the k-th code in this list (counting from 1).
+Given $k$, print the $k$-th code in this list (counting from 1).
 
 ## Input
 
-The first line holds T. Each test case is one line with k.
+The first line holds $T$. Each test case is one line with $k$.
 
 ## Output
 
-For each test case print the k-th code.
+For each test case print the $k$-th code.
 
 ## Constraints
 

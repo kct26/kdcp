@@ -18,7 +18,7 @@ For example, with numbers `3 2`: card 1 (3) splits into 1 and 2; card 2 (2) spli
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
@@ -45,4 +45,4 @@ For each test case print the log on one line, labels separated by spaces.
 1 2 3 3 3 3
 ```
 
-A card with number x produces exactly x log entries and fewer than 2x cards in total, so simulating with a `queue` is fast enough.
+A card with number $x$ produces exactly $x$ log entries and fewer than $2x$ cards in total, so simulating with a `queue` is fast enough.

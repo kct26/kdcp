@@ -5,11 +5,11 @@ order: 6
 lesson: bit-manipulation
 ---
 
-You are given n non-negative integers $a_1, \ldots, a_n$. Exactly one value appears an odd number of times; every other value appears an even number of times. Find that value.
+You are given $n$ non-negative integers $a_1, \ldots, a_n$. Exactly one value appears an odd number of times; every other value appears an even number of times. Find that value.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 

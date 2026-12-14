@@ -5,11 +5,11 @@ order: 5
 lesson: bit-manipulation
 ---
 
-You are given n non-negative integers $a_1, \ldots, a_n$. For every segment $[l, r]$ ($1 \le l \le r \le n$) take the bitwise AND $a_l \mathbin{\&} a_{l+1} \mathbin{\&} \cdots \mathbin{\&} a_r$. Print the sum of these values over all segments.
+You are given $n$ non-negative integers $a_1, \ldots, a_n$. For every segment $[l, r]$ ($1 \le l \le r \le n$) take the bitwise AND $a_l \mathbin{\&} a_{l+1} \mathbin{\&} \cdots \mathbin{\&} a_r$. Print the sum of these values over all segments.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 

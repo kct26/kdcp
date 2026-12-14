@@ -11,7 +11,7 @@ For example `xyyxz` → `xxz` (removing `yy`) → `z` (removing `xx`).
 
 ## Input
 
-The first line holds T. Each test case is one line containing the string s.
+The first line holds $T$. Each test case is one line containing the string $s$.
 
 ## Output
 

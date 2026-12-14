@@ -5,11 +5,11 @@ order: 3
 lesson: bitset
 ---
 
-You are given n binary strings, each of length m. Answer q queries: each query chooses some of the strings, and you must count the positions where at least one chosen string has the character 1.
+You are given $n$ binary strings, each of length $m$. Answer $q$ queries: each query chooses some of the strings, and you must count the positions where at least one chosen string has the character 1.
 
 ## Input
 
-The first line holds T. Each test case starts with a line holding n, m and q. Each of the next n lines holds one binary string of length m. Each of the next q lines holds a query: a number t followed by t distinct indices of strings (from 1 to n).
+The first line holds $T$. Each test case starts with a line holding $n$, $m$ and $q$. Each of the next $n$ lines holds one binary string of length $m$. Each of the next $q$ lines holds a query: a number $t$ followed by $t$ distinct indices of strings (from 1 to $n$).
 
 ## Output
 

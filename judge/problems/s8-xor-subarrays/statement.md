@@ -5,11 +5,11 @@ order: 1
 lesson: bit-manipulation
 ---
 
-You are given n non-negative integers $a_1, \ldots, a_n$ and a number k. Count the segments $[l, r]$ ($1 \le l \le r \le n$) with $a_l \oplus a_{l+1} \oplus \cdots \oplus a_r = k$, where $\oplus$ is bitwise XOR.
+You are given $n$ non-negative integers $a_1, \ldots, a_n$ and a number $k$. Count the segments $[l, r]$ ($1 \le l \le r \le n$) with $a_l \oplus a_{l+1} \oplus \cdots \oplus a_r = k$, where $\oplus$ is bitwise XOR.
 
 ## Input
 
-The first line holds T. Each test case has a line with n and k, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$ and $k$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 

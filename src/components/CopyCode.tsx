@@ -7,7 +7,7 @@ export function CopyCode() {
     const onClick = async (e: MouseEvent) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-copy]");
       if (!btn) return;
-      const code = btn.parentElement?.querySelector("pre")?.innerText ?? "";
+      const code = btn.closest(".code, .sample")?.querySelector("pre")?.innerText ?? "";
       try {
         await navigator.clipboard.writeText(code);
         btn.textContent = "Copied";

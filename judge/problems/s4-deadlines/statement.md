@@ -11,7 +11,7 @@ Find the maximum total number of points.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then $n$ lines, the $i$-th containing $d_i$ and $w_i$.
+The first line holds $T$. Each test case has a line with $n$, then $n$ lines, the $i$-th containing $d_i$ and $w_i$.
 
 ## Output
 

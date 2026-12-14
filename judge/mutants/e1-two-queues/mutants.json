@@ -1,0 +1,8 @@
+{
+ "brute_is_fast": true,
+ "mutants": [
+  {"name": "takes from B first", "edits": [["auto& Q = !A.empty() ? A : B;", "auto& Q = !B.empty() ? B : A;"]]},
+  {"name": "odd values go to B", "edits": [["else A.push({id, x - 1});", "else B.push({id, x - 1});"]]},
+  {"name": "even values go back to A", "edits": [["else if (x % 2 == 0) B.push({id, x / 2});", "else if (x % 2 == 0) A.push({id, x / 2});"]]}
+ ]
+}

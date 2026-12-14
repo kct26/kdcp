@@ -5,11 +5,11 @@ order: 2
 lesson: complexity-sorting
 ---
 
-Among the n integers of a list, find the **second largest distinct value**: the largest value that is strictly smaller than the maximum. If every element is equal (so there is only one distinct value), print `-1`.
+Among the $n$ integers of a list, find the **second largest distinct value**: the largest value that is strictly smaller than the maximum. If every element is equal (so there is only one distinct value), print `-1`.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
@@ -39,4 +39,4 @@ For each test case print the runner-up value, or `-1`.
 -7
 ```
 
-Duplicates of the maximum do not count as the runner-up. Sorting works in O(n log n); a single pass that tracks the two best distinct values works in O(n).
+Duplicates of the maximum do not count as the runner-up. Sorting works in O($n$ log $n$); a single pass that tracks the two best distinct values works in O($n$).

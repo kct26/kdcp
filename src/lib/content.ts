@@ -61,6 +61,8 @@ export interface Extra {
   id: string;
   title: string;
   session: number;
+  /** month number when the problem comes from that month's exam */
+  exam?: number;
   order: number;
   lesson: string;
   body: string;
@@ -84,7 +86,7 @@ export function getExtras(): Extra[] {
         if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
       }
       if (!order.includes(meta.lesson)) throw new Error(`${id}: unknown lesson "${meta.lesson}"`);
-      return { id, title: meta.title, session: Number(meta.session), order: Number(meta.order ?? 0), lesson: meta.lesson, body: fm[2].trim() };
+      return { id, title: meta.title, session: Number(meta.session), exam: meta.exam ? Number(meta.exam) : undefined, order: Number(meta.order ?? 0), lesson: meta.lesson, body: fm[2].trim() };
     })
     .sort((a, b) => a.session - b.session || a.order - b.order);
   return extrasCache;

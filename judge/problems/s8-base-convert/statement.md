@@ -5,16 +5,16 @@ order: 2
 lesson: bit-manipulation
 ---
 
-Process q operations of two kinds:
+Process $q$ operations of two kinds:
 
-- `1 s`: s is a binary string. Print its value in decimal.
-- `2 x`: x is a non-negative decimal integer. Print it in binary.
+- `1 s`: $s$ is a binary string. Print its value in decimal.
+- `2 x`: $x$ is a non-negative decimal integer. Print it in binary.
 
 Print every result without leading zeros; the number 0 is printed as the single digit 0.
 
 ## Input
 
-The first line holds T. Each test case starts with a line holding q, followed by q lines with one operation each.
+The first line holds $T$. Each test case starts with a line holding $q$, followed by $q$ lines with one operation each.
 
 ## Output
 
@@ -50,4 +50,4 @@ For each operation print its result on its own line.
 10000000000
 ```
 
-Reading s left to right, each new digit doubles the value so far and adds itself: `v = v * 2 + (c - '0')`. To print x, test bits 59 down to 0 with `x >> b & 1` and start writing from the first 1. Values reach $2^{60}$, so everything must be `long long`, and shifts must start from `1LL`, not `1`.
+Reading $s$ left to right, each new digit doubles the value so far and adds itself: `v = v * 2 + (c - '0')`. To print $x$, test bits 59 down to 0 with `x >> b & 1` and start writing from the first 1. Values reach $2^{60}$, so everything must be `long long`, and shifts must start from `1LL`, not `1`.

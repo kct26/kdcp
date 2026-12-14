@@ -1,0 +1,8 @@
+{
+ "mutants": [
+  {"name": "villages not sorted", "edits": [["        sort(v.begin(), v.end());\n", ""]]},
+  {"name": "shrinks only while strictly more than S remains", "edits": [["while (sum - v[l].second >= S)", "while (sum - v[l].second > S)"]]},
+  {"name": "sum kept in int", "edits": [["long long sum = 0, best = LLONG_MAX;", "long long best = LLONG_MAX; int sum = 0;"]]},
+  {"name": "prints a huge number instead of -1", "edits": [["(best == LLONG_MAX ? -1 : best)", "best"]]}
+ ]
+}

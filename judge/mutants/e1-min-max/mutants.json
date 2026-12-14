@@ -1,0 +1,8 @@
+{
+ "brute_is_fast": true,
+ "mutants": [
+  {"name": "minimum starts at 0", "edits": [["long long mn = LLONG_MAX, mx = LLONG_MIN;", "long long mn = 0, mx = LLONG_MIN;"]]},
+  {"name": "maximum starts at 0", "edits": [["long long mn = LLONG_MAX, mx = LLONG_MIN;", "long long mn = LLONG_MAX, mx = 0;"]]},
+  {"name": "skips the last value", "edits": [["for (int i = 0; i < n; i++) {", "for (int i = 0; i < n; i++) {\n            if (i == n - 1) { long long y; cin >> y; break; }"]]}
+ ]
+}

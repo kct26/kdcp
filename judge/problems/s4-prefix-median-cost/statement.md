@@ -5,15 +5,15 @@ order: 2
 lesson: heap
 ---
 
-Friends live at integer positions $a_1, a_2, \ldots, a_n$ on a number line. For each $i$ from $1$ to $n$, the first $i$ friends want to meet at a single integer point $x$ so that the total walking distance $|a_1 - x| + \cdots + |a_i - x|$ is as small as possible. Print that smallest total for every i.
+Friends live at integer positions $a_1, a_2, \ldots, a_n$ on a number line. For each $i$ from $1$ to $n$, the first $i$ friends want to meet at a single integer point $x$ so that the total walking distance $|a_1 - x| + \cdots + |a_i - x|$ is as small as possible. Print that smallest total for every $i$.
 
 ## Input
 
-The first line holds T. Each test case has a line with n, then a line with $a_1, \ldots, a_n$.
+The first line holds $T$. Each test case has a line with $n$, then a line with $a_1, \ldots, a_n$.
 
 ## Output
 
-For each test case print n integers on one line: the answer for each prefix.
+For each test case print $n$ integers on one line: the answer for each prefix.
 
 ## Constraints
 

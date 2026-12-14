@@ -1,0 +1,7 @@
+{
+ "mutants": [
+  {"name": "lets equal values follow each other", "edits": [["auto it = ends.lower_bound(x);", "auto it = ends.upper_bound(x);"]]},
+  {"name": "set instead of multiset", "edits": [["multiset<int> ends;", "set<int> ends;"]]},
+  {"name": "extends the smallest end", "edits": [["if (it != ends.begin()) ends.erase(prev(it));", "if (it != ends.begin()) ends.erase(ends.begin());"]]}
+ ]
+}
