@@ -32,45 +32,56 @@
   --cm-active: #f5f8fc;
   --cm-select: #d7e4f7;
   --tok-keyword: #cf222e;
+  --tok-control: #cf222e;
   --tok-string: #0a3069;
   --tok-number: #0550ae;
   --tok-comment: #6e7781;
   --tok-func: #8250df;
   --tok-type: #953800;
+  --tok-var: #1f2328;
+  --tok-plain: #1f2328;
+  /* LeetCode's fonts: the system UI font for text, Consolas/Menlo for code */
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-code: Consolas, Menlo, "Courier New", monospace;
 }
 html.dark {
+  /* LeetCode dark */
   --bg: #1a1a1a;
-  --card: #262626;
-  --header: #262626;
-  --fg: #eff1f6;
-  --muted: #a8abb8;
-  --line: #3a3a3a;
-  --soft: #303030;
-  --code: #2a2a2a;
-  --link: #8ab4f8;
-  --head: #3d4366;
-  --head-fg: #ffffff;
-  --easy: #46c45a;
-  --medium: #f0c341;
-  --hard: #ff6b57;
-  --panel: #2e2e2e;
-  --hover: #383d47;
-  --grip: #5a5a5a;
-  --accent: #2cbb5d;
-  --accent-dark: #26a352;
-  --code-bg: #1e1e1e;
-  --line-no: #6a6d78;
+  --card: #262626;           /* panels, like LeetCode's layer-01 */
+  --header: #1a1a1a;
+  --fg: #f5f5f5;
+  --muted: rgba(255, 255, 255, 0.6);
+  --line: rgba(255, 255, 255, 0.1);
+  --soft: rgba(255, 255, 255, 0.06);
+  --code: #262626;
+  --link: #0a84ff;
+  --head: #333333;           /* layer-02: bars and table headers */
+  --head-fg: rgba(255, 255, 255, 0.6);
+  --easy: #46c6c2;
+  --medium: #fac31d;
+  --hard: #f8615c;
+  --panel: #333333;
+  --hover: rgba(255, 255, 255, 0.1);
+  --grip: rgba(255, 255, 255, 0.2);
+  --accent: #28c244;
+  --accent-dark: #22a83b;
+  --code-bg: #262626;
+  --line-no: #858585;
   --chip-bg: rgba(255, 255, 255, 0.07);
   --chip-line: rgba(247, 250, 255, 0.12);
-  --chip-fg: rgba(239, 241, 246, 0.9);
-  --cm-active: #2c2c2c;
+  --chip-fg: rgba(239, 241, 246, 0.75);
+  /* code colours: VS Code Dark+, as in LeetCode's editor */
+  --cm-active: rgba(255, 255, 255, 0.04);
   --cm-select: #264f78;
-  --tok-keyword: #ff7b72;
-  --tok-string: #a5d6ff;
-  --tok-number: #79c0ff;
-  --tok-comment: #8b949e;
-  --tok-func: #d2a8ff;
-  --tok-type: #ffa657;
+  --tok-keyword: #569cd6;
+  --tok-control: #c586c0;
+  --tok-type: #4ec9b0;
+  --tok-func: #dcdcaa;
+  --tok-var: #9cdcfe;
+  --tok-string: #ce9178;
+  --tok-number: #b5cea8;
+  --tok-comment: #6a9955;
+  --tok-plain: #d4d4d4;
   color-scheme: dark;
 }
 @theme inline {
@@ -93,8 +104,8 @@ html.dark {
   --color-grip: var(--grip);
   --color-accent: var(--accent);
   --color-accent-dark: var(--accent-dark);
-  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
 }
 
 html { background: var(--bg); color: var(--fg); color-scheme: light; }
@@ -123,7 +134,7 @@ body { background: var(--bg); -webkit-font-smoothing: antialiased; }
 .prose strong { font-weight: 700; }
 .prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .prose :not(pre) > code {
-  font-family: var(--font-mono); font-size: 0.85em;
+  font-family: var(--font-code); font-size: 0.85em;
   background: var(--chip-bg); border: 1px solid var(--chip-line); color: var(--chip-fg);
   padding: 0.1em 0.35em; border-radius: 5px;
 }
@@ -145,6 +156,15 @@ body { background: var(--bg); -webkit-font-smoothing: antialiased; }
 .code-lang { font-size: 13px; font-weight: 600; color: var(--muted); }
 /* dark mode: Shiki writes both colours; switch to the dark one */
 html.dark .code .shiki span { color: var(--shiki-dark) !important; }
+/* dark mode buttons and difficulty labels, as on LeetCode */
+html.dark .level { background-color: rgba(255, 255, 255, 0.1); }
+html.dark .level-Easy { color: var(--easy); }
+html.dark .level-Medium { color: var(--medium); }
+html.dark .level-Hard { color: var(--hard); }
+html.dark .btn-run { background-color: rgba(255, 255, 255, 0.1); border-color: transparent; }
+html.dark .btn-run:hover { background-color: rgba(255, 255, 255, 0.15); }
+html.dark .btn-submit { background-color: rgba(255, 255, 255, 0.1); color: var(--accent); }
+html.dark .btn-submit:hover { background-color: rgba(255, 255, 255, 0.15); }
 .code .copy, .sample .copy {
   margin-left: auto; font-size: 13px; color: var(--fg); padding: 0.2rem 0.75rem;
   border: 1px solid var(--line); border-radius: 6px; background: var(--card);
@@ -152,7 +172,7 @@ html.dark .code .shiki span { color: var(--shiki-dark) !important; }
 }
 .code .copy:hover, .sample .copy:hover { background: var(--soft); }
 .code pre {
-  font-family: var(--font-mono); font-size: 15px; line-height: 1.65;
+  font-family: var(--font-code); font-size: 15px; line-height: 1.65;
   padding: 0.9rem 0; overflow-x: auto; background: var(--code-bg) !important;
 }
 .code pre code { counter-reset: line; display: block; min-width: max-content; padding-right: 1.25rem; }
@@ -171,7 +191,7 @@ html.dark .code .shiki span { color: var(--shiki-dark) !important; }
 .prose .sample-box {
   margin-top: 0.5rem; padding: 0.9rem 1.25rem; overflow-x: auto;
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
-  font-family: var(--font-mono); font-size: 15px; line-height: 1.7; color: var(--fg);
+  font-family: var(--font-code); font-size: 15px; line-height: 1.7; color: var(--fg);
 }
 
 aside, details > div { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }

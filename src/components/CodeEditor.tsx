@@ -45,7 +45,7 @@ export function CodeEditor({
             if (u.docChanged) callbacks.current.onChange(u.state.doc.toString());
           }),
           EditorView.theme({
-            "&": { fontSize: "14px", backgroundColor: "var(--card)", color: "var(--fg)", height: "100%" },
+            "&": { fontSize: "14px", backgroundColor: "var(--code-bg)", color: "var(--tok-plain)", height: "100%" },
             "&.cm-focused": { outline: "none" },
             ".cm-scroller": { fontFamily: "var(--font-mono)", lineHeight: "1.65", overflow: "auto" },
             ".cm-content": { padding: "10px 0" },
@@ -59,12 +59,14 @@ export function CodeEditor({
           // colours come from CSS variables, so the editor follows light/dark mode
           syntaxHighlighting(
             HighlightStyle.define([
-              { tag: [t.keyword, t.processingInstruction, t.modifier, t.controlKeyword], color: "var(--tok-keyword)" },
-              { tag: [t.string, t.character], color: "var(--tok-string)" },
-              { tag: [t.number, t.bool, t.null], color: "var(--tok-number)" },
-              { tag: [t.comment, t.lineComment, t.blockComment], color: "var(--tok-comment)", fontStyle: "italic" },
+              { tag: [t.keyword, t.definitionKeyword, t.modifier, t.operatorKeyword, t.self, t.bool, t.null, t.standard(t.typeName)], color: "var(--tok-keyword)" },
+              { tag: [t.controlKeyword, t.processingInstruction, t.meta], color: "var(--tok-control)" },
+              { tag: [t.typeName, t.className, t.namespace], color: "var(--tok-type)" },
               { tag: [t.function(t.variableName), t.function(t.propertyName), t.macroName], color: "var(--tok-func)" },
-              { tag: [t.typeName, t.className, t.namespace, t.standard(t.typeName)], color: "var(--tok-type)" },
+              { tag: [t.variableName, t.propertyName], color: "var(--tok-var)" },
+              { tag: [t.string, t.character, t.special(t.string)], color: "var(--tok-string)" },
+              { tag: t.number, color: "var(--tok-number)" },
+              { tag: [t.comment, t.lineComment, t.blockComment], color: "var(--tok-comment)" },
             ]),
           ),
         ],

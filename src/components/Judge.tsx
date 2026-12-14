@@ -405,7 +405,7 @@ export function Judge({ id }: { id: string }) {
             type="button"
             onClick={() => judge("run")}
             disabled={busy}
-            className="rounded-md border border-grip bg-card px-4 py-2 text-sm font-bold text-fg transition-colors hover:bg-soft disabled:opacity-60"
+            className="btn-run rounded-md border border-grip bg-card px-4 py-2 text-sm font-bold text-fg transition-colors hover:bg-soft disabled:opacity-60"
           >
             {busy && mode === "run" ? "Running…" : "Run Code"}
           </button>
@@ -413,7 +413,7 @@ export function Judge({ id }: { id: string }) {
             type="button"
             onClick={() => judge("submit")}
             disabled={busy}
-            className="rounded-md bg-accent px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-accent-dark disabled:opacity-60"
+            className="btn-submit rounded-md bg-accent px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-accent-dark disabled:opacity-60"
           >
             {busy && mode === "submit" ? "Judging…" : "Submit Code"}
           </button>

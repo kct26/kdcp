@@ -64,7 +64,7 @@ export default async function TopicPage({ params }: Props) {
                     </td>
                     <td className="hidden py-2.5 text-muted sm:table-cell">{p.judge}</td>
                     <td className="py-2.5 pr-4 text-right">
-                      <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium text-white ${levelColor[p.level]}`}>
+                      <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium text-white level level-${p.level} ${levelColor[p.level]}`}>
                         {p.level}
                       </span>
                     </td>
