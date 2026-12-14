@@ -129,6 +129,10 @@ body { background: var(--bg); font-weight: 500; -webkit-font-smoothing: antialia
   background: var(--chip-bg); border: 1px solid var(--chip-line); color: var(--chip-fg);
   padding: 0.05em 0.3em; border-radius: 5px;
 }
+/* inside table headers: no grey box, header text colour, and never capitalised (n must stay n) */
+.prose th .katex.katex, .prose th code.code-chip, .prose th :not(pre) > code {
+  background: none; border: 0; padding: 0; color: inherit; text-transform: none; font-size: 1.15em;
+}
 .prose .math-block { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
 .prose li + li { margin-top: 0.35rem; }
 .prose li::marker { color: var(--muted); }
