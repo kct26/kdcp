@@ -1,0 +1,20 @@
+{
+ "mutants": [
+  {
+   "name": "maximum starts at 0 (misses negative answers)",
+   "edits": [["best = LLONG_MIN;", "best = 0;"]]
+  },
+  {
+   "name": "sum of costs kept in int",
+   "edits": [["long long sum = 0, best = LLONG_MIN;", "int sum = 0; long long best = LLONG_MIN;"]]
+  },
+  {
+   "name": "heap keeps every cost instead of the k-1 cheapest",
+   "edits": [["if ((int)heap.size() == k - 1) best", "if ((int)heap.size() >= k - 1) best"], ["            if ((int)heap.size() > k - 1) { sum -= heap.top(); heap.pop(); }\n", ""]]
+  },
+  {
+   "name": "sorted weakest first",
+   "edits": [["sort(p.begin(), p.end(), greater<>());", "sort(p.begin(), p.end());"]]
+  }
+ ]
+}

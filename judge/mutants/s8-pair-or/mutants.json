@@ -1,0 +1,20 @@
+{
+ "mutants": [
+  {
+   "name": "sum kept in int",
+   "edits": [["long long total = 0;", "int total = 0;"]]
+  },
+  {
+   "name": "pair count overflows int",
+   "edits": [["long long pairs = 1LL * n * (n - 1) / 2;", "long long pairs = n * (n - 1) / 2;"]]
+  },
+  {
+   "name": "counts pairs with i = j too",
+   "edits": [["long long pairs = 1LL * n * (n - 1) / 2;", "long long pairs = 1LL * n * (n + 1) / 2;"], ["zero * (zero - 1) / 2", "zero * (zero + 1) / 2"]]
+  },
+  {
+   "name": "only 29 bits",
+   "edits": [["for (int b = 0; b < 30; b++)", "for (int b = 0; b < 29; b++)"]]
+  }
+ ]
+}
