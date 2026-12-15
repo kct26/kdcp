@@ -225,3 +225,4 @@ int main() {
 - [Petr and a Combination Lock](https://codeforces.com/problemset/problem/1097/B) Easy
 - [Gray Code](https://cses.fi/problemset/task/2205) Medium
 - [Range Xor Queries](https://cses.fi/problemset/task/1650) Easy
+- [Pairwise AND Sum](https://www.codechef.com/problems/AND) Medium

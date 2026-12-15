@@ -242,3 +242,5 @@ int main() {
 - [Stick Lengths](https://cses.fi/problemset/task/1074) Easy
 - [Restaurant Customers](https://cses.fi/problemset/task/1619) Medium
 - [Tasks and Deadlines](https://cses.fi/problemset/task/1630) Medium
+- [Missing Number](https://cses.fi/problemset/task/1083) Easy
+- [Repetitions](https://cses.fi/problemset/task/1069) Easy

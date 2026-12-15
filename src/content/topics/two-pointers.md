@@ -152,3 +152,5 @@ int main() {
 - [Playlist](https://cses.fi/problemset/task/1141) Medium
 - [Hard Process](https://codeforces.com/problemset/problem/660/C) Medium
 - [Sum of Three Values](https://cses.fi/problemset/task/1641) Medium
+- [Con đường Tùng Trúc (MINROAD)](https://oj.vnoi.info/problem/minroad) Medium
+- [VCA](https://oj.vnoi.info/problem/olp_ct20_vca) Medium

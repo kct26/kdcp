@@ -173,3 +173,4 @@ int main() {
 - [Movie Festival II](https://cses.fi/problemset/task/1632) Medium
 - [Least Cost Bracket Sequence](https://codeforces.com/problemset/problem/3/D) Hard
 - [Buy Low Sell High](https://codeforces.com/problemset/problem/865/D) Hard
+- [Powering the Hero (Hard Version)](https://codeforces.com/problemset/problem/1800/C2) Easy
