@@ -38,11 +38,22 @@ const mathInline: TokenizerAndRendererExtension = {
   level: "inline",
   start: (src) => src.indexOf("$"),
   tokenizer(src) {
-    const m = /^\$(?!\$)((?:\\.|[^\\$\n])+?)\$/.exec(src);
-    if (m) return { type: "mathInline", raw: m[0], text: m[1] };
+    // the punctuation right after the formula is taken along, so "." never wraps onto a line by itself
+    const m = /^\$(?!\$)((?:\\.|[^\\$\n])+?)\$([.,;:!?)]*)/.exec(src);
+    if (m) return { type: "mathInline", raw: m[0], text: m[1], punct: m[2] };
   },
-  renderer: (token) => tex(token.text, false),
+  renderer: (token) => {
+    const html = tex(token.text, false) + token.punct;
+    return token.text.length <= 30 ? `<span class="nobr">${html}</span>` : html;
+  },
 };
+/** Keep short formula and code chips on the same line as the word before them, so no line holds just a chip. */
+const glueChips = (html: string) =>
+  html
+    .replace(/(\s)<code>([^<]{1,24})<\/code>([.,;:!?)]*)/g, (_m, _s, code, punct) => `&nbsp;<span class="nobr"><code>${code}</code>${punct}</span>`)
+    .replace(/ <span class="nobr">/g, '&nbsp;<span class="nobr">');
+
+import { isDiagram, renderDiagram } from "./diagrams";
 
 let hl: Promise<Highlighter> | undefined;
 
@@ -50,10 +61,12 @@ export async function renderMarkdown(md: string): Promise<string> {
   checkRawMath(md);
   const h = await (hl ??= createHighlighter({ themes: ["github-light", "dark-plus"], langs: ["cpp", "bash"] }));
   const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const marked = new Marked({
+  const marked: Marked = new Marked({
     extensions: [mathBlock, mathInline],
     renderer: {
-      code({ text, lang }) {
+      code({ text, lang }): string {
+        // ```array / ```tree / ```graph become SVG diagrams
+        if (lang && isDiagram(lang)) return renderDiagram(lang, text, (c: string): string => glueChips(marked.parseInline(c) as string));
         // Sample data blocks (```input / ```output) are shown as plain text
         if (lang === "input" || lang === "output") {
           return `<div class="sample"><div class="sample-head"><span class="sample-label">${lang === "input" ? "Input" : "Output"}</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="sample-box"><code>${escape(text)}</code></pre></div>`;
@@ -68,7 +81,7 @@ export async function renderMarkdown(md: string): Promise<string> {
       },
     },
   });
-  const html = marked.parse(md) as string;
+  const html = glueChips(marked.parse(md) as string);
   // wrap tables so they scroll horizontally on small screens
   return html.replace(/<table>/g, '<div class="table"><table>').replace(/<\/table>/g, "</table></div>");
 }

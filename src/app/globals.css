@@ -28,6 +28,9 @@
   --chip-bg: rgba(0, 10, 32, 0.05);
   --chip-line: rgba(0, 0, 0, 0.1);
   --chip-fg: #262626;
+  --dg-line: #9aa0b4;
+  --dg-hl: #dcf3e4;
+  --dg-hl2: #fde3e0;
   /* code editor */
   --cm-active: #f5f8fc;
   --cm-select: #d7e4f7;
@@ -70,6 +73,9 @@ html.dark {
   --chip-bg: rgba(255, 255, 255, 0.07);
   --chip-line: rgba(247, 250, 255, 0.12);
   --chip-fg: rgba(239, 241, 246, 0.75);
+  --dg-line: #6b6b6b;
+  --dg-hl: rgba(40, 194, 68, 0.22);
+  --dg-hl2: rgba(246, 55, 55, 0.22);
   /* code colours: VS Code Dark+, as in LeetCode's editor */
   --cm-active: rgba(255, 255, 255, 0.04);
   --cm-select: #264f78;
@@ -117,6 +123,10 @@ body { background: var(--bg); font-weight: 500; -webkit-font-smoothing: antialia
 /* ---------- article prose ---------- */
 .prose { font-size: 17px; line-height: 1.8; }
 .prose > * + * { margin-top: 1rem; }
+/* No paragraph ends with one or two lonely words on its last line: lines break earlier so they are all
+   about the same length. (Browsers balance up to about 6 lines; longer paragraphs wrap as usual.) */
+p, li, td, blockquote, h1, h2, h3, figcaption { text-wrap: balance; }
+.nobr { white-space: nowrap; }
 .prose h2 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 2.25rem; }
 .prose h3 { font-weight: 700; margin-top: 1.5rem; }
 .prose ul, .prose ol { padding-left: 1.25rem; }
@@ -210,5 +220,28 @@ html.dark .btn-submit:hover { background-color: rgba(255, 255, 255, 0.15); }
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
   font-family: var(--font-code); font-size: 15px; line-height: 1.7; color: var(--fg);
 }
+
+/* ---------- diagrams (src/lib/diagrams.ts) ---------- */
+.prose .diagram { margin: 1.5rem 0; }
+.prose .diagram-box { overflow-x: auto; padding: 0.25rem 0; }
+.prose .diagram svg { display: block; max-width: none; margin: 0 auto; font-family: var(--font-code); }
+.prose .diagram figcaption { margin-top: 0.6rem; text-align: center; font-size: 15px; color: var(--muted); }
+.dg text { dominant-baseline: central; text-anchor: middle; font-size: 15px; fill: var(--fg); }
+.dg .dg-idx { font-size: 12px; fill: var(--muted); }
+.dg .dg-label { text-anchor: end; fill: var(--muted); }
+.dg .dg-ptr { font-size: 14px; fill: var(--accent); font-weight: 700; }
+.dg .dg-weight { font-size: 13px; fill: var(--muted); }
+.dg-cell, .dg-node { fill: var(--card); stroke: var(--dg-line); stroke-width: 1.5; }
+.dg-edge, .dg-range { stroke: var(--dg-line); stroke-width: 1.8; fill: none; }
+.dg-head { fill: var(--dg-line); }
+.dg-arrow { stroke: var(--accent); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dg-cell.dg-hl, .dg-node.dg-hl { fill: var(--dg-hl); stroke: var(--accent); }
+.dg-cell.dg-hl2, .dg-node.dg-hl2 { fill: var(--dg-hl2); stroke: var(--hard); }
+.dg-edge.dg-hl { stroke: var(--accent); stroke-width: 3; }
+.dg-head.dg-hl { fill: var(--accent); }
+.dg-edge.dg-hl2 { stroke: var(--hard); stroke-width: 3; }
+.dg-head.dg-hl2 { fill: var(--hard); }
+.dg text.dg-dim { fill: var(--muted); }
+.dg-cell.dg-dim, .dg-node.dg-dim { fill: var(--soft); stroke-dasharray: 4 3; }
 
 aside, details > div { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
