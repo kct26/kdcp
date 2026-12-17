@@ -1,0 +1,9 @@
+{
+ "mutants": [
+  {"name": "counts equal values as greater", "edits": [["while (!st.empty() && a[st.back()] <= a[p]) st.pop_back();", "while (!st.empty() && a[st.back()] < a[p]) st.pop_back();"]]},
+  {"name": "skips d = 1", "edits": [["for (int d = 1; d <= mx; d++) {\n            st.clear();", "for (int d = 2; d <= mx; d++) {\n            st.clear();"]]},
+  {"name": "keeps the total in an int", "edits": [["long long total = 0;", "int total = 0;"]]},
+  {"name": "scores j - i + 1", "edits": [["if (!st.empty()) total += st.back() - p;", "if (!st.empty()) total += st.back() - p + 1;"]]},
+  {"name": "only tries d up to the square root", "edits": [["for (int d = 1; d <= mx; d++) {\n            st.clear();", "for (int d = 1; d * d <= mx; d++) {\n            st.clear();"]]}
+ ]
+}

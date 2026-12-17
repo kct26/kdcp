@@ -59,7 +59,7 @@ let hl: Promise<Highlighter> | undefined;
 
 export async function renderMarkdown(md: string): Promise<string> {
   checkRawMath(md);
-  const h = await (hl ??= createHighlighter({ themes: ["github-light", "dark-plus"], langs: ["cpp", "bash"] }));
+  const h = await (hl ??= createHighlighter({ themes: ["github-light", "dark-plus"], langs: ["cpp", "bash", "python"] }));
   const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const marked: Marked = new Marked({
     extensions: [mathBlock, mathInline],
@@ -72,10 +72,11 @@ export async function renderMarkdown(md: string): Promise<string> {
           return `<div class="sample"><div class="sample-head"><span class="sample-label">${lang === "input" ? "Input" : "Output"}</span><button type="button" class="copy" data-copy>Copy</button></div><pre class="sample-box"><code>${escape(text)}</code></pre></div>`;
         }
         const shell = lang === "bash" || lang === "sh";
-        const html = h.codeToHtml(text, { lang: shell ? "bash" : lang || "cpp", themes: { light: "github-light", dark: "dark-plus" } });
+        const python = lang === "python" || lang === "py";
+        const html = h.codeToHtml(text, { lang: shell ? "bash" : python ? "python" : lang || "cpp", themes: { light: "github-light", dark: "dark-plus" } });
         return `<div class="code${shell ? " shell" : ""}">
   <div class="code-bar">
-    <span class="code-lang">${shell ? "Terminal" : "C++"}</span>
+    <span class="code-lang">${shell ? "Terminal" : python ? "Python" : "C++"}</span>
     <button type="button" class="copy" data-copy>Copy</button>
   </div>${html}</div>`;
       },

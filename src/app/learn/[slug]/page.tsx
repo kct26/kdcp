@@ -48,6 +48,7 @@ export default async function TopicPage({ params }: Props) {
                   <th className="w-10 py-2 pl-4 font-bold">#</th>
                   <th className="py-2 font-bold">Problem</th>
                   <th className="hidden py-2 font-bold sm:table-cell">Source</th>
+                  <th className="py-2 pr-3 font-bold">Solution</th>
                   <th className="py-2 pr-4 text-right font-bold">Level</th>
                 </tr>
               </thead>
@@ -63,6 +64,13 @@ export default async function TopicPage({ params }: Props) {
                       <span className="block text-xs text-muted sm:hidden">{p.judge}</span>
                     </td>
                     <td className="hidden py-2.5 text-muted sm:table-cell">{p.judge}</td>
+                    <td className="py-2.5 pr-3">
+                      {p.solution && (
+                        <Link href={`/solution/${p.solution}`} className="text-link hover:underline hover:underline-offset-4">
+                          Solution
+                        </Link>
+                      )}
+                    </td>
                     <td className="py-2.5 pr-4 text-right">
                       <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium text-white level level-${p.level} ${levelColor[p.level]}`}>
                         {p.level}

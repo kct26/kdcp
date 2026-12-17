@@ -33,10 +33,74 @@ function parse(slug: string, raw: string): Topic {
   const problems: Problem[] = [];
   for (const line of list.split("\n")) {
     const m = line.match(/^- \[(.+?)\]\((\S+?)\)\s+(Easy|Medium|Hard)\s*$/);
-    if (m) problems.push({ name: m[1], url: m[2], level: m[3] as Level, judge: judgeOf(m[2]) });
+    if (m) problems.push({ name: m[1], url: m[2], level: m[3] as Level, judge: judgeOf(m[2]), solution: solutionKeyFor(slug, m[2]) });
     else if (line.trim()) throw new Error(`${slug}.md: bad problem line "${line}"`);
   }
   return { slug, title: meta.title, summary: meta.summary, body: body.trim(), problems };
+}
+
+/* ---------- worked solutions for lesson problems (src/content/solutions/<key>.md + <key>.cpp|py) ---------- */
+
+export interface Solution {
+  key: string;
+  /** the problem's name and link, as written in the lesson's problem list */
+  name: string;
+  url: string;
+  lesson: string;
+  /** the idea, in markdown */
+  body: string;
+  code: string;
+  lang: "cpp" | "python";
+  /** who wrote the code: TopAlgo's reference code, or this project's own */
+  by: "topalgo" | "kdcp";
+}
+
+const SOL_DIR = path.join(process.cwd(), "src/content/solutions");
+let solCache: Solution[] | null = null;
+
+function frontMatter(raw: string, where: string) {
+  const fm = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!fm) throw new Error(`${where}: missing front matter`);
+  const meta: Record<string, string> = {};
+  for (const line of fm[1].split("\n")) {
+    const i = line.indexOf(":");
+    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+  return { meta, body: fm[2].trim() };
+}
+
+export function getSolutions(): Solution[] {
+  if (solCache) return solCache;
+  if (!fs.existsSync(SOL_DIR)) return (solCache = []);
+  solCache = fs
+    .readdirSync(SOL_DIR)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => {
+      const key = f.replace(/\.md$/, "");
+      const { meta, body } = frontMatter(fs.readFileSync(path.join(SOL_DIR, f), "utf8"), `solutions/${f}`);
+      const py = path.join(SOL_DIR, `${key}.py`);
+      const lang = fs.existsSync(py) ? "python" : "cpp";
+      const code = fs.readFileSync(lang === "python" ? py : path.join(SOL_DIR, `${key}.cpp`), "utf8").trimEnd();
+      if (!order.includes(meta.lesson)) throw new Error(`solutions/${f}: unknown lesson "${meta.lesson}"`);
+      return { key, name: meta.name, url: meta.url, lesson: meta.lesson, body, code, lang, by: meta.by === "kdcp" ? "kdcp" : "topalgo" } as Solution;
+    });
+  return solCache;
+}
+
+function solutionKeyFor(lesson: string, url: string): string | undefined {
+  return getSolutions().find((s) => s.lesson === lesson && s.url === url)?.key;
+}
+
+/** The written idea and reference code of a judge problem (judge/problems/<id>/solution.md, topalgo.cpp|py). */
+export function judgeSolution(id: string) {
+  const dir = path.join(process.cwd(), "judge/problems", id);
+  const read = (f: string) => (fs.existsSync(path.join(dir, f)) ? fs.readFileSync(path.join(dir, f), "utf8").trimEnd() : "");
+  const idea = read("solution.md");
+  for (const [f, lang] of [["topalgo.cpp", "cpp"], ["topalgo.py", "python"]] as const) {
+    const code = read(f);
+    if (code) return { idea, code, lang, by: "topalgo" as const };
+  }
+  return { idea, code: read("solution.cpp"), lang: "cpp" as const, by: "kdcp" as const };
 }
 
 export function getTopic(slug: string): Topic {

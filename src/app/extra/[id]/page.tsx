@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import fs from "node:fs";
-import path from "node:path";
-import { getExtras, getTopic } from "@/lib/content";
+import { getExtras, getTopic, judgeSolution } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
 import { BackButton } from "@/components/BackButton";
 import { Judge } from "@/components/Judge";
@@ -27,10 +25,9 @@ export default async function ExtraPage({ params }: Props) {
   const e = find(id);
   const lesson = getTopic(e.lesson);
   const html = await renderMarkdown(e.body);
-  const solutionFile = path.join(process.cwd(), "judge/problems", e.id, "solution.cpp");
-  const solutionHtml = fs.existsSync(solutionFile)
-    ? await renderMarkdown("```cpp\n" + fs.readFileSync(solutionFile, "utf8").trimEnd() + "\n```")
-    : "";
+  const sol = judgeSolution(e.id);
+  const ideaHtml = sol.idea ? await renderMarkdown(sol.idea) : "";
+  const solutionHtml = sol.code ? await renderMarkdown("```" + sol.lang + "\n" + sol.code + "\n```") : "";
 
   // Two panels like HackerRank: statement on the left, editor on the right, with a draggable
   // divider between them. On large screens both fill the window below the header and scroll separately.
@@ -45,7 +42,10 @@ export default async function ExtraPage({ params }: Props) {
   );
   const solution = solutionHtml ? (
     <div className="px-6 py-6">
-      <p className="text-sm text-muted">Try the problem yourself first. The full source code is hidden below.</p>
+      {ideaHtml && <article className="prose mb-6" dangerouslySetInnerHTML={{ __html: ideaHtml }} />}
+      <p className="text-sm text-muted">
+        {sol.by === "topalgo" ? "TopAlgo's reference code" : "Reference code"} is hidden below. Try the problem yourself first.
+      </p>
       <details className="group mt-4 overflow-hidden rounded-lg border border-line bg-card">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-panel px-4 py-3 text-sm font-bold transition-colors hover:bg-hover [&::-webkit-details-marker]:hidden">
           <span className="flex items-center gap-2">

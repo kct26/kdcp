@@ -5,6 +5,8 @@ export interface Problem {
   url: string;
   level: Level;
   judge: string;
+  /** key of its worked solution page (/solution/<key>), if there is one */
+  solution?: string;
 }
 
 export interface Topic {

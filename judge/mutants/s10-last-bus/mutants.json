@@ -1,0 +1,8 @@
+{
+ "mutants": [
+  {"name": "keeps the small bus at the end", "edits": [["            if (r > 0)\n                // move", "            if (false)\n                // move"]]},
+  {"name": "does not sort", "edits": [["        sort(a.begin(), a.end());\n", ""]]},
+  {"name": "squares in int", "edits": [["long long d = a[r] - a[l]; return d * d;", "int d = a[r] - a[l]; return (long long)(d * d);"]]},
+  {"name": "only tries the first two placements", "edits": [["for (int i = (q - 1) * k; i >= 0; i -= k) {", "for (int i = (q - 1) * k; i >= max(0, (q - 1) * k); i -= k) {"]]}
+ ]
+}

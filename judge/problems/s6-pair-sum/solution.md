@@ -1,0 +1,5 @@
+**Idea.** Go from left to right and keep a `map` from value to how many times it has appeared so far. The current $a_i$ pairs with every earlier element equal to $M - a_i$, so add that count, then count $a_i$ itself.
+
+**Complexity.** $O(n \log n)$ time per test.
+
+*Explained from TopAlgo's code, shown below.*
