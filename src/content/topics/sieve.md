@@ -62,10 +62,49 @@ for (int d = 1; d <= n; d++)
 cout << divs[12] << '\n';   // 6: 1 2 3 4 6 12
 ```
 
+### Divisor lists for every number
+The same loop can store the divisors themselves: for each `d`, push `d` into the list of every multiple of `d`. Each list comes out in increasing order. **Complexity:** $O(n \log n)$ time and memory, about $1.4 \cdot 10^7$ numbers for $n = 10^6$, so keep $n$ near $10^5$ to $10^6$.
+
+```cpp
+int n = 12;
+vector<vector<int>> divisors(n + 1);
+for (int d = 1; d <= n; d++)
+    for (int m = d; m <= n; m += d) divisors[m].push_back(d);
+for (int d : divisors[12]) cout << d << ' ';   // 1 2 3 4 6 12
+```
+
+## Example: FPRIME
+**Problem.** There are $K \le 10^6$ numbers $N \le 10^7$. For each one print `YES` if it is prime and `NO` otherwise.
+
+**Idea.** Testing each number up to $\sqrt{N} \approx 3200$ costs about $10^6 \cdot 3200 \approx 3 \cdot 10^9$ steps, which is too slow. Sieve once up to $10^7$ instead, then every question is one lookup `isPrime[N]`. Starting the inner loop at `2 * i` instead of `i * i` gives the same table, only a little slower; the work is at most $\dfrac{L}{2} + \dfrac{L}{3} + \ldots \le L \ln L$ for $L = 10^7$.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int LIM = 10000000;
+vector<bool> isPrime(LIM + 1, true);
+
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    isPrime[0] = isPrime[1] = false;
+    for (int i = 2; 1LL * i * i <= LIM; i++)
+        if (isPrime[i])
+            for (int j = i * i; j <= LIM; j += i) isPrime[j] = false;
+    int k;
+    cin >> k;
+    while (k--) {
+        int x;
+        cin >> x;
+        cout << (isPrime[x] ? "YES" : "NO") << '\n';
+    }
+}
+```
+
 ## Example: Counting Divisors
 **Problem.** For each of $n \le 10^5$ numbers $x \le 10^6$, print how many divisors it has.
 
-**Idea.** If $x = p_1^{e_1} \cdot p_2^{e_2} \cdots$, a divisor picks each exponent from $0$ to $e_i$, so there are $(e_1 + 1)(e_2 + 1) \cdots$ divisors. Build the smallest prime factor table up to $10^6$ once, then factorize each $x$ in $O(\log x)$. For example $84 = 2^2 \cdot 3 \cdot 7$ has $3 \cdot 2 \cdot 2 = 12$ divisors.
+**Idea.** Fill a table `cnt[x]` for every $x \le 10^6$ at once: each $d$ is a divisor of $d, 2d, 3d, \ldots$, so add $1$ to each of them. That is $\dfrac{L}{1} + \dfrac{L}{2} + \ldots \approx L \ln L \approx 1.4 \cdot 10^7$ steps for $L = 10^6$, then each question is `cnt[x]`. Pushing `d` into a list instead of counting gives the divisors themselves. Another way is to factorize $x = p_1^{e_1} p_2^{e_2} \cdots$ with smallest prime factors and multiply $(e_1 + 1)(e_2 + 1) \cdots$; for $84 = 2^2 \cdot 3 \cdot 7$ that is $3 \cdot 2 \cdot 2 = 12$.
 
 ```tree
 (84 (2) (42 (2) (21 (3) (7))))
@@ -77,55 +116,19 @@ cap Dividing by the smallest prime factor each time: $84 = 2 \cdot 2 \cdot 3 \cd
 #include <bits/stdc++.h>
 using namespace std;
 
-const int MAXV = 1000000;
-int spf[MAXV + 1];
+const int LIM = 1000000;
+int cnt[LIM + 1];
 
 int main() {
-    for (int i = 2; i <= MAXV; i++)
-        if (spf[i] == 0)
-            for (int j = i; j <= MAXV; j += i)
-                if (spf[j] == 0) spf[j] = i;
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    for (int d = 1; d <= LIM; d++)
+        for (int m = d; m <= LIM; m += d) cnt[m]++;
     int n;
     cin >> n;
     while (n--) {
         int x;
         cin >> x;
-        int answer = 1;
-        while (x > 1) {
-            int p = spf[x], e = 0;
-            while (x % p == 0) x /= p, e++;
-            answer *= e + 1;
-        }
-        cout << answer << '\n';
-    }
-}
-```
-
-## Example: T-primes
-**Problem.** A **T-prime** has exactly three divisors. For each of $n$ numbers $x \le 10^{12}$, say whether it is a T-prime.
-
-**Idea.** Divisors come in pairs $d$ and $\dfrac{x}{d}$, so an odd count means $x$ is a perfect square $s^2$, with divisors $1, s, s^2$ and nothing else exactly when $s$ is prime. So $x$ is a T-prime when $x = s^2$ and $s$ is prime. Since $s \le 10^6$, sieve up to $10^6$ once. Compute $s$ with `sqrtl` and adjust it by one, because floating point can be off.
-
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    const int LIM = 1000000;
-    vector<bool> isPrime(LIM + 1, true);
-    isPrime[0] = isPrime[1] = false;
-    for (int i = 2; 1LL * i * i <= LIM; i++)
-        if (isPrime[i])
-            for (int j = i * i; j <= LIM; j += i) isPrime[j] = false;
-    int n;
-    cin >> n;
-    while (n--) {
-        long long x;
-        cin >> x;
-        long long s = sqrtl((long double)x);
-        while (s * s > x) s--;
-        while ((s + 1) * (s + 1) <= x) s++;
-        cout << (s * s == x && isPrime[s] ? "YES" : "NO") << '\n';
+        cout << cnt[x] << '\n';
     }
 }
 ```
@@ -143,3 +146,6 @@ int main() {
 - [Common Divisors](https://cses.fi/problemset/task/1081) Medium
 - [Colliders](https://codeforces.com/problemset/problem/154/B) Medium
 - [Prime Sieve](https://open.kattis.com/problems/primesieve) Easy
+- [FPRIME](https://oj.vnoi.info/problem/fc075_fprime) Easy
+- [Video Cards](https://codeforces.com/problemset/problem/731/F) Hard
+- [Farmer John's Last Wish](https://codeforces.com/problemset/problem/2148/G) Hard

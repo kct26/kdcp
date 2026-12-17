@@ -1,0 +1,8 @@
+{
+ "mutants": [
+  {"name": "trusts the product test without checking k", "edits": [["if (feasible(a, k)) { ans = c; break; }", "{ ans = c; break; }"]]},
+  {"name": "only tries the largest number of operations", "edits": [["sort(cs.begin(), cs.end());", "sort(cs.rbegin(), cs.rend());"]]},
+  {"name": "prints 0 when the product equals n!", "edits": [["cout << (perm ? 0 : -1) << '\\n';", "cout << 0 << '\\n';"]]},
+  {"name": "only counts the elements of each root", "edits": [["            if (rs[q].second < L - 1 - (q - i)) return false;\n", ""]]}
+ ]
+}

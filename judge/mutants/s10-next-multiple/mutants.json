@@ -1,0 +1,9 @@
+{
+ "mutants": [
+  {"name": "looks for equal values only", "edits": [["for (int d : divs[a[i]]) best[d] = i;", "best[a[i]] = i;"]]},
+  {"name": "skips the divisor 1", "edits": [["for (int d = 1; d <= MAXV; d++)\n        for (int m = d;", "for (int d = 2; d <= MAXV; d++)\n        for (int m = d;"]]},
+  {"name": "answers before the update in the wrong order", "edits": [["            ans[i] = best[a[i]];\n            for (int d : divs[a[i]]) best[d] = i;\n", "            for (int d : divs[a[i]]) best[d] = i;\n            ans[i] = best[a[i]];\n"]]},
+  {"name": "does not reset between tests", "edits": [["        for (int i = 1; i <= n; i++)\n            for (int d : divs[a[i]]) best[d] = -1;\n", ""]]},
+  {"name": "keeps the farthest position", "edits": [["for (int d : divs[a[i]]) best[d] = i;", "for (int d : divs[a[i]]) if (best[d] == -1) best[d] = i;"]]}
+ ]
+}

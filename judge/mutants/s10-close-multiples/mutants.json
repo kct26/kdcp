@@ -1,0 +1,10 @@
+{
+ "mutants": [
+  {"name": "allows d = 1", "edits": [["for (int d = 2; d <= mx; d++)", "for (int d = 1; d <= mx; d++)"]]},
+  {"name": "window width below k only", "edits": [["while (v - lo > k)", "while (v - lo >= k)"]]},
+  {"name": "counts each value once", "edits": [["sum += cnt[v];", "sum += cnt[v] > 0;"], ["sum -= cnt[lo];", "sum -= cnt[lo] > 0;"]]},
+  {"name": "tries only d = 2", "edits": [["for (int d = 2; d <= mx; d++)", "for (int d = 2; d <= 2; d++)"]]},
+  {"name": "does not reset counts", "edits": [["        for (int x : a) cnt[x] = 0;\n", ""]]},
+  {"name": "stops d at the square root", "edits": [["for (int d = 2; d <= mx; d++)", "for (int d = 2; d * d <= mx; d++)"]]}
+ ]
+}
