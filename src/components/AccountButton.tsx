@@ -260,9 +260,6 @@ function SignInDialog({ onClose }: { onClose: () => void }) {
             </button>
           )}
         </form>
-        <p className="mt-4 text-center text-xs text-muted">
-          Your accepted problems are saved in this browser, and in your account when you sign in. The same account works on HardCode.
-        </p>
       </div>
     </div>
   );
