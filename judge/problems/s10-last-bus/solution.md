@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \log n)$ time per test: $\frac{n}{1} + \frac{n}{2} + \cdots + \frac{n}{n}$ steps over all $k$, plus the sort.
 
+**Notes.** For a given $k$ there are $q = \lfloor n/k \rfloor$ full buses and one small bus of $r = n \bmod k$ students, so the small block has $q + 1$ possible places: in front of block $0, 1, \ldots, q$.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

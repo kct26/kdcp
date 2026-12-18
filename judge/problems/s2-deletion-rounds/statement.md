@@ -42,5 +42,3 @@ For each test case print the number of rounds.
 1
 0
 ```
-
-Simulating round by round is too slow when the answer is large. Instead compute, for each element, the round in which it disappears, scanning from right to left with a monotonic stack.

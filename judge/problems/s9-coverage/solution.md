@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \log n)$ time per test, for the sort.
 
+**Notes.** A best segment can always start and end at villages. The sums reach $2 \cdot 10^{14}$, so use `long long`.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

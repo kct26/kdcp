@@ -46,5 +46,3 @@ For every operation of type 3, print $F$ on its own line.
 ```
 
 At first the differences $b_i - a_i$ are $3, 3, 4$, so $x = 3$ matches two positions.
-
-$F$ is the highest frequency among the differences $d_i = b_i - a_i$. Keep a count for each difference and a count of how many differences have each frequency; the maximum can only drop by one per update.

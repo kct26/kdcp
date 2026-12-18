@@ -46,5 +46,3 @@ For every operation of type 3, print the reported value on its own line.
 -2
 -1
 ```
-
-`std::queue` does all three operations in O(1).

@@ -2,4 +2,6 @@
 
 **Complexity.** $O(|s|)$ time per test.
 
+**Notes.** A `string` works as the stack: `push_back`, `back` and `pop_back`.
+
 *Explained from TopAlgo's code, shown below.*

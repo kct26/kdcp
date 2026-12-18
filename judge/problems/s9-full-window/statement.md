@@ -36,5 +36,3 @@ For each test case print the shortest length, or $-1$.
 ```
 
 The segment `1 2 1 3` has value $1$ twice and the values $2$ and $3$ once.
-
-Use two pointers with a count of each value in the window and a counter `good` of how many values already reach their quota. Move the right end forward; when the count of $a_r$ becomes exactly $b_{a_r}$, `good` goes up by one. While `good` equals $m$, the window is valid: record its length, then remove $a_l$ from the left (if its count was exactly at the quota, `good` goes down) and move $l$ forward. Each pointer moves at most $n$ times, so this is $O(n + m)$.

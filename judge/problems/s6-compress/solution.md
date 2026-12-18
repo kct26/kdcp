@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \log n)$ time per test.
 
+**Another way.** Sort, remove duplicates, then find each value's position with `lower_bound`.
+
 *Explained from TopAlgo's code, shown below.*

@@ -37,5 +37,3 @@ For each test case print the number of pairs.
 ```
 
 In the first case the pairs are (1, 2), (1, 5) and (3, 4).
-
-Walk left to right and keep a `map` from value to how many times it has appeared so far: each $a_i$ pairs with every earlier $M - a_i$. Values need `long long`, and so does the count (up to about $2 \cdot 10^{10}$).

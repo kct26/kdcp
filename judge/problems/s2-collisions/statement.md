@@ -44,5 +44,3 @@ For each test case print the number $k$ of remaining elements on one line. If $k
 -4
 0
 ```
-
-Scan left to right with a stack of survivors. A new negative number fights the positive numbers on top of the stack until it dies or no positive is left.

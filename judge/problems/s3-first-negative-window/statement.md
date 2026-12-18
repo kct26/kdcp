@@ -35,5 +35,3 @@ For each test case print $n - k + 1$ integers on one line, one per window from l
 -1 -1 -7 0 -3
 0
 ```
-
-Keep a queue of the positions of negative numbers. Before answering a window, drop positions that have slid out on the left; the front is then the answer.

@@ -38,5 +38,3 @@ For each test case print the $k$-th code.
 32
 132
 ```
-
-Generate codes with a queue: start from `1`, `2`, `3`; each time you take a code from the front, append the digits that differ from its last digit, in increasing order, and push the results to the back. Codes come out in exactly the required order.

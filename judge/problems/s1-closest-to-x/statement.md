@@ -35,5 +35,3 @@ For each test case print the reordered list on one line, separated by spaces.
 3 2 4 1 5
 -1 0 -3 1
 ```
-
-Use a custom comparator. $|a_i - x|$ can reach $2 \cdot 10^9$, just under the `int` limit, so `long long` is the safe choice.

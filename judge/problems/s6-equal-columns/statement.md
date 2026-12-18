@@ -42,5 +42,3 @@ For each test case print the number of balanced blocks.
 ```
 
 In the first case the balanced blocks are rows 1–2, row 3 alone, and rows 1–3. With one column every block is balanced.
-
-Use prefix sums per column. Rows $l, \ldots, r$ are balanced exactly when the prefix vectors before $l$ and at $r$ have the same differences between column 1 and every other column. Count equal difference vectors with a `map` (start with the empty prefix).

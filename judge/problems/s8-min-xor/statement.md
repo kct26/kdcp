@@ -37,5 +37,3 @@ For each test case print the smallest XOR.
 ```
 
 In the first case $8 \oplus 10 = 2$.
-
-Sort the array. The best pair is always two neighbours in sorted order: if $x \le y \le z$, then $x \oplus z$ is never smaller than both $x \oplus y$ and $y \oplus z$, because the highest bit where $x$ and $z$ differ is also where one of the other pairs differs. So the answer is the minimum of $a_i \oplus a_{i+1}$ after sorting. Taking the pair with the smallest difference is not enough: $7$ and $8$ differ by $1$, but $7 \oplus 8 = 15$.

@@ -35,5 +35,3 @@ For each test case print $b_1, \ldots, b_n$ on one line.
 3 1 3 2 1
 3 1 2
 ```
-
-The answer is each value's rank among the distinct values: sort, remove duplicates, then find each value's position with `lower_bound` (or store the ranks in a `map`).

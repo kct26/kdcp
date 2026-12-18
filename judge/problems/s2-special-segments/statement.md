@@ -42,5 +42,3 @@ For each test case print the number of pairs.
 ```
 
 In the first case the pairs are (2,5), (5,1), (1,3) and (5,3).
-
-Keep a stack of heights that is decreasing from bottom to top. A new tower sees every tower it pops, plus the first taller one left on the stack.

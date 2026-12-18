@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n)$ time per test.
 
+**Notes.** Read each token as a `string`, since a token is either a number or `+`. The result can reach about $10^{14}$.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

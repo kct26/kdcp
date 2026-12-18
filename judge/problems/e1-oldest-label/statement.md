@@ -49,5 +49,3 @@ For each operation of type `3`, print the answer on its own line.
 ```
 
 After `2 3` the first element is gone, so the oldest one is the element with label $5$.
-
-Keep one queue of creation times per label (a `map` from label to `queue`), so `2 c` removes the front of the queue of $c$ in $O(\log q)$. Also keep one queue of all elements in creation order, and mark removed elements in an array by creation time. For `3`, pop removed elements off the front of the big queue until its front still exists. Each element leaves the big queue once, so everything is fast.

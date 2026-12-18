@@ -54,5 +54,3 @@ For each test case print the largest value.
 ```
 
 In the first case the team of athletes $1$ and $2$ has value $\min(5, 4) - (3 + 1) = 0$, and no team does better. In the second case $k = 1$, so the best single athlete is the one with the smallest cost.
-
-Try every athlete as the **weakest** member of the team. Sort the athletes by strength from strong to weak. When athlete $i$ is the weakest, the other $k - 1$ members must come from the athletes before it, and they should be the $k - 1$ cheapest of them. Keep those in a max-heap of costs with their sum: push each athlete's cost after using it, and pop the largest cost whenever the heap holds more than $k - 1$. The answer can be about $-2 \cdot 10^{14}$, so use `long long` and do not start the maximum at $0$.

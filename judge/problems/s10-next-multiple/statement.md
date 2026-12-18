@@ -35,5 +35,3 @@ For each test case print the $n$ answers on one line.
 3 4 6 6 6 -1 -1
 -1
 ```
-
-Scanning to the right from every $i$ is $O(n^2)$. Go from right to left instead and keep `best[d]`: the smallest position seen so far, to the right of $i$, whose value is divisible by $d$. The answer for $i$ is `best[a[i]]`. Then position $i$ becomes the nearest one for every divisor of $a_i$, so set `best[d] = i` for each divisor $d$ of $a_i$. Build the divisor lists for all numbers up to $10^5$ once, with the same loop as the sieve: for each $d$, add $d$ to the list of every multiple of $d$. That is about $10^5 \ln 10^5 \approx 1.2 \cdot 10^6$ entries, and a number up to $10^5$ has at most $128$ divisors.

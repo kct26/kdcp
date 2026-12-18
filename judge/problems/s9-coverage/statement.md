@@ -40,5 +40,3 @@ For each test case print the smallest length, or $-1$.
 ```
 
 The segment $[5, 8]$ holds $4 + 1 + 3 = 8$ people.
-
-A best segment can always start and end at villages, so sort the villages by coordinate. Move the right end $r$ forward one village at a time and add its people. While the sum stays at least $S$ even without the leftmost village, drop that village and move $l$ forward. If the sum is now at least $S$, the segment from village $l$ to village $r$ is a candidate with length $x_r - x_l$. Both pointers only move forward, so after sorting this is $O(n)$. The sums reach $2 \cdot 10^{14}$, so use `long long`.

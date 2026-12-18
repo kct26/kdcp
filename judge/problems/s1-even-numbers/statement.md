@@ -38,5 +38,3 @@ For each test case print one line: the even values separated by single spaces, o
 -1
 -6
 ```
-
-Remember that 0 and negative numbers can be even too: test with `x % 2 == 0`, not `x % 2 == 1` for odd.

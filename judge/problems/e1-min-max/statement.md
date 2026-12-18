@@ -36,5 +36,3 @@ For each test case print the smallest and the largest value on one line, separat
 -3 7
 1 5
 ```
-
-One pass is enough: start the minimum and the maximum from the first element (not from $0$, which breaks when every value is negative or every value is positive) and update them with each new value.

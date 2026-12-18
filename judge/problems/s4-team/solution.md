@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \log n)$ time per test.
 
+**Notes.** The answer can be about $-2 \cdot 10^{14}$, so use `long long` and do not start the maximum at $0$.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

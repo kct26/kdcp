@@ -39,5 +39,3 @@ For each test case print $n - k + 1$ integers on one line: the answers for the p
 7 7 7 9
 -5 -5 -2 -2
 ```
-
-Keep the $k$ largest values seen so far in a **min-heap**. Push each new value; if the heap now has $k + 1$ values, pop the smallest, which can never be among the $k$ largest again. Once the heap has $k$ values, its top is the $k$-th largest. Each step costs $O(\log k)$.

@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \log n)$ time per test.
 
+**Notes.** Find the largest last element below $a_i$ with `lower_bound(a_i)` and one step back. Equal ends can occur, which is why it must be a `multiset`, not a `set`.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

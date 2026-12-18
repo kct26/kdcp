@@ -35,5 +35,3 @@ For each test case print $a_n, \ldots, a_1$ on one line, separated by spaces.
 40 30 -20 10
 8
 ```
-
-Store the values in a `vector`, then loop the index from $n - 1$ down to $0$ (or call `reverse`).

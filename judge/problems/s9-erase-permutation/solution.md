@@ -4,4 +4,6 @@ Each operation: find `low` and `high`, let $l$ and $r$ be the smaller and larger
 
 **Complexity.** $O(n)$ time per test: the two pointers only move one way, and every element is erased once.
 
+**Another way.** Keep the original positions still present in a `set`. One operation erases the positions from the smaller to the larger of `pos[lo]` and `pos[hi]`: walk through that range of the set and erase each one, marking its value as gone. Then move `lo` up and `hi` down past gone values. Every element is erased once, so the total is $O(n \log n)$.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

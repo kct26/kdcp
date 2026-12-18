@@ -42,5 +42,3 @@ For each test case print the value of the expression.
 10
 100
 ```
-
-Read the tokens one by one with a stack. A number is pushed. A `+` pops the top two values and pushes their sum. At the end the stack holds exactly the value of the expression. Read each token as a `string`, and keep the values in `long long`: the result can reach about $10^{14}$.

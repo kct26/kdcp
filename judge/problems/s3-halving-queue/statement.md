@@ -44,5 +44,3 @@ For each test case print the log on one line, labels separated by spaces.
 1 2 2 1 1
 1 2 3 3 3 3
 ```
-
-A card with number $x$ produces exactly $x$ log entries and fewer than $2x$ cards in total, so simulating with a `queue` is fast enough.

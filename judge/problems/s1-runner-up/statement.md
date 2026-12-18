@@ -38,5 +38,3 @@ For each test case print the runner-up value, or `-1`.
 -1
 -7
 ```
-
-Duplicates of the maximum do not count as the runner-up. Sorting works in O($n$ log $n$); a single pass that tracks the two best distinct values works in O($n$).

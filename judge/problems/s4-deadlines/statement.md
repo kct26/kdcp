@@ -42,5 +42,3 @@ For each test case print the maximum total.
 12
 51
 ```
-
-Process tasks by increasing deadline and keep the chosen ones in a min-heap. If the heap holds more tasks than the current deadline allows, drop the cheapest.

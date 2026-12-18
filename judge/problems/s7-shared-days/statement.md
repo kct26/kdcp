@@ -44,5 +44,3 @@ For each test case print the largest number of shared free days over all pairs o
 ```
 
 In the first case workers 1 and 2 share days 4 and 9, and workers 2 and 3 share days 9 and 30. In the second case no two workers share a day.
-
-Store each worker's days as a `bitset<31>`: the days two workers share are `(a & b).count()`. Trying all $\dfrac{n(n-1)}{2} \approx 1.25 \cdot 10^7$ pairs is fast this way, while comparing the two day lists element by element costs up to $30 \cdot 30$ steps for every pair.

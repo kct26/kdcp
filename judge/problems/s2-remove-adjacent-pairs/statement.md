@@ -36,5 +36,3 @@ z
 -
 abc
 ```
-
-The final string does not depend on the order of removals. Build the answer in a stack (a `string` works): push each letter, or pop when it equals the top.

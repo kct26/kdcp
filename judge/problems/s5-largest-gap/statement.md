@@ -44,5 +44,3 @@ After each operation print the largest gap on its own line.
 8
 10
 ```
-
-Keep the painted marks in a `set` and all current gap lengths in a `multiset`. Painting $x$ splits the gap between its neighbours in two; erasing merges two gaps back. The answer is the largest element of the multiset.

@@ -2,4 +2,6 @@
 
 **Complexity.** $O((L + c) \log L)$ time per test, where $L$ is the length of the message and $c$ the number of clue positions.
 
+**Another way.** Instead of a `set`, a "next empty position" jump array (like a disjoint set union) finds the next empty position just as well.
+
 *Explained from TopAlgo's code, shown below.*

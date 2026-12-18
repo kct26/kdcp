@@ -49,5 +49,3 @@ For every operation of type 2, print $D$ on its own line.
 -1
 2
 ```
-
-The closest equal pair is always two neighbouring occurrences of the same value. Keep a `set` of positions for each value (in a `map`) and a `multiset` of the gaps between neighbouring occurrences; an update removes one position and inserts another, changing at most three gaps each time.

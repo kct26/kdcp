@@ -44,5 +44,3 @@ For each operation of type 1, print the result on its own line.
 3
 1
 ```
-
-Keep the free spots in a `set`. `lower_bound(l)` gives the smallest free spot that is at least $l$; it is the answer if it is at most $r$.

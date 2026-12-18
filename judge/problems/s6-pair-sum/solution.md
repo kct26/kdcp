@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \log n)$ time per test.
 
+**Notes.** Values need `long long`, and so does the count, which can reach about $2 \cdot 10^{10}$.
+
 *Explained from TopAlgo's code, shown below.*

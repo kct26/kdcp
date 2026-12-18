@@ -2,4 +2,6 @@
 
 **Complexity.** $O(30 \cdot n)$ time per test.
 
+**Notes.** The sum can reach about $5 \cdot 10^{18}$, which still fits in `long long`.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

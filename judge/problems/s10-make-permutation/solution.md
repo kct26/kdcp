@@ -4,4 +4,8 @@ Try every $k$. A number $x$ becomes $p$ after $y$ divisions exactly when $x = p 
 
 **Complexity.** About $O(n + V \log V)$ time per test: over all $k$ and $y$ the number of checked products is $O(V \log V)$, and each change or undo is $O(1)$ (the `set` of missing values adds a $\log$ factor).
 
+**Another way.** Each operation divides the product of the list by $k$. The final product is $n!$, so a solution with $C$ operations needs $\dfrac{a_1 a_2 \cdots a_n}{n!} = k^C$. Factorize this ratio with smallest prime factors: let $e_p$ be the exponent of the prime $p$ (the exponents in the $a_i$ minus the exponents in $1, 2, \ldots, n$). If some $e_p < 0$ the answer is $-1$; if all are $0$, the answer is $0$ when $a$ is already a permutation and $-1$ otherwise. Otherwise $C$ must divide every $e_p$, and then $k = \prod p^{e_p / C}$, so fewer operations means a larger $k$. Try the divisors $C$ of $g = \gcd(e_p)$ from small to large and stop at the first $k \le \max a_i$ that works.
+
+To check one $k$: divide each $a_i$ by $k$ while it is divisible, giving a root $r$ (not divisible by $k$) and a count $e$, so $a_i = r \cdot k^e$. An element can only become $r, rk, rk^2, \ldots$, so elements with the same root must fill exactly the targets $r, rk, \ldots$ that are $\le n$. If there are $L$ such targets, there must be exactly $L$ elements with root $r$, and after sorting their counts in decreasing order, the $j$-th one (from $0$) must be at least $L - 1 - j$. This is how this project's own `solution.cpp` works.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

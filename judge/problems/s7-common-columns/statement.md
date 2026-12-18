@@ -41,5 +41,3 @@ For each query print the number of columns in which all chosen rows have a 1.
 ```
 
 Rows 1 and 2 both have 1s in columns 1, 3 and 5. All three rows have 1s in columns 3 and 5.
-
-Store each row as a `bitset<4096>` and answer a query with the AND of the chosen rows, then `count()`. Start from all ones (`set()`), or from the first chosen row, not from an empty bitset: an AND with an empty bitset stays empty. The extra bits past column $m$ are 0 in every row, so the first AND clears them.

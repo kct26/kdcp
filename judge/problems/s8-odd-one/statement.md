@@ -36,5 +36,3 @@ For each test case print the value that appears an odd number of times.
 7
 1000000000000000000
 ```
-
-XOR all the numbers together. Since $x \oplus x = 0$ and XOR can be done in any order, every value that appears an even number of times cancels out, and only the odd one is left. Values go up to $10^{18}$, so read and XOR them as `long long`. This needs no sorting and no `map`.

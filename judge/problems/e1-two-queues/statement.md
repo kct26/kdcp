@@ -40,5 +40,3 @@ For each test case print the $n$ labels, in the order they are printed, on one l
 ```
 
 Job 1 (value $2$) goes to $B$ with value $1$; job 2 (value $3$) goes back to $A$ with value $2$; job 3 finishes. Then job 2 moves to $B$ with value $1$, $A$ is empty, and $B$ finishes job 1, then job 2.
-
-Just simulate with two `queue`$s$ of (label, value) pairs. A value is halved at least every second step, so each job takes at most about $60$ steps, about $1.2 \cdot 10^7$ steps in total.

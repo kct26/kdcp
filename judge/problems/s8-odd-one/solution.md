@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n)$ time and $O(1)$ extra memory per test.
 
+**Notes.** This needs no sorting and no `map`.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

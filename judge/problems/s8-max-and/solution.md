@@ -2,4 +2,6 @@
 
 **Complexity.** $O(30 \cdot n)$ time per test.
 
+**Another way.** Keep `ans`, the bits fixed so far, and for each bit try `cand = ans | (1 << b)`: it is possible if at least $k$ elements $x$ have `(x & cand) == cand`. That is $30$ passes over the array without removing elements.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

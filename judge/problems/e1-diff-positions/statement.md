@@ -42,5 +42,3 @@ For each query print the number of different positions on its own line.
 2
 4
 ```
-
-Store each string as a `bitset<4096>`. Two strings differ exactly where their XOR has a $1$, so a query is `(s[u] ^ s[v]).count()`, about $\dfrac{4096}{64} = 64$ word operations instead of up to $4096$ character comparisons.

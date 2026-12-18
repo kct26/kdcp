@@ -37,5 +37,3 @@ For each test case print the sum.
 ```
 
 In the first case the segments [2 3], [3 1] and [2 3 1] give 2 + 1 + 2.
-
-Count, for each value, the segments in which it is second largest. Insert positions from the largest value down into a `set`: when value $v$ is inserted, its nearest two larger positions on each side are its neighbours in the set.

@@ -2,4 +2,8 @@
 
 **Complexity.** $O(n \log n)$ time per test, for the sort.
 
+**Notes.** Copies of the maximum do not count as the runner-up.
+
+**Another way.** A single pass that tracks the two best distinct values works in $O(n)$, without sorting.
+
 *Explained from TopAlgo's code, shown below.*

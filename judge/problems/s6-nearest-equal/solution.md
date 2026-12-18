@@ -2,4 +2,6 @@
 
 **Complexity.** $O((n + q) \log n)$ time per test.
 
+**Another way.** Instead of two heaps, keep the gaps in one `multiset`: an update removes one position and inserts another, changing at most three gaps each time, and the answer is its smallest element.
+
 *Explained from TopAlgo's code, shown below.*

@@ -46,5 +46,3 @@ For each test case print the maximum total payout.
 ```
 
 In the first case the best uses pay 10, 8, 7 and 7.
-
-Each machine's payouts never increase, so the $k$ largest payouts overall are always reachable. Pop the best machine from a max-heap $k$ times, then push it back with its next payout.

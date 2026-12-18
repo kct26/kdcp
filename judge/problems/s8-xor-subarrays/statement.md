@@ -37,5 +37,3 @@ For each test case print the number of segments.
 ```
 
 In the first case the segments are [1, 2], [1, 3], [3, 4] and [4, 4].
-
-XOR works like a sum here: with prefix XORs $p_0 = 0$ and $p_i = p_{i-1} \oplus a_i$, the segment $[l, r]$ has XOR $p_r \oplus p_{l-1}$. So it equals $k$ exactly when $p_{l-1} = p_r \oplus k$. Walk left to right, keep a `map` from prefix value to how many times it has appeared, and add the count of $p_r \oplus k$ at each step. The answer can reach about $2 \cdot 10^{10}$, so use `long long`.

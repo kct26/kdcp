@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n)$ time per test.
 
+**Notes.** $0$ is even too. Testing for odd with `x % 2 == 1` misses negative odd numbers, so test for even with `x % 2 == 0`.
+
 *Explained from TopAlgo's code, shown below.*

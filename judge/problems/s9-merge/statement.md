@@ -38,5 +38,3 @@ For each test case print the $n + m$ integers of $c$ on one line.
 1 2 3 3 4 5 6 7 8
 -5 -3 -2 -2 0 0 2
 ```
-
-Keep one pointer $i$ in $a$ and one pointer $j$ in $b$. The next element of $c$ is the smaller of $a_i$ and $b_j$; write it and move that pointer forward. When one list runs out, copy the rest of the other one. Each element is written once, so this takes $O(n + m)$, with no sorting needed.

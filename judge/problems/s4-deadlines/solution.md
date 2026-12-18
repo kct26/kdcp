@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \log n)$ time per test.
 
+**Another way.** Process the tasks by increasing deadline and keep the chosen payoffs in a min-heap. If the heap holds more tasks than the current deadline allows, drop the cheapest.
+
 *Explained from TopAlgo's code, shown below.*

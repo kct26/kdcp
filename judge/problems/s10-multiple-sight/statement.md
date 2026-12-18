@@ -41,5 +41,3 @@ For each test case print the total score.
 21
 0
 ```
-
-For a fixed $d$, the positions whose values are divisible by $d$ form a short list, and on that list the task is "next greater element to the right", which a monotonic stack solves in one pass from the right.

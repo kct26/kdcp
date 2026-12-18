@@ -39,5 +39,3 @@ z 3 1 2 3
 abcab
 zzz
 ```
-
-Copying every clue letter by letter can take $|t| \cdot k$ steps, which is far too many. Each position of $s$ needs to be written only once: keep the positions that are still empty in a `set` (or a "next empty position" jump array) and fill only those.

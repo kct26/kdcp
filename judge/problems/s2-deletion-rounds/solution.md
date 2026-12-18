@@ -2,4 +2,8 @@
 
 **Complexity.** $O(n)$ time per test: each element is pushed and popped at most once.
 
+**Notes.** Simulating round by round is too slow when the answer is large.
+
+**Another way.** The same rounds can be computed scanning from right to left with a monotonic stack.
+
 *Explained from TopAlgo's code, shown below.*

@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \log n)$ time per test.
 
+**Notes.** Taking the pair with the smallest difference is not enough: $7$ and $8$ differ by $1$, but $7 \oplus 8 = 15$.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

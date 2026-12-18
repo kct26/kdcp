@@ -47,5 +47,3 @@ For each test case print $n$ integers on one line: the smallest discord for $k =
 0 2 4 9
 0 999999998000000001
 ```
-
-After sorting, each bus should take a block of neighbouring scores. For a given $k$ there are $q = \lfloor n/k \rfloor$ full buses and one smaller bus of $r = n \bmod k$ students, and the only choice is where the small block goes: in front of block $0, 1, \ldots, q$. Moving it one block to the left changes only two buses, so all $q + 1$ placements cost $O(q)$, and summed over all $k$ that is $n/1 + n/2 + \ldots + n/n = O(n \log n)$.

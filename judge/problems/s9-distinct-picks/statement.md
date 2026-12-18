@@ -43,5 +43,3 @@ NO
 ```
 
 In the first case we can pick $1, 2, 4, 3$. In the second case both of the first two segments only contain $1$.
-
-Walk through the numbers $x = 1, 2, \ldots, n$ and give each one to a segment that already started. The best segment to serve is the one that **ends soonest**, because the others can still wait. Keep the right ends of the started segments in a min-heap: at $x$, add the segments starting at $x$, then take the smallest right end $r$. If $r < x$, that segment can no longer be served, so the answer is `NO`. If some segment is still waiting after $x = n$, the answer is also `NO`.

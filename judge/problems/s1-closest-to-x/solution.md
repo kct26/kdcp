@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \log n)$ time per test.
 
+**Notes.** $|a_i - x|$ can reach $2 \cdot 10^9$, just under the `int` limit, so `long long` is the safe choice. Sorting with a custom comparator works too.
+
 *Explained from TopAlgo's code, shown below.*

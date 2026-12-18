@@ -44,5 +44,3 @@ For each test case print $n$ integers on one line: the number of tanks removed d
 ```
 
 In event 3 the levels are 9, 10 and 5. Removing the 10 (splash 1) gives 10 and 6, removing that 10 (splash 5) gives 11, and that tank is removed too.
-
-Since every rise applies to all tanks, store each tank's level minus a global offset. The tank with the highest level is always the first to reach $K$, so a max-heap is enough.

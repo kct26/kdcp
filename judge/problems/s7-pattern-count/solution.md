@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \cdot k / 64)$ time per test.
 
+**Notes.** Comparing character by character can take up to $n \cdot k$ steps, which is large when $k$ is about $\dfrac{n}{2}$ and almost every window nearly matches.
+
 *Explained from TopAlgo's code, shown below.*

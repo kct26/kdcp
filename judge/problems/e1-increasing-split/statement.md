@@ -35,5 +35,3 @@ For each test case print the smallest number of subsequences.
 ```
 
 One way is $[3, 4]$, $[1, 2]$ and $[2]$.
-
-Go through the list and keep, in a `multiset`, the last element of every subsequence started so far. A new value $x$ should extend the subsequence whose last element is the **largest one still smaller than** $x$, which keeps the smaller ends free for smaller values later. Find it with `lower_bound(x)` and step one back; if there is none, $x$ starts a new subsequence. Equal ends can occur, which is why it must be a `multiset`, not a `set`.

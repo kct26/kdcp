@@ -2,4 +2,6 @@
 
 **Complexity.** $O((n + q) \log n)$ time per test.
 
+**Another way.** Keep a count for each difference and a count of how many differences have each frequency; the maximum can only drop by one per update, so it is easy to keep up to date without a heap.
+
 *Explained from TopAlgo's code, shown below.*

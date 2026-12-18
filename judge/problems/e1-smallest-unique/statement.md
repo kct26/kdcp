@@ -37,5 +37,3 @@ abc
 acdb
 a
 ```
-
-Build the answer in a stack, left to right. Skip a letter that is already in the stack. Otherwise, while the top of the stack is bigger than the new letter **and that top letter appears again later**, pop it: it can be taken again further on, and putting the smaller letter first makes the result smaller. Then push the new letter. Precompute the last position of every letter to answer "appears again later" in $O(1)$.

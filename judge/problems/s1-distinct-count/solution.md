@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \log n)$ time per test, for the sort.
 
+**Notes.** `sort` followed by `unique` does exactly this count.
+
 *Explained from TopAlgo's code, shown below.*

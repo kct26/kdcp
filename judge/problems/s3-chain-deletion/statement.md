@@ -42,5 +42,3 @@ For each test case print $n$ integers on one line: the removal round of each ele
 -1 1 1 -1
 -1 2 1 -1
 ```
-
-Store the list as a doubly linked list. After a round, only the neighbours of removed elements can become removable, so the next round only needs to check those.

@@ -35,9 +35,3 @@ For each test case print $n$ integers on one line: the answer for each prefix.
 0 4 8 11
 0 0 10
 ```
-
-The best meeting point is a median. Keep the lower half in a max-heap and the upper half in a min-heap, together with the sum of each half: with $m$ the median and $L$, $U$ the two halves, the cost is
-
-$$
-\Big(m \cdot |L| - \sum L\Big) + \Big(\sum U - m \cdot |U|\Big)
-$$

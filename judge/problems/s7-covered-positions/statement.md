@@ -41,5 +41,3 @@ For each query print the number of positions covered by a 1 in at least one chos
 ```
 
 Strings 1 and 2 together have 1s at positions 1, 2 and 4. Strings 1 and 3 have 1s at positions 1, 4 and 5.
-
-Store each string as a `bitset<4096>`. A query is then the OR of the chosen bitsets followed by `count()`, about $t \cdot \dfrac{4096}{64}$ operations. Checking every position against every chosen string costs $t \cdot m$ per query, $64$ times more.

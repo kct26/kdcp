@@ -37,5 +37,3 @@ For each test case print the sum.
 ```
 
 In the first case the segments give 3, 1, 2, 3 AND 1 = 1, 1 AND 2 = 0 and 0, which add up to 7. In the second case all 10 segments have AND 6.
-
-Count each bit on its own. Bit $b$ is set in a segment's AND exactly when every element of the segment has bit $b$. Walking left to right, keep `run`, the number of consecutive elements ending here that have bit $b$. Exactly `run` segments end here with bit $b$ set, so add $\mathit{run} \cdot 2^b$ to the answer. The sum can reach about $5 \cdot 10^{18}$, which still fits in `long long`.

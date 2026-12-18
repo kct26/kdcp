@@ -38,5 +38,3 @@ For each test case print the sum of the positive elements.
 0
 2000000
 ```
-
-The total can reach $10^{11}$, which does not fit in `int`: use `long long`.

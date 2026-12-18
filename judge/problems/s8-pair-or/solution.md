@@ -2,4 +2,8 @@
 
 **Complexity.** $O(30 \cdot n)$ time per test.
 
+**Notes.** The sum can reach about $5.4 \cdot 10^{18}$, which still fits in `long long`.
+
+**Another way.** Count the pairs that miss the bit instead: if $z$ numbers miss bit $b$, then $\frac{z(z-1)}{2}$ of the $\frac{n(n-1)}{2}$ pairs miss it, and every other pair adds $2^b$.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

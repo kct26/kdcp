@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \log n)$ time per test.
 
+**Another way.** This is the deadline problem in disguise: sort the guests by $r_i$, keep the seated values in a min-heap, and drop the smallest whenever more guests are seated than $r_i$ allows.
+
 *Explained from TopAlgo's code, shown below.*

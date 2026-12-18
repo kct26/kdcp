@@ -41,5 +41,3 @@ For each test case print the maximum total value.
 ```
 
 In the first case seat 1 takes the guest worth 6, seat 2 the guest worth 5, and seat 3 the guest worth 2.
-
-This is the deadline problem in disguise: sort by $r_i$, keep the seated values in a min-heap, and drop the smallest whenever more guests are seated than $r_i$ allows.

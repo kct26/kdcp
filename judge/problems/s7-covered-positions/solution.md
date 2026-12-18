@@ -2,4 +2,6 @@
 
 **Complexity.** $O(t \cdot 4096 / 64)$ time per query, where $t$ is the number of chosen strings.
 
+**Notes.** Checking every position against every chosen string costs $t \cdot m$ per query, $64$ times more.
+
 *Explained from TopAlgo's code, shown below.*

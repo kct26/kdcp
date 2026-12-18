@@ -36,5 +36,3 @@ For each test case print the length of the longest balanced substring.
 0
 2
 ```
-
-Push indices onto a stack and keep the index of the last unmatched `)` at the bottom as a boundary: when a `)` matches, the balanced stretch ending here starts right after the index left on top.

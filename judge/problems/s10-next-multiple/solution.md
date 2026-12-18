@@ -2,4 +2,6 @@
 
 **Complexity.** $O(V \log V + n + D)$ time per test, where $D$ is the total number of divisors of all the $a_i$.
 
+**Notes.** Scanning to the right from every $i$ is $O(n^2)$, too slow. The divisor lists up to $10^5$ hold about $1.2 \cdot 10^6$ entries, and a number up to $10^5$ has at most $128$ divisors.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

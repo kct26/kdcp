@@ -49,5 +49,3 @@ For each operation print its result on its own line.
 6
 10000000000
 ```
-
-Reading $s$ left to right, each new digit doubles the value so far and adds itself: `v = v * 2 + (c - '0')`. To print $x$, test bits 59 down to 0 with `x >> b & 1` and start writing from the first 1. Values reach $2^{60}$, so everything must be `long long`, and shifts must start from `1LL`, not `1`.

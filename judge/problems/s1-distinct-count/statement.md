@@ -35,5 +35,3 @@ For each test case print the number of distinct values.
 3
 4
 ```
-
-After sorting, equal values sit next to each other, so count positions where a value differs from the one before it. `sort` + `unique` does exactly this.

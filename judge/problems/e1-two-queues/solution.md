@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n \log V)$ time per test, where $V$ is the largest value: a value is halved at least every second step, so each job takes at most about $2 \log_2 V$ steps.
 
+**Notes.** With values up to $10^9$, each job takes at most about $60$ steps, about $1.2 \cdot 10^7$ steps in total.
+
 *Idea from TopAlgo's written solution. The code below is TopAlgo's.*

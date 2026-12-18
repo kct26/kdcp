@@ -48,5 +48,3 @@ For each test case print the number of operations.
 ```
 
 In the third case the first operation erases `1 4`, leaving `3 2`; the second erases both.
-
-Simulating with a `vector` costs $O(n)$ per operation, which is too slow when each operation erases only two elements. Instead keep two pointers on the **values**: `lo`, the smallest value still present, and `hi`, the largest. Keep the original positions of the elements still present in a `set`. One operation erases the positions from the smaller to the larger of `pos[lo]` and `pos[hi]`: walk through that range of the set and erase each position, marking its value as gone. Then move `lo` up and `hi` down past values that are gone. Every element is erased once, so the total is $O(n \log n)$.

@@ -37,5 +37,3 @@ For each test case print the largest AND.
 ```
 
 In the first case 6 AND 7 = 6. No pair has an AND of 7 or more.
-
-Decide the answer bit by bit, from bit 29 down to 0: a higher bit is worth more than all lower bits together. Keep `ans`, the bits fixed so far, and try `cand = ans | (1 << b)`. It is possible if at least $k$ elements contain every bit of `cand`, that is `(x & cand) == cand`. That is 30 passes over the array.

@@ -43,5 +43,3 @@ After each operation print the sum on its own line.
 16
 13
 ```
-
-Split the scores into two multisets: `top` with the $k$ largest and `rest` with the others, and keep the sum of `top`. After each change, move single elements across the border until `top` has size $k$ again and its smallest element is at least the largest element of `rest`.

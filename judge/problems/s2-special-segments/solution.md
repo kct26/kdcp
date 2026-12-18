@@ -2,4 +2,6 @@
 
 **Complexity.** $O(n)$ time per test.
 
+**Another way.** Keep a stack of heights that is decreasing from bottom to top. A new tower sees every tower it pops, plus the first taller one left on the stack.
+
 *Explained from TopAlgo's code, shown below.*
