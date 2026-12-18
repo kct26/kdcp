@@ -1,5 +1,5 @@
 ---
-title: bitset
+title: Bitset
 summary: Pack 64 true/false values into one machine word, for a 64 times faster loop.
 ---
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SolvedMark } from "@/components/SolvedMark";
 import type { Metadata } from "next";
 import { months } from "@/content/roadmap";
 import { examMonths, examProblems } from "@/lib/content";
@@ -51,6 +52,7 @@ export default async function ExamPage({ params }: Props) {
                       <Link href={`/extra/${e.id}`} className="text-link hover:underline hover:underline-offset-4">
                         {e.title}
                       </Link>
+                      <SolvedMark id={e.id} className="ml-2" />
                     </td>
                     <td className="py-2.5 pr-4 text-right">
                       <span className="local inline-block rounded-full bg-head px-2.5 py-0.5 text-[11px] font-medium text-head-fg">

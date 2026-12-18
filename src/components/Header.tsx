@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { AccountButton } from "@/components/AccountButton";
 
 export function Header() {
   return (
@@ -13,6 +14,7 @@ export function Header() {
           KDCP
         </Link>
         <ThemeToggle />
+        <AccountButton />
       </div>
     </header>
   );

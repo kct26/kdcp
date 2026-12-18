@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { saveSubmission } from "@/lib/progress";
 import { CodeEditor } from "./CodeEditor";
 
 /* HackerRank-style workspace: editor, Run Code (samples) and Submit Code (all tests).
@@ -130,6 +131,20 @@ export function Judge({ id }: { id: string }) {
     } catch {}
   }, [key]);
 
+  // "Load into editor" on the Submissions tab
+  useEffect(() => {
+    const load = (e: Event) => {
+      const d = (e as CustomEvent<{ id: string; code: string }>).detail;
+      if (d?.id !== id) return;
+      setCode(d.code);
+      try {
+        localStorage.setItem(key, d.code);
+      } catch {}
+    };
+    window.addEventListener("kdcp:load-code", load);
+    return () => window.removeEventListener("kdcp:load-code", load);
+  }, [id, key]);
+
   const save = (v: string) => {
     setCode(v);
     try {
@@ -148,6 +163,7 @@ export function Judge({ id }: { id: string }) {
 
   async function judge(which: "run" | "submit") {
     if (busy) return;
+    const source0 = code;
     setBusy(true);
     setMode(which);
     setSelected(0);
@@ -230,6 +246,20 @@ export function Judge({ id }: { id: string }) {
       }
     }
     table.forEach((r, i) => r.verdict === "waiting" && update(i, { verdict: "skipped" }));
+    // keep every real Submit, like LeetCode (not when the runner itself could not be reached)
+    if (which === "submit" && table.length > 0 && !table.some((r) => r.verdict === "ERR")) {
+      const bad = table.find((r) => r.verdict !== "AC" && r.verdict !== "skipped");
+      const times = table.map((r) => r.ms).filter((m): m is number => m !== undefined);
+      saveSubmission({
+        problem: id,
+        verdict: bad ? (bad.verdict as "WA" | "TLE" | "RE" | "CE") : "AC",
+        passed: table.filter((r) => r.verdict === "AC").length,
+        total: table.length,
+        ms: times.length ? Math.max(...times) : null,
+        failedTest: bad ? bad.name : null,
+        code: source0,
+      });
+    }
     setBusy(false);
   }
 

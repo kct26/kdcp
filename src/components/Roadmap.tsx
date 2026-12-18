@@ -11,7 +11,7 @@ export function Roadmap({ phases }: { phases: NavPhase[] }) {
         <section key={phase.name} className="mt-14">
           <div className="mb-5 flex items-baseline justify-between border-b border-line pb-3">
             <h2 className="text-sm font-medium">
-              <span className="mr-2 font-mono text-muted">0{pi + 1}</span>
+              <span className="mr-2 text-muted">{pi + 1}.</span>
               {phase.name}
             </h2>
             <span className="text-xs text-muted">{phase.range}</span>
@@ -20,7 +20,7 @@ export function Roadmap({ phases }: { phases: NavPhase[] }) {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {phase.months.map((m) => (
               <article key={m.n} className="rounded-xl border border-line bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
-                <p className="font-mono text-xs text-muted">Month {String(m.n).padStart(2, "0")}</p>
+                <p className="text-sm font-medium text-muted">Month {m.n}</p>
                 <h3 className="mt-2 font-medium tracking-tight">{m.title}</h3>
                 <ol className="mt-4 space-y-0.5">
                   {m.topics.map((t) => (

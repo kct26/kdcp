@@ -1,5 +1,5 @@
 ---
-title: map & multimap
+title: Map & Multimap
 summary: Store key → value pairs sorted by key, with O(log n) insert, search and erase.
 ---
 

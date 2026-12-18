@@ -1,5 +1,5 @@
 ---
-title: set & multiset
+title: Set & Multiset
 summary: Keep values sorted while inserting and erasing, with O(log n) search for the nearest value.
 ---
 

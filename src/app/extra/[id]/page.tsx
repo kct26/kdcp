@@ -6,6 +6,8 @@ import { BackButton } from "@/components/BackButton";
 import { Judge } from "@/components/Judge";
 import { SplitView } from "@/components/SplitView";
 import { ProblemTabs } from "@/components/ProblemTabs";
+import { SolvedMark } from "@/components/SolvedMark";
+import { Submissions } from "@/components/Submissions";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -85,9 +87,11 @@ export default async function ExtraPage({ params }: Props) {
             )}
           </p>
         </div>
-        <h1 className="mt-4 text-2xl font-bold tracking-tight">{e.title}</h1>
+        <h1 className="mt-4 text-2xl font-bold tracking-tight">
+          {e.title} <SolvedMark id={e.id} className="ml-1" />
+        </h1>
       </div>
-      <ProblemTabs problem={problem} solution={solution} />
+      <ProblemTabs problem={problem} solution={solution} submissions={<Submissions id={e.id} />} />
     </>
   );
   return <SplitView left={statement} right={<Judge id={e.id} />} />;
