@@ -33,14 +33,14 @@ export default async function SolutionPage({ params }: Props) {
           {lesson.title}
         </Link>
       </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight">{s.name}</h1>
+      <h1 className="mt-2 text-4xl font-bold tracking-tight">{s.name}</h1>
       <p className="mt-3 text-sm">
         <a href={s.url} target="_blank" rel="noreferrer" className="text-link hover:underline hover:underline-offset-4">
           Open the problem ↗
         </a>
       </p>
 
-      <article className="prose mt-7" dangerouslySetInnerHTML={{ __html: ideaHtml }} />
+      <article className="prose mt-10" dangerouslySetInnerHTML={{ __html: ideaHtml }} />
 
       <p className="mt-10 text-sm text-muted">
         {s.by === "topalgo" ? "TopAlgo's reference code" : "Reference code"} is hidden below. Try the problem yourself first.

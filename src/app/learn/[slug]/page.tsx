@@ -34,13 +34,13 @@ export default async function TopicPage({ params }: Props) {
       <p className="mt-8 font-mono text-xs text-muted">
         Month {String(month.n).padStart(2, "0")} · {month.title}
       </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight">{t.title}</h1>
-      <p className="mt-2 text-base text-muted">{t.summary}</p>
+      <h1 className="mt-2 text-4xl font-bold tracking-tight">{t.title}</h1>
+      <p className="mt-3 text-lg text-muted">{t.summary}</p>
 
-      <article className="prose mt-7" dangerouslySetInnerHTML={{ __html: html }} />
+      <article className="prose mt-10" dangerouslySetInnerHTML={{ __html: html }} />
 
       {t.problems.length > 0 && (
-        <section className="mt-10">
+        <section className="mt-14">
           <h2 className="mb-4 text-[1.05rem] font-medium tracking-tight">Problems</h2>
           <div className="lc-table overflow-hidden rounded-xl border border-line bg-card shadow-sm">
             <table className="w-full text-sm">
@@ -86,7 +86,7 @@ export default async function TopicPage({ params }: Props) {
       )}
 
       {extras.length > 0 && (
-        <section className="mt-10">
+        <section className="mt-12">
           <h2 className="text-[1.05rem] font-medium tracking-tight">Extra practice</h2>
           <p className="mb-4 mt-1 text-sm text-muted">Checked by the local C++ judge in this project.</p>
           <div className="lc-table overflow-hidden rounded-xl border border-line bg-card shadow-sm">
@@ -121,7 +121,7 @@ export default async function TopicPage({ params }: Props) {
         </section>
       )}
 
-      <nav className="mt-10 grid gap-3 sm:grid-cols-2">
+      <nav className="mt-16 grid gap-3 sm:grid-cols-2">
         {prev ? (
           <Link href={`/learn/${prev.slug}`} className="rounded-xl border border-line bg-card p-4 shadow-sm transition-shadow hover:shadow-md">
             <p className="text-xs text-muted">← Previous</p>

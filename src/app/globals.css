@@ -114,20 +114,20 @@ html.dark {
   --font-mono: var(--font-code);
 }
 
-html { background: var(--bg); color: var(--fg); color-scheme: light; font-size: 12.5px; }
+html { background: var(--bg); color: var(--fg); color-scheme: light; }
 html.dark { color-scheme: dark; }
 /* LeetCode's list text: system font at medium weight (500) */
 body { background: var(--bg); font-weight: 500; -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--brand); color: #111114; }
 
 /* ---------- article prose ---------- */
-.prose { font-size: 13.5px; line-height: 1.65; }
-.prose > * + * { margin-top: 0.85rem; }
+.prose { font-size: 17px; line-height: 1.8; }
+.prose > * + * { margin-top: 1rem; }
 /* No paragraph ends with one or two lonely words on its last line: lines break earlier so they are all
    about the same length. (Browsers balance up to about 6 lines; longer paragraphs wrap as usual.) */
 p, li, td, blockquote, h1, h2, h3, figcaption { text-wrap: balance; }
 .nobr { white-space: nowrap; }
-.prose h2 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 1.75rem; }
+.prose h2 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 2.25rem; }
 .prose h3 { font-weight: 700; margin-top: 1.5rem; }
 .prose ul, .prose ol { padding-left: 1.25rem; }
 .prose ul { list-style: disc; }
@@ -154,8 +154,8 @@ p, li, td, blockquote, h1, h2, h3, figcaption { text-wrap: balance; }
   padding: 0.1em 0.35em; border-radius: 5px;
 }
 .prose .table { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
-.prose table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.prose th { text-align: left; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--head-fg); background: var(--head); }
+.prose table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.prose th { text-align: left; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--head-fg); background: var(--head); }
 .prose th, .prose td { padding: 0.5rem 0.9rem; border-bottom: 1px solid var(--line); }
 .prose tr:last-child td { border-bottom: 0; }
 
@@ -168,23 +168,23 @@ p, li, td, blockquote, h1, h2, h3, figcaption { text-wrap: balance; }
   display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem 0.4rem 1rem;
   background: var(--soft); border-bottom: 1px solid var(--line);
 }
-.code-lang { font-size: 12px; font-weight: 600; color: var(--muted); }
+.code-lang { font-size: 13px; font-weight: 600; color: var(--muted); }
 /* dark mode: Shiki writes both colours; switch to the dark one */
 html.dark .code .shiki span { color: var(--shiki-dark) !important; }
 /* dark mode buttons and difficulty labels, as on LeetCode */
-html.dark .level { background-color: transparent; font-size: 12.5px; font-weight: 500; padding: 0; }
+html.dark .level { background-color: transparent; font-size: 14px; font-weight: 500; padding: 0; }
 /* dark problem tables look like LeetCode's problem list: no lines, rounded rows with alternating shade */
 html.dark .lc-table { border: 0; background: transparent; box-shadow: none; overflow: visible; }
 html.dark .lc-table table { border-collapse: separate; border-spacing: 0; }
 html.dark .lc-table thead { background: transparent; color: var(--muted); }
 html.dark .lc-table tbody > tr { border: 0; }
-html.dark .lc-table tbody > tr > td { padding-top: 0.75rem; padding-bottom: 0.75rem; font-size: 13.5px; }
+html.dark .lc-table tbody > tr > td { padding-top: 0.75rem; padding-bottom: 0.75rem; font-size: 15px; }
 html.dark .lc-table tbody > tr:nth-child(odd) > td { background: rgba(255, 255, 255, 0.06); }
 html.dark .lc-table tbody > tr > td:first-child { border-radius: 8px 0 0 8px; }
 html.dark .lc-table tbody > tr > td:last-child { border-radius: 0 8px 8px 0; }
 html.dark .lc-table tbody > tr:hover > td { background: rgba(255, 255, 255, 0.1); }
 html.dark .lc-table td a { color: var(--fg); }
-html.dark .lc-table .local { background: transparent; color: var(--muted); font-size: 12.5px; padding: 0; }
+html.dark .lc-table .local { background: transparent; color: var(--muted); font-size: 14px; padding: 0; }
 html.dark .level-Easy { color: var(--easy); }
 html.dark .level-Medium { color: var(--medium); }
 html.dark .level-Hard { color: var(--hard); }
@@ -193,13 +193,13 @@ html.dark .btn-run:hover { background-color: rgba(255, 255, 255, 0.15); }
 html.dark .btn-submit { background-color: rgba(255, 255, 255, 0.1); color: var(--accent); }
 html.dark .btn-submit:hover { background-color: rgba(255, 255, 255, 0.15); }
 .code .copy, .sample .copy {
-  margin-left: auto; font-size: 12px; color: var(--fg); padding: 0.2rem 0.75rem;
+  margin-left: auto; font-size: 13px; color: var(--fg); padding: 0.2rem 0.75rem;
   border: 1px solid var(--line); border-radius: 6px; background: var(--card);
   cursor: pointer; transition: background 0.15s;
 }
 .code .copy:hover, .sample .copy:hover { background: var(--soft); }
 .code pre {
-  font-family: var(--font-code); font-size: 13.5px; line-height: 1.65;
+  font-family: var(--font-code); font-size: 15px; line-height: 1.65;
   padding: 0.9rem 0; overflow-x: auto; background: var(--code-bg) !important;
 }
 .code pre code { counter-reset: line; display: block; min-width: max-content; padding-right: 1.25rem; }
@@ -214,23 +214,23 @@ html.dark .btn-submit:hover { background-color: rgba(255, 255, 255, 0.15); }
 /* sample input/output: light boxes like on Kattis/TopAlgo */
 .prose .sample-head { display: flex; align-items: center; margin-top: 1.25rem; }
 .prose .sample-label { font-weight: 700; }
-.sample .copy { padding: 0.1rem 0.6rem; font-size: 11px; }
+.sample .copy { padding: 0.1rem 0.6rem; font-size: 12px; }
 .prose .sample-box {
   margin-top: 0.5rem; padding: 0.9rem 1.25rem; overflow-x: auto;
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
-  font-family: var(--font-code); font-size: 13.5px; line-height: 1.7; color: var(--fg);
+  font-family: var(--font-code); font-size: 15px; line-height: 1.7; color: var(--fg);
 }
 
 /* ---------- diagrams (src/lib/diagrams.ts) ---------- */
 .prose .diagram { margin: 1.5rem 0; }
 .prose .diagram-box { overflow-x: auto; padding: 0.25rem 0; }
 .prose .diagram svg { display: block; max-width: none; margin: 0 auto; font-family: var(--font-code); }
-.prose .diagram figcaption { margin-top: 0.6rem; text-align: center; font-size: 13.5px; color: var(--muted); }
-.dg text { dominant-baseline: central; text-anchor: middle; font-size: 13.5px; fill: var(--fg); }
-.dg .dg-idx { font-size: 11px; fill: var(--muted); }
+.prose .diagram figcaption { margin-top: 0.6rem; text-align: center; font-size: 15px; color: var(--muted); }
+.dg text { dominant-baseline: central; text-anchor: middle; font-size: 15px; fill: var(--fg); }
+.dg .dg-idx { font-size: 12px; fill: var(--muted); }
 .dg .dg-label { text-anchor: end; fill: var(--muted); }
-.dg .dg-ptr { font-size: 12.5px; fill: var(--accent); font-weight: 700; }
-.dg .dg-weight { font-size: 12px; fill: var(--muted); }
+.dg .dg-ptr { font-size: 14px; fill: var(--accent); font-weight: 700; }
+.dg .dg-weight { font-size: 13px; fill: var(--muted); }
 .dg-cell, .dg-node { fill: var(--card); stroke: var(--dg-line); stroke-width: 1.5; }
 .dg-edge, .dg-range { stroke: var(--dg-line); stroke-width: 1.8; fill: none; }
 .dg-head { fill: var(--dg-line); }

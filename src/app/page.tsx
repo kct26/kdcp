@@ -16,8 +16,8 @@ export default function Home() {
   }));
 
   return (
-    <main className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
-      <h1 className="max-w-xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+    <main className="mx-auto max-w-6xl px-4 pt-16 pb-24 sm:px-6 sm:pt-24">
+      <h1 className="max-w-xl text-4xl font-bold tracking-tight text-balance sm:text-5xl">
         Competitive Programming Roadmap
       </h1>
       <Roadmap phases={data} />
