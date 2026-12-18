@@ -1,5 +1,7 @@
-**Idea.** Sort the segments by their left end. Go through the numbers $c = 1, 2, \ldots, n$ and give each one to a segment. At $c$, add the right ends of the segments that have started into a min-heap. The segment that ends soonest should take $c$, because the others can still wait. If the heap's smallest right end is already below $c$, that segment can never get a number, so the answer is `NO`; if the heap is empty, nobody can take $c$, and since there are exactly $n$ segments for $n$ numbers the answer is also `NO`. If every number finds a segment, the answer is `YES`.
+**Idea.** Sort the segments by their right end $r$, and keep a set of the numbers that are still free, starting with $1, 2, \ldots, n$. Go through the segments in that order. Each segment takes the smallest free number that is at least its $l$, found with `lower_bound` on the set, and that number is erased. If there is no such number, or it is bigger than $r$, this segment has nothing left to pick, so print `NO`. If every segment gets a number, print `YES`.
 
-**Complexity.** $O(n \log n)$ time per test.
+**Why this works.** The segment that ends first has the fewest choices later, so it should pick before the others. Among its choices it takes the smallest one, which keeps the larger numbers for segments that end later. If some valid choice gives this segment a different number $y$, swapping $y$ with our smaller pick still leaves a valid choice, so the greedy never loses an answer that exists.
 
-*Idea from TopAlgo's written solution. The code below is TopAlgo's.*
+**Complexity.** $O(n \log n)$ time per test: sorting, plus one `lower_bound` and one erase on the set for each segment.
+
+**Another way.** Go through the numbers $1, 2, \ldots, n$ instead, keeping the right ends of the segments that have started in a min-heap. Each number goes to the started segment that ends soonest. This is also $O(n \log n)$.

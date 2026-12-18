@@ -10,24 +10,25 @@ int n;
 
 void solve() {
     cin >> n;
-    vector<vector<int>> startAt(n + 1);   // right ends of the segments starting at each x
-    for (int i = 1; i <= n; i++) {
+    vector<pair<int, int>> seg(n);   // stored as (r, l) so sorting goes by right end
+    for (int i = 0; i < n; i++) {
         int l, r;
         cin >> l >> r;
-        startAt[l].push_back(r);
+        seg[i] = {r, l};
     }
-    priority_queue<int, vector<int>, greater<int>> pq;   // segments waiting, by right end
-    for (int x = 1; x <= n; x++) {
-        for (int r : startAt[x]) pq.push(r);
-        if (pq.empty()) continue;
-        // the waiting segment that ends soonest gets x
-        if (pq.top() < x) {
+    sort(seg.begin(), seg.end());
+    set<int> freeNum;                // numbers nobody has taken yet
+    for (int x = 1; x <= n; x++) freeNum.insert(x);
+    for (auto [r, l] : seg) {
+        // the smallest free number that is at least l
+        auto it = freeNum.lower_bound(l);
+        if (it == freeNum.end() || *it > r) {
             cout << "NO\n";
             return;
         }
-        pq.pop();
+        freeNum.erase(it);
     }
-    cout << (pq.empty() ? "YES" : "NO") << "\n";
+    cout << "YES\n";
 }
 
 int main() {
