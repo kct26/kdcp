@@ -45,7 +45,7 @@ export function CodeEditor({
             if (u.docChanged) callbacks.current.onChange(u.state.doc.toString());
           }),
           EditorView.theme({
-            "&": { fontSize: "14px", backgroundColor: "var(--code-bg)", color: "var(--tok-plain)", height: "100%" },
+            "&": { fontSize: "13px", backgroundColor: "var(--code-bg)", color: "var(--tok-plain)", height: "100%" },
             "&.cm-focused": { outline: "none" },
             ".cm-scroller": { fontFamily: "var(--font-mono)", lineHeight: "1.65", overflow: "auto" },
             ".cm-content": { padding: "10px 0" },

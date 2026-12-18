@@ -28,8 +28,8 @@ export default async function ExamPage({ params }: Props) {
         <p className="mt-8 font-mono text-xs text-muted">
           Month {String(n).padStart(2, "0")} · {month.title}
         </p>
-        <h1 className="mt-2 text-4xl font-bold tracking-tight">Month {n} Revision</h1>
-        <p className="mt-3 text-lg text-muted">
+        <h1 className="mt-2 text-3xl font-bold tracking-tight">Month {n} Revision</h1>
+        <p className="mt-2 text-base text-muted">
           The final exam of Month {n}: {problems.length} problems that mix every topic of the month. Each problem
           page does not say which topic it uses, so working that out is part of the exercise.
         </p>
